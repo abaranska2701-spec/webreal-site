@@ -1,0 +1,28 @@
+# WebReal — Tworzenie Stron Internetowych dla Firm (Aleksandra Barańska)
+
+> WebReal to butikowe studio projektowania i wdrażania stron internetowych prowadzone przez Aleksandrę Barańską. Tworzymy szybkie, indywidualne strony WWW dla firm usługowych, salonów beauty, klinik, kancelarii, hoteli, restauracji i marek lokalnych w Trójmieście (Gdańsk, Gdynia, Sopot, Pruszcz Gdański) oraz w całej Polsce (współpraca 100% online).
+
+## Oferta i Cennik
+- **Pakiet Start (1 100 zł)** — strona wizytówkowa One-Page (do 7 sekcji), indywidualny projekt, pełna responsywność, formularz kontaktowy, mapa Google, podstawowe SEO, certyfikat SSL. Czas realizacji: 5–7 dni roboczych.
+- **Pakiet Biznes (1 900 zł)** — rozbudowana strona firmowa (strona główna + do 6 dedykowanych podstron), projekt UX/UI, sekcja realizacji, opinii i FAQ, integracja Google Analytics 4 i Search Console, pomoc w redakcji tekstów, 30 dni wsparcia powdrożeniowego. Czas realizacji: 10–14 dni roboczych.
+- **Pakiet Indywidualny (wycena indywidualna)** — nielimitowana liczba podstron, interaktywne kalkulatory, filtry, wersje wielojęzyczne (PL/EN/DE), zaawansowane integracje (Booksy, Fitssey).
+
+## Gwarancja WebReal
+- Stała cena ustalona przed rozpoczęciem prac — bez ukrytych abonamentów.
+- 100% praw do strony, domeny i plików po stronie klienta.
+- 30 dni bezpłatnego wsparcia po publikacji.
+
+## Wybrane realizacje (interaktywne strony pokazowe)
+- [AURA Skin & Aesthetic — Klinika Beauty](https://webreal.pl/demos/klinika-beauty/)
+- [NORDIC DUNE — Hotel & SPA nad Bałtykiem](https://webreal.pl/demos/hotel/)
+- [adw. Marek Kowalski — Kancelaria Adwokacka](https://webreal.pl/demos/kancelaria/)
+- [SOLVAY — Kuchnia Autorska & Winiarnia](https://webreal.pl/demos/restauracja/)
+- [LUMI DENTAL — Instytut Stomatologii](https://webreal.pl/demos/stomatologia/)
+- [VELVET ATELIER — Paznokcie, Rzęsy & Akademia](https://webreal.pl/demos/paznokcie/)
+
+## Kontakt
+- Strona główna: https://webreal.pl/
+- Telefon / SMS: +48 665 668 871
+- E-mail: webreal.kontakt@gmail.com
+- Obszar działania: Trójmiasto (Gdańsk, Gdynia, Sopot, Pruszcz Gdański) i cała Polska (online)
+- Polityka prywatności: https://webreal.pl/polityka-prywatnosci.html

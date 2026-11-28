@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gracja Ciała — Pole Dance &amp; Akrobatyka Powietrzna | Pruszcz Gdański</title>
+  <meta name="description" content="Studio Pole Dance, Exotic i Akrobatyki Powietrznej w Pruszczu Gdańskim (ul. Dobrowolskiego 6). Sprawdź otwarty grafik zajęć, cennik i zapisz się na pierwsze zajęcia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating Back to Portfolio Pill (hidden when inside iframe preview) -->
+  <a href="../../index.html#realizacje" id="backToPortfolio" style="display:none;position:fixed;bottom:1.5rem;left:1.5rem;z-index:300;padding:0.65rem 1.2rem;border-radius:999px;background:#0f3d3e;color:#fff;font-size:0.85rem;font-weight:600;box-shadow:0 10px 25px rgba(15,61,62,0.35);text-decoration:none;">← Wróć do WebReal</a>
+  <script>if (window.self === window.top) document.getElementById("backToPortfolio").style.display = "inline-flex";</script>
+
+  <!-- Rose Reading Progress Line -->
+  <div class="gc-progress" id="gcProgress" aria-hidden="true"></div>
+
+  <!-- Top Info Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>📍 <strong>ul. Dobrowolskiego 6, Pruszcz Gdański</strong> · Pole Dance · Exotic · Akrobatyka Powietrzna</span>
+      <div class="top-links">
+        <a href="https://app.fitssey.com/Gracjaciala" target="_blank" rel="noopener">Panel Fitssey (Logowanie) →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="header" id="header">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">
+        <img src="assets/logo.png?v=2" alt="Gracja Ciała — logo" class="logo-img" />
+        <span class="logo-text">Gracja <strong>Ciała</strong></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu główne">
+        <a href="#zajecia">Zajęcia</a>
+        <a href="#grafik">Grafik</a>
+        <a href="#cennik">Cennik</a>
+        <a href="#pierwszy-raz">Pierwszy raz?</a>
+        <a href="#opinie">Opinie</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://app.fitssey.com/Gracjaciala" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Zaloguj (Fitssey)</a>
+        <a href="#grafik" class="btn btn-primary btn-sm">Zapisz się</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#zajecia">Zajęcia</a>
+      <a href="#grafik">Grafik</a>
+      <a href="#cennik">Cennik</a>
+      <a href="#pierwszy-raz">Pierwszy raz?</a>
+      <a href="#opinie">Opinie</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="https://app.fitssey.com/Gracjaciala" target="_blank" rel="noopener" class="btn btn-ghost">Panel Fitssey</a>
+      <a href="#zapisy" class="btn btn-primary">Zapisz się na zajęcia</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="watercolor-blob wb-1" aria-hidden="true"></div>
+      <div class="watercolor-blob wb-2" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="rating-pill">
+            <span class="stars">★★★★★</span>
+            <span><strong>4,7 / 5</strong> w Google · Pruszcz Gdański</span>
+          </div>
+          <h1>
+            Przestrzeń tańca, siły i <span class="serif-accent" id="gcMorph">kobiecej</span> pewności siebie.
+          </h1>
+          <p class="hero-lead">
+            Gracja Ciała to studio Pole Dance, ruchu i akrobatyki powietrznej w Pruszczu Gdańskim.
+            Znajdziesz u nas nie tylko treningi, ale też nowe emocje, wsparcie, motywację i świetną atmosferę!
+          </p>
+          <div class="hero-cta">
+            <a href="#grafik" class="btn btn-primary btn-lg">Zobacz otwarty grafik</a>
+            <a href="#cennik" class="btn btn-outline btn-lg">Sprawdź cennik</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>Bez logowania</strong><span>Pełny grafik i cennik dla każdego</span></div>
+            <div><strong>Od podstaw</strong><span>Nie musisz mieć doświadczenia</span></div>
+            <div><strong>2,2 tys.+</strong><span>Społeczność na FB i IG</span></div>
+          </div>
+        </div>
+
+        <!-- Interactive Authentic Class Matcher (Zero fake photos — real studio classes) -->
+        <div class="hero-card-wrap reveal">
+          <div class="hero-card matcher-card" id="gcHeroCard">
+            <div class="hero-card-head">
+              <div>
+                <span class="live-dot"></span>
+                <strong>Nie wiesz, od czego zacząć?</strong>
+              </div>
+              <span class="tag-soft">Dobierz grupę w 5 sek.</span>
+            </div>
+
+            <p class="matcher-intro">Kliknij to, co najbardziej do Ciebie pasuje — podpowiemy idealne zajęcia w Gracji Ciała:</p>
+
+            <div class="matcher-grid" id="matcherGrid">
+              <button type="button" class="m-choice active"
+                data-rec-title="Pole Dance P0 (od podstaw)"
+                data-rec-desc="Zaczynasz od zupełnego zera — bez wymaganej siły ani rozciągnięcia. Grupy naborowe we wtorki, środy i piątki (Sala Pole Dance · Sylwia J. / Ania R.)."
+                data-rec-day="wt" data-rec-level="Intro-podstawy">
+                <span class="m-ic">✦</span>
+                <div>
+                  <strong>Pierwszy raz na rurce</strong>
+                  <small>Nigdy wcześniej nie ćwiczyłam</small>
+                </div>
+              </button>
+
+              <button type="button" class="m-choice"
+                data-rec-title="Aerial Hoop (dorośli)"
+                data-rec-desc="Zmysłowa akrobatyka na kole cyrkowym dla każdego poziomu — świetna na plecy, ramiona i pewność siebie. Wtorki, czwartki, piątki i niedziele (Sala Dance · Ania R. / Sofiia O.)."
+                data-rec-day="czw" data-rec-level="Wszystkie poziomy">
+                <span class="m-ic">○</span>
+                <div>
+                  <strong>Koło cyrkowe (Aerial)</strong>
+                  <small>Akrobatyka w powietrzu</small>
+                </div>
+              </button>
+
+              <button type="button" class="m-choice"
+                data-rec-title="Pole Choreo &amp; Exotic Basic 1"
+                data-rec-desc="Płynny, kobiecy ruch, muzykalność i taniec przy rurce (również na obcasach). Środy 19:10 i soboty 10:05 (Sala Pole Dance · Weronika W.)."
+                data-rec-day="sob" data-rec-level="Podstawowy">
+                <span class="m-ic">♡</span>
+                <div>
+                  <strong>Taniec, Choreo &amp; Exotic</strong>
+                  <small>Kobiecy ruch i muzykalność</small>
+                </div>
+              </button>
+
+              <button type="button" class="m-choice"
+                data-rec-title="Zajęcia dla dzieci (Aerial &amp; Akrobatyka)"
+                data-rec-desc="Aerial Hoop dla dzieci oraz Akrobatyka na drążku (5–9 lat) — bezpieczny rozwój siły, gibkości i koordynacji przez zabawę (wtorki, środy, czwartki, piątki i niedziele)."
+                data-rec-day="pt" data-rec-level="Kids">
+                <span class="m-ic">★</span>
+                <div>
+                  <strong>Zajęcia dla dzieci</strong>
+                  <small>Aerial i akrobatyka od 5 lat</small>
+                </div>
+              </button>
+            </div>
+
+            <div class="matcher-result" id="matcherResult">
+              <span class="mr-label">Polecane dla Ciebie:</span>
+              <strong id="mrTitle">Pole Dance P0 (od podstaw)</strong>
+              <p id="mrDesc">Zaczynasz od zupełnego zera — bez wymaganej siły ani rozciągnięcia. Grupy naborowe we wtorki, środy i piątki (Sala Pole Dance · Sylwia J. / Ania R.).</p>
+              <div class="mr-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="mrJumpBtn">Pokaż te zajęcia w grafiku ↓</button>
+                <a href="https://app.fitssey.com/Gracjaciala" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Zapisz się w Fitssey ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Graceful Flowing Classes Ticker (All real studio classes) -->
+    <div class="dance-ribbon" aria-label="Zajęcia dostępne w studiu Gracja Ciała">
+      <div class="ribbon-track">
+        <a href="#grafik">Pole Dance P0 (od podstaw)</a><i>✦</i>
+        <a href="#grafik">Pole Dance P1–P3</a><i>✦</i>
+        <a href="#grafik">Pole Dance Mix</a><i>✦</i>
+        <a href="#grafik">Pole Choreo</a><i>✦</i>
+        <a href="#grafik">Exotic Basic 1</a><i>✦</i>
+        <a href="#grafik">Aerial Hoop (dorośli)</a><i>✦</i>
+        <a href="#grafik">Aerial Hoop (dzieci)</a><i>✦</i>
+        <a href="#grafik">Aerial Mama + Dziecko</a><i>✦</i>
+        <a href="#grafik">Akrobatyka na drążku (5–9 lat)</a><i>✦</i>
+        <a href="#grafik">Stretching</a><i>✦</i>
+        <a href="#grafik">Szpagaty</a><i>✦</i>
+        <a href="#grafik">Pilates</a><i>✦</i>
+        <a href="#grafik">Pole Dance P0 (od podstaw)</a><i>✦</i>
+        <a href="#grafik">Pole Dance P1–P3</a><i>✦</i>
+        <a href="#grafik">Pole Dance Mix</a><i>✦</i>
+        <a href="#grafik">Pole Choreo</a><i>✦</i>
+        <a href="#grafik">Exotic Basic 1</a><i>✦</i>
+        <a href="#grafik">Aerial Hoop (dorośli)</a><i>✦</i>
+        <a href="#grafik">Aerial Hoop (dzieci)</a><i>✦</i>
+        <a href="#grafik">Aerial Mama + Dziecko</a><i>✦</i>
+        <a href="#grafik">Akrobatyka na drążku (5–9 lat)</a><i>✦</i>
+        <a href="#grafik">Stretching</a><i>✦</i>
+        <a href="#grafik">Szpagaty</a><i>✦</i>
+        <a href="#grafik">Pilates</a><i>✦</i>
+      </div>
+    </div>
+
+    <!-- Classes / Offer -->
+    <section class="section" id="zajecia">
+      <div class="container">
+        <div class="sec-head center">
+          <span class="eyebrow">Nasze zajęcia</span>
+          <h2>Wybierz ruch, który pokochasz</h2>
+          <p>Kameralne grupy, indywidualne podejście i pełne wsparcie instruktorek — niezależnie od wieku i kondycji.</p>
+        </div>
+
+        <div class="styles-grid">
+          <article class="style-card">
+            <span class="style-tag">Bestseller</span>
+            <h3>Pole Dance (od podstaw po zaawansowane)</h3>
+            <p>Połączenie tańca, akrobatyki i treningu siłowego. Budujesz siłę, gibkość i pewność siebie krok po kroku — od pierwszych obrotów po figury odwrócone.</p>
+          </article>
+          <article class="style-card">
+            <span class="style-tag">Zmysłowość</span>
+            <h3>Exotic Pole</h3>
+            <p>Kobieca, płynna choreografia przy rurce i na podłodze (floorwork), często na obcasach. Praca nad muzykalnością, gracją i ekspresją.</p>
+          </article>
+          <article class="style-card">
+            <span class="style-tag">Powietrze</span>
+            <h3>Akrobatyka Powietrzna (Aerial Hoop)</h3>
+            <p>Efektowne figury i sekwencje na zawieszonym kole cyrkowym. Niesamowita satysfakcja i trening całego ciała w powietrzu.</p>
+          </article>
+          <article class="style-card">
+            <span class="style-tag">Elastyczność</span>
+            <h3>Stretching &amp; Mobility</h3>
+            <p>Rozciąganie mięśni, otwieranie bioder i barków, praca nad szpagatami oraz zdrowym kręgosłupem. Idealne uzupełnienie Pole Dance.</p>
+          </article>
+          <article class="style-card">
+            <span class="style-tag">Dla najmłodszych</span>
+            <h3>Pole Kids / Akrobatyka</h3>
+            <p>Bezpieczne zajęcia rozwijające koordynację, siłę i równowagę dzieci oraz młodzieży poprzez zabawę i naukę efektownych figur.</p>
+          </article>
+          <article class="style-card">
+            <span class="style-tag">Na wyłączność</span>
+            <h3>Treningi indywidualne &amp; Panieńskie</h3>
+            <p>Zajęcia 1 na 1 dopasowane do Twojego tempa oraz niezapomniane wieczory panieńskie z nauką choreografii i pamiątkowym filmikiem.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Interactive Schedule (No login required!) -->
+    <section class="section section-blush" id="grafik">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Otwarty grafik (bez logowania)</span>
+          <h2>Grafik zajęć tygodniowy</h2>
+          <p>Filtruj po dniu, trenerce, sali lub poziomie — dokładnie tak jak w Fitssey, ale dostępne od razu dla każdego.</p>
+        </div>
+
+        <!-- Fitssey-style Multi-Filter Bar -->
+        <div class="filter-bar-box" aria-label="Filtry grafiku">
+          <div class="f-select-wrap">
+            <label for="filterTrainer">Trener</label>
+            <select id="filterTrainer">
+              <option value="all">Wszyscy trenerzy</option>
+              <option value="Ania R.">Ania R.</option>
+              <option value="Daria G.">Daria G.</option>
+              <option value="Sofiia O.">Sofiia O.</option>
+              <option value="Sylwia J.">Sylwia J.</option>
+              <option value="Weronika W.">Weronika W.</option>
+              <option value="Yana L.">Yana L.</option>
+            </select>
+          </div>
+          <div class="f-select-wrap">
+            <label for="filterRoom">Lokalizacja / Sala</label>
+            <select id="filterRoom">
+              <option value="all">Wszystkie sale</option>
+              <option value="Sala Pole Dance">Sala Pole Dance</option>
+              <option value="Sala Dance">Sala Dance</option>
+            </select>
+          </div>
+          <div class="f-select-wrap">
+            <label for="filterLevel">Poziom</label>
+            <select id="filterLevel">
+              <option value="all">Wszystkie poziomy</option>
+              <option value="Intro-podstawy">Intro-podstawy</option>
+              <option value="Początkujący">Początkujący</option>
+              <option value="Podstawowy">Podstawowy</option>
+              <option value="Wszystkie poziomy">Wszystkie poziomy (Open)</option>
+              <option value="Średniozaawansowany">Średniozaawansowany</option>
+              <option value="Zaawansowany">Zaawansowany</option>
+              <option value="Kids">Dzieci / Mama+Dziecko</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="resetFilters">Wyczyść filtry</button>
+        </div>
+
+        <div class="day-tabs" role="tablist">
+          <button class="day-tab" data-day="pon">Poniedziałek</button>
+          <button class="day-tab active" data-day="wt">Wtorek</button>
+          <button class="day-tab" data-day="sr">Środa</button>
+          <button class="day-tab" data-day="czw">Czwartek</button>
+          <button class="day-tab" data-day="pt">Piątek</button>
+          <button class="day-tab" data-day="sob">Sobota</button>
+          <button class="day-tab" data-day="nd">Niedziela</button>
+        </div>
+
+        <div class="schedule-list" id="scheduleList"></div>
+      </div>
+    </section>
+
+    <!-- Open Pricing (100% Real Gracja Ciała Pricing from Fitssey) -->
+    <section class="section" id="cennik">
+      <div class="container">
+        <div class="sec-head center">
+          <span class="eyebrow">Aktualny cennik Gracja Ciała</span>
+          <h2>Karnety i wejścia</h2>
+          <p>Wszystkie karnety miesięczne ważne są <strong>28 dni</strong> od daty zakupu. Pierwsze zajęcia próbne na dowolny styl to tylko <strong>30 zł</strong>!</p>
+
+          <div class="price-tabs" role="tablist">
+            <button class="p-tab active" data-ptab="karnety">Pole Dance, Exotic &amp; Aerial</button>
+            <button class="p-tab" data-ptab="stretching">Stretching, Pilates &amp; Forma</button>
+            <button class="p-tab" data-ptab="kids">Kids &amp; Junior</button>
+            <button class="p-tab" data-ptab="specjalne">Karty Sportowe &amp; Indywidualne</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: Pole Dance, Exotic & Aerial -->
+        <div class="pricing-panel active" id="ptab-karnety">
+          <div class="pricing-grid">
+            <div class="price-card">
+              <span class="p-label">Na start (1× dla nowych osób)</span>
+              <h3>Pierwsze próbne</h3>
+              <div class="p-val">30 zł <span>/ 1 sesja</span></div>
+              <ul>
+                <li>Dowolne zajęcia z całego grafiku</li>
+                <li>Ważne 7 dni od daty zakupu</li>
+                <li>Zwykłe wejście jednorazowe: <strong>60 zł</strong></li>
+              </ul>
+              <button class="btn btn-outline btn-full open-signup" data-class="Pierwsze zajęcia próbne (30 zł)">Zapisz się za 30 zł</button>
+            </div>
+
+            <div class="price-card">
+              <span class="p-label">1× w tygodniu</span>
+              <h3>Karnet 4 wejścia</h3>
+              <div class="p-val">180 zł <span>/ 28 dni</span></div>
+              <ul>
+                <li>45 zł za jeden trening</li>
+                <li>Pole Dance, Exotic, Aerial Hoop, Pole Choreo</li>
+                <li>Ważny 28 dni od daty zakupu</li>
+              </ul>
+              <button class="btn btn-outline btn-full open-signup" data-class="Karnet 4 wejścia (180 zł)">Wybieram 4 wejścia</button>
+            </div>
+
+            <div class="price-card price-featured">
+              <span class="pop-badge">Najczęściej wybierany</span>
+              <span class="p-label">2× w tygodniu</span>
+              <h3>Karnet 8 wejść</h3>
+              <div class="p-val">320 zł <span>/ 28 dni</span></div>
+              <ul>
+                <li>40 zł za jeden trening</li>
+                <li>Pole Dance, Exotic, Aerial Hoop, Hoop Flex/Power</li>
+                <li>Wersja <strong>Pole + Stretching (8 sesji)</strong>: <strong>280 zł</strong></li>
+                <li>Ważny 28 dni od daty zakupu</li>
+              </ul>
+              <button class="btn btn-primary btn-full open-signup" data-class="Karnet 8 wejść (320 zł)">Wybieram 8 wejść</button>
+            </div>
+
+            <div class="price-card">
+              <span class="p-label">3–4× w tygodniu / Open</span>
+              <h3>Karnet 12 / 16 / Open</h3>
+              <div class="p-val">420 zł <span>/ 12 sesji</span></div>
+              <ul>
+                <li><strong>12 sesji</strong> (Pole / Exotic / Hoop): <strong>420 zł</strong></li>
+                <li><strong>12 sesji (Pole + Stretching)</strong>: <strong>360 zł</strong></li>
+                <li><strong>16 sesji</strong>: <strong>500 zł</strong></li>
+                <li><strong>Karnet OPEN (bez limitu)</strong>: <strong>550 zł</strong></li>
+              </ul>
+              <button class="btn btn-outline btn-full open-signup" data-class="Karnet 12 / 16 / Open">Wybieram karnet</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Stretching, Pilates, Forma, Relax & Roll -->
+        <div class="pricing-panel" id="ptab-stretching">
+          <div class="pricing-grid">
+            <div class="price-card">
+              <span class="p-label">Pojedynczy trening</span>
+              <h3>Wejście jednorazowe</h3>
+              <div class="p-val">50 zł <span>/ 1 sesja</span></div>
+              <ul>
+                <li>Stretching, Pilates, Forma, Relax &amp; Roll</li>
+                <li>Pierwsze zajęcia próbne: <strong>30 zł</strong></li>
+                <li>Ważne 28 dni od daty zakupu</li>
+              </ul>
+              <button class="btn btn-outline btn-full open-signup" data-class="Jednorazowe Stretching/Pilates (50 zł)">Wybieram</button>
+            </div>
+
+            <div class="price-card">
+              <span class="p-label">1× w tygodniu</span>
+              <h3>Stretching / Pilates 4</h3>
+              <div class="p-val">160 zł <span>/ 28 dni</span></div>
+              <ul>
+                <li>40 zł za zajęcia</li>
+                <li>Stretching, Pilates, Relax &amp; Roll</li>
+                <li>Ważny 28 dni</li>
+              </ul>
+              <button class="btn btn-outline btn-full open-signup" data-class="Stretching / Pilates 4 wejścia (160 zł)">Wybieram</button>
+            </div>
+
+            <div class="price-card price-featured">
+              <span class="pop-badge">Super cena</span>
+              <span class="p-label">2× w tygodniu</span>
+              <h3>Stretching / Pilates 8</h3>
+              <div class="p-val">260 zł <span>/ 28 dni</span></div>
+              <ul>
+                <li>32,50 zł za zajęcia</li>
+                <li>Szybkie efekty w rozciąganiu i szpagatach</li>
+                <li>Ważny 28 dni</li>
+              </ul>
+              <button class="btn btn-primary btn-full open-signup" data-class="Stretching / Pilates 8 wejść (260 zł)">Wybieram</button>
+            </div>
+
+            <div class="price-card">
+              <span class="p-label">3× w tygodniu</span>
+              <h3>Stretching 12</h3>
+              <div class="p-val">340 zł <span>/ 28 dni</span></div>
+              <ul>
+                <li>Tylko 28,30 zł za zajęcia</li>
+                <li>Dla osób pracujących intensywnie nad zakresem</li>
+                <li>Ważny 28 dni od daty zakupu</li>
+              </ul>
+              <button class="btn btn-outline btn-full open-signup" data-class="Stretching 12 wejść (340 zł)">Wybieram</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Kids & Junior -->
+        <div class="pricing-panel" id="ptab-kids">
+          <div class="pricing-grid">
+            <div class="price-card">
+              <span class="p-label">Pojedyncze wejście</span>
+              <h3>Jednorazowe Kids</h3>
+              <div class="p-val">50 zł <span>/ 1 sesja</span></div>
+              <ul>
+                <li>Pole Kids, Pole Junior, Tańce, Stretching</li>
+                <li>Pierwsze zajęcia próbne: <strong>30 zł</strong></li>
+                <li>Ważne 28 dni od daty zakupu</li>
+              </ul>
+              <button class="btn btn-outline btn-full open-signup" data-class="Pierwsze próbne Kids (30 zł)">Zapisz dziecko</button>
+            </div>
+
+            <div class="price-card">
+              <span class="p-label">1× w tygodniu</span>
+              <h3>Kids / Junior 4</h3>
+              <div class="p-val">170 zł <span>/ 28 dni</span></div>
+              <ul>
+                <li>Pole Dance Kids/Junior, Aerial Hoop</li>
+                <li>Tańce dla dzieci (4 sesje): <strong>170 zł</strong></li>
+                <li>Ważny 28 dni od daty zakupu</li>
+              </ul>
+              <button class="btn btn-outline btn-full open-signup" data-class="Kids/Junior 4 wejścia (170 zł)">Zapisz dziecko</button>
+            </div>
+
+            <div class="price-card price-featured">
+              <span class="pop-badge">Najczęściej wybierany</span>
+              <span class="p-label">2× w tygodniu</span>
+              <h3>Kids / Junior 8</h3>
+              <div class="p-val">300 zł <span>/ 28 dni</span></div>
+              <ul>
+                <li>Pole Dance Kids/Junior &amp; Aerial Hoop</li>
+                <li>Tańce dla dzieci (8 sesji): <strong>280 zł</strong></li>
+                <li>Ważny 28 dni od daty zakupu</li>
+              </ul>
+              <button class="btn btn-primary btn-full open-signup" data-class="Kids/Junior 8 wejść (300 zł)">Zapisz dziecko</button>
+            </div>
+
+            <div class="price-card">
+              <span class="p-label">3–4× w tygodniu</span>
+              <h3>Kids / Junior 12 &amp; 16</h3>
+              <div class="p-val">380 zł <span>/ 12 sesji</span></div>
+              <ul>
+                <li><strong>12 sesji</strong> (Pole &amp; Aerial Hoop): <strong>380 zł</strong></li>
+                <li><strong>16 sesji</strong> (Pole &amp; Aerial Hoop): <strong>480 zł</strong></li>
+                <li>Ważny 28 dni od daty zakupu</li>
+              </ul>
+              <button class="btn btn-outline btn-full open-signup" data-class="Kids/Junior 12 lub 16 wejść">Zapisz dziecko</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Karty Sportowe, Indywidualne & Wynajem Sali -->
+        <div class="pricing-panel" id="ptab-specjalne">
+          <div class="pricing-grid pricing-grid-3">
+            <div class="price-card price-featured">
+              <span class="pop-badge">MultiSport · Medicover · PZU Sport</span>
+              <span class="p-label">Pakiety z kartą sportową</span>
+              <h3>Karty Sportowe</h3>
+              <div class="p-val">60 zł <span>/ 4 sesje</span></div>
+              <ul>
+                <li><strong>4 sesje</strong>: <strong>60 zł</strong> (15 zł / wejście)</li>
+                <li><strong>8 sesji</strong>: <strong>120 zł</strong></li>
+                <li><strong>12 sesji</strong>: <strong>180 zł</strong></li>
+                <li>Ważne 28 dni · MultiSport, Medicover, PZU Sport</li>
+              </ul>
+              <button class="btn btn-primary btn-full open-signup" data-class="Karnet z kartą sportową (MultiSport/Medicover/PZU)">Zapisz się z kartą</button>
+            </div>
+
+            <div class="price-card">
+              <span class="p-label">1 na 1 z instruktorką</span>
+              <h3>Trening indywidualny</h3>
+              <div class="p-val">160 zł <span>/ 1 sesja</span></div>
+              <ul>
+                <li>100% uwagi instruktorki</li>
+                <li>Dowolny styl: Pole, Exotic, Hoop, Szpagat</li>
+                <li>Ważny 7 dni od daty zakupu</li>
+              </ul>
+              <button class="btn btn-outline btn-full open-signup" data-class="Trening indywidualny (160 zł)">Umów trening</button>
+            </div>
+
+            <div class="price-card">
+              <span class="p-label">Sala na wyłączność (1h)</span>
+              <h3>Wynajem sali z kołami</h3>
+              <div class="p-val">100 zł <span>/ 1 godz.</span></div>
+              <ul>
+                <li><strong>Sala z kołami (3 osoby)</strong>: <strong>100 zł / 1h</strong></li>
+                <li><strong>Sala z kołami (4 osoby)</strong>: <strong>120 zł / 1h</strong></li>
+                <li>Idealne na wspólny trening lub nagrywki</li>
+              </ul>
+              <button class="btn btn-outline btn-full open-signup" data-class="Wynajem sali z kołami">Rezerwuj salę</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Organizational Rules Box from Fitssey -->
+        <div class="rules-box">
+          <div class="rules-head">
+            <span class="eyebrow">Ważne zasady w Gracji Ciała</span>
+            <h3>Informacje organizacyjne</h3>
+            <p>Pracujemy w kameralnych grupach <strong>od 5 do 8 osób</strong>, dzięki czemu każda uczestniczka otrzymuje indywidualną uwagę instruktora i czuje się komfortowo oraz bezpiecznie.</p>
+          </div>
+          <ul class="rules-list">
+            <li><strong>Odwoływanie zajęć:</strong> Rezygnacja z zajęć jest możliwa najpóźniej <strong>12 godzin</strong> przed ich rozpoczęciem.</li>
+            <li><strong>Ważność karnetu:</strong> Karnet jest ważny wyłącznie przez <strong>4 tygodnie (28 dni)</strong> od daty zakupu i nie ma możliwości jego przedłużenia.</li>
+            <li><strong>Karty MultiSport, Medicover, PZU:</strong> W ramach programów partnerskich istnieje możliwość zakupu wyłącznie karnetu (zajęcia jednorazowe nie są dostępne), z wpłatą kaucji zwrotnej.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- First time guide (Pole Dance + Aerial Hoop) -->
+    <section class="section section-blush" id="pierwszy-raz">
+      <div class="container">
+        <div class="sec-head center">
+          <span class="eyebrow">Dla początkujących</span>
+          <h2>Pierwszy raz na Pole Dance lub Aerial Hoop?</h2>
+          <p>Większość naszych kursantek zaczynała od kompletnego zera. Zobacz, jak prosto przygotować się na pierwszy trening:</p>
+        </div>
+
+        <div class="tips-grid">
+          <div class="tip-card">
+            <span class="tip-num">01</span>
+            <h3>Nie musisz mieć „silnych rąk”</h3>
+            <p>Siłę i pewność siebie budujesz stopniowo na sali. Grupy od podstaw (P0 / Intro i Aerial) są stworzone dla osób bez żadnego doświadczenia.</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-num">02</span>
+            <h3>Strój na Pole Dance</h3>
+            <p>Zabierz krótkie spodenki i sportowy top (skóra musi mieć przyczepność do rurki). W dniu treningu nie używaj balsamu ani olejku do ciała.</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-num">03</span>
+            <h3>Strój na Aerial Hoop</h3>
+            <p>Na koło cyrkowe wybierz długie, przylegające legginsy (zakrywające zgięcia kolan) oraz dopasowaną koszulkę i skarpetki — ochronią skórę przed otarciami.</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-num">04</span>
+            <h3>Biżuteria i zasady</h3>
+            <p>Przed wejściem na salę zdejmujemy pierścionki, zegarki i bransoletki (dla Twojego bezpieczeństwa i ochrony sprzętu). Zabierz ze sobą wodę!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Media Strip (Instagram & Facebook instead of empty placeholders) -->
+    <section class="section" id="social">
+      <div class="container">
+        <div class="social-banner">
+          <div class="social-banner-text">
+            <span class="eyebrow">Nasze social media</span>
+            <h2>Zobacz salę, rolki i atmosferę na żywo</h2>
+            <p>
+              Codziennie dzielimy się fragmentami treningów, figurami na rurce i kole oraz nowymi naborami na naszym Instagramie i Facebooku.
+            </p>
+          </div>
+          <div class="social-banner-actions">
+            <a href="https://www.instagram.com/pole_dance_gracja_ciala/" target="_blank" rel="noopener" class="btn btn-primary">
+              Instagram · @pole_dance_gracja_ciala ↗
+            </a>
+            <a href="https://www.facebook.com/PoleDanceGracjaCialaa" target="_blank" rel="noopener" class="btn btn-outline">
+              Facebook · 2,2 tys.+ obserwujących ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Reviews Section -->
+    <section class="section section-blush" id="opinie">
+      <div class="container">
+        <div class="sec-head center">
+          <span class="eyebrow">Opinie kursantek</span>
+          <h2>Dlaczego dziewczyny wracają na salę?</h2>
+          <div class="google-summary">
+            <span class="g-stars">★★★★★</span>
+            <strong>4,7 / 5</strong>
+            <span>na podstawie opinii w Google</span>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="r-top">
+              <span class="r-stars">★★★★★</span>
+              <span class="r-source">Google</span>
+            </div>
+            <p class="r-text">
+              „Cudowne miejsce z niesamowitą atmosferą! Przyszłam bez żadnego doświadczenia i ze stresem, a wyszłam zachwycona i pełna energii. Instruktorki tłumaczą wszystko cierpliwie i z sercem.”
+            </p>
+            <div class="r-author">
+              <span class="r-avatar">K</span>
+              <div><strong>Karolina</strong><small>Kursantka Pole Dance</small></div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="r-top">
+              <span class="r-stars">★★★★★</span>
+              <span class="r-source">Google</span>
+            </div>
+            <p class="r-text">
+              „Piękna, zadbana sala w Pruszczu Gdańskim, super sprzęt i kameralne grupy. W końcu miejsce, w którym każda z nas czuje wsparcie i motywację zamiast oceniania. Polecam z całego serca!”
+            </p>
+            <div class="r-author">
+              <span class="r-avatar">M</span>
+              <div><strong>Martyna</strong><small>Exotic &amp; Stretching</small></div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="r-top">
+              <span class="r-stars">★★★★★</span>
+              <span class="r-source">Google</span>
+            </div>
+            <p class="r-text">
+              „Świetne zajęcia z akrobatyki powietrznej i Pole Dance. Już po kilku tygodniach czuć ogromną różnicę w sile i pewności siebie. Najlepszy prezent, jaki można sobie zrobić!”
+            </p>
+            <div class="r-author">
+              <span class="r-avatar">A</span>
+              <div><strong>Agnieszka</strong><small>Aerial Hoop &amp; Pole</small></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section (Most common questions before first class) -->
+    <section class="section section-soft" id="faq">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Najczęstsze pytania</span>
+          <h2>Wszystko, co warto wiedzieć przed startem</h2>
+          <p>Zebrałyśmy odpowiedzi na pytania, które najczęściej zadają osoby wybierające się do nas po raz pierwszy.</p>
+        </div>
+
+        <div class="gc-faq-list">
+          <div class="gc-faq-item open">
+            <button type="button" class="gc-faq-btn" aria-expanded="true">
+              <span>Czy muszę mieć siłę lub być rozciągnięta przed pierwszymi zajęciami?</span>
+              <span class="gc-faq-plus">+</span>
+            </button>
+            <div class="gc-faq-body">
+              Absolutnie nie! Grupy <strong>Pole Dance P0 (nabór)</strong> oraz otwarte zajęcia Aerial są stworzone właśnie dla osób zaczynających od zupełnego zera. Siłę, koordynację i gibkość budujesz stopniowo na kolejnych treningach w swoim tempie.
+            </div>
+          </div>
+
+          <div class="gc-faq-item">
+            <button type="button" class="gc-faq-btn" aria-expanded="false">
+              <span>Jak ubrać się na Pole Dance, a jak na Aerial Hoop?</span>
+              <span class="gc-faq-plus">+</span>
+            </button>
+            <div class="gc-faq-body">
+              Na <strong>Pole Dance</strong> zabierz krótkie spodenki i top (skóra daje przyczepność do rurki) — ćwiczymy boso lub w skarpetkach i <strong>nie smarujemy ciała balsamem</strong> w dniu zajęć. Na <strong>Aerial Hoop</strong> ubierz długie legginsy i przylegającą bluzkę, które ochronią skórę pod kolanami i na plecach.
+            </div>
+          </div>
+
+          <div class="gc-faq-item">
+            <button type="button" class="gc-faq-btn" aria-expanded="false">
+              <span>Jak zapisać się na zajęcia i opłacić karnet?</span>
+              <span class="gc-faq-plus">+</span>
+            </button>
+            <div class="gc-faq-body">
+              Wszystkie zapisy i płatności online realizujemy w naszym panelu <strong>Fitssey</strong> (znajdziesz go bezpośrednio na dole strony). Zakładasz darmowe konto, wybierasz zajęcia lub karnet i opłacasz je w kilka sekund.
+            </div>
+          </div>
+
+          <div class="gc-faq-item">
+            <button type="button" class="gc-faq-btn" aria-expanded="false">
+              <span>Co jeśli wypadnie mi coś nagłego i nie mogę przyjść?</span>
+              <span class="gc-faq-plus">+</span>
+            </button>
+            <div class="gc-faq-body">
+              Swoją obecność możesz wygodnie wypisać jednym kliknięciem w panelu <strong>Fitssey</strong> zgodnie z regulaminem studia — dzięki temu wejście z karnetu nie przepada, a miejsce zwalnia się dla kolejnej osoby.
+            </div>
+          </div>
+
+          <div class="gc-faq-item">
+            <button type="button" class="gc-faq-btn" aria-expanded="false">
+              <span>Od jakiego wieku dzieci mogą uczęszczać na zajęcia?</span>
+              <span class="gc-faq-plus">+</span>
+            </button>
+            <div class="gc-faq-body">
+              Zapraszamy dzieci już <strong>od 5. roku życia</strong> na zajęcia <em>Akrobatyka na drążku (5–9 lat)</em> oraz <em>Aerial Hoop (dzieci)</em>. Zajęcia prowadzone są w bezpiecznych, kameralnych grupach przez doświadczone instruktorki.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact, Map & Quick Signup -->
+    <section class="section contact-section" id="zapisy">
+      <div class="container" id="kontakt">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <span class="eyebrow eyebrow-light">Gracja Ciała · Pruszcz Gdański</span>
+            <h2>Dołącz do nas na sali!</h2>
+            <p>
+              Wszystkie rezerwacje miejsc na zajęcia, zakup karnetów oraz płatności online odbywają się wygodnie i bezpiecznie w naszym panelu Fitssey — dostępnym 24/7.
+            </p>
+
+            <div class="info-cards">
+              <div class="info-item">
+                <strong>Adres studia</strong>
+                <span>ul. Dobrowolskiego 6, Pruszcz Gdański</span>
+              </div>
+              <div class="info-item">
+                <strong>Rezerwacje i płatności online</strong>
+                <span><a href="https://app.fitssey.com/Gracjaciala" target="_blank" rel="noopener" style="text-decoration: underline;">app.fitssey.com/Gracjaciala ↗</a></span>
+              </div>
+              <div class="info-item">
+                <strong>Social Media</strong>
+                <span>
+                  <a href="https://www.instagram.com/pole_dance_gracja_ciala/" target="_blank" rel="noopener" style="text-decoration: underline;">IG: @pole_dance_gracja_ciala</a> ·
+                  <a href="https://www.facebook.com/PoleDanceGracjaCialaa" target="_blank" rel="noopener" style="text-decoration: underline;">FB: @PoleDanceGracjaCialaa</a>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="signup-form" style="display:flex;flex-direction:column;justify-content:center;gap:1.15rem;">
+            <span style="display:inline-flex;align-self:flex-start;font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.3rem 0.75rem;border-radius:99px;background:rgba(198,93,123,0.12);color:#9f3e5a;">Oficjalny system zapisów</span>
+            <h3 style="margin-bottom:0;">Zapisy i płatności online w Fitssey</h3>
+            <p style="margin:0;color:#5c4b51;font-size:0.95rem;line-height:1.6;">
+              Rezerwacja miejsca na zajęciach oraz opłacenie karnetu odbywa się bezpośrednio w aplikacji <strong>Fitssey</strong>. Dzięki temu masz stały podgląd wolnych miejsc, swoich karnetów i przypomnień o treningach.
+            </p>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.55rem;font-size:0.92rem;color:#3d2f34;">
+              <li>✓ Wybierz grupę lub karnet w aktualnym grafiku</li>
+              <li>✓ Szybka i bezpieczna płatność online 24/7</li>
+              <li>✓ Natychmiastowe potwierdzenie miejsca na sali</li>
+            </ul>
+            <a href="https://app.fitssey.com/Gracjaciala" target="_blank" rel="noopener" class="btn btn-primary btn-lg btn-full" style="margin-top:0.35rem;text-align:center;">
+              Przejdź do panelu Fitssey ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Embedded Fitssey Widget Preview -->
+        <div class="map-card" style="margin-bottom: 1.75rem;">
+          <div class="map-head">
+            <div>
+              <h3>Zapisy i płatności online — Fitssey na żywo</h3>
+              <span>Zarezerwuj miejsce i opłać zajęcia bez opuszczania strony studia</span>
+            </div>
+            <a href="https://app.fitssey.com/Gracjaciala" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+              Otwórz w osobnym oknie ↗
+            </a>
+          </div>
+          <div style="width: 100%; height: 640px; background: #fff;">
+            <iframe
+              title="Widget rezerwacji i płatności Fitssey — Gracja Ciała"
+              src="https://app.fitssey.com/Gracjaciala/frontoffice"
+              style="width: 100%; height: 100%; border: none; display: block;"
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Embedded Google Map -->
+        <div class="map-card">
+          <div class="map-head">
+            <div>
+              <h3>Jak do nas trafić?</h3>
+              <span>ul. Dobrowolskiego 6, 83-000 Pruszcz Gdański</span>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=ul.+Dobrowolskiego+6+Pruszcz+Gda%C5%84ski" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+              Wyznacz trasę w Google Maps ↗
+            </a>
+          </div>
+          <div class="map-frame">
+            <iframe
+              title="Mapa dojazdu — Gracja Ciała, ul. Dobrowolskiego 6, Pruszcz Gdański"
+              src="https://maps.google.com/maps?q=Dobrowolskiego+6,+Pruszcz+Gda%C5%84ski&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Gracja Ciała — Pruszcz Gdański · Wersja robocza projektu strony</span>
+      <a href="#top">Wróć na górę ↑</a>
+    </div>
+  </footer>
+
+  <!-- Fitssey Redirect Modal -->
+  <div class="modal-backdrop" id="signupModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Rezerwacja w panelu Fitssey</h3>
+        <button class="modal-close" id="closeModal" aria-label="Zamknij">×</button>
+      </div>
+      <p class="modal-sub" id="modalSelectedClass"></p>
+      <p style="font-size:0.93rem;color:#5c4b51;line-height:1.6;margin-bottom:1.25rem;">
+        Wszystkie zapisy na zajęcia, zakup karnetów oraz płatności online realizujemy bezpośrednio w naszym oficjalnym systemie <strong>Fitssey</strong>. Kliknij poniżej, aby przejść do grafiku i dokończyć rezerwację.
+      </p>
+      <a href="https://app.fitssey.com/Gracjaciala" target="_blank" rel="noopener" class="btn btn-primary btn-full" style="text-align:center;">
+        Przejdź do Fitssey i opłać zajęcia ↗
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gracja Ciała — Studio Pole Dance &amp; Aerial Hoop · Pruszcz Gdański</title>
+  <meta name="description" content="Propozycja nowoczesnej strony internetowej dla studia Gracja Ciała w Pruszczu Gdańskim — pełny grafik zajęć, 12-zakładkowy cennik karnetów, zapisy Fitssey, opinie i FAQ." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#140e11" />
+
+  <!-- Open Graph / Social Link Preview Widget -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:url" content="https://webreal.pl/demos/gracja-ciala-v2/" />
+  <meta property="og:site_name" content="Gracja Ciała — Projekt strony" />
+  <meta property="og:title" content="Gracja Ciała — Studio Pole Dance &amp; Aerial Hoop | Projekt strony" />
+  <meta property="og:description" content="Zobacz interaktywny podgląd strony dla Gracji Ciała: pełny grafik Pon.–Nd., cennik karnetów z zakładkami, zapisy Fitssey i FAQ." />
+  <meta property="og:image" content="https://webreal.pl/demos/gracja-ciala-v2/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Gracja Ciała — Studio Pole Dance & Aerial Hoop, projekt strony internetowej" />
+
+  <!-- Twitter / X & Messengers Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gracja Ciała — Studio Pole Dance &amp; Aerial Hoop | Projekt strony" />
+  <meta name="twitter:description" content="Interaktywny podgląd nowej strony dla studia Gracja Ciała w Pruszczu Gdańskim." />
+  <meta name="twitter:image" content="https://webreal.pl/demos/gracja-ciala-v2/og-preview.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --noir: #140e11;
+      --noir-2: #1f161b;
+      --silk: #f7f2ed;
+      --silk-2: #efe7df;
+      --rose: #d98299;
+      --rose-deep: #a64a64;
+      --champagne: #e2c5a8;
+      --ink: #1e1519;
+      --muted: #6e5d64;
+      --muted-light: #b6a6ad;
+      --line-dark: rgba(255, 255, 255, 0.11);
+      --line-light: rgba(30, 21, 25, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--silk);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, select { font: inherit; color: inherit; }
+
+    .container { width: min(100% - 2.75rem, 1220px); margin-inline: auto; }
+
+    /* ===========================
+       Floating Minimalist Dark Header
+    =========================== */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(20, 14, 17, 0.94);
+      border-bottom: 1px solid var(--line-dark);
+      color: #ffffff;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 78px; gap: 1.25rem;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 0.85rem; }
+    .brand-crest {
+      width: 52px; height: 52px; border-radius: 50%; background: #ffffff;
+      padding: 4px; display: grid; place-items: center; overflow: hidden;
+      border: 1.5px solid rgba(217, 130, 153, 0.5);
+    }
+    .brand-crest img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-txt {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem; font-weight: 500; letter-spacing: 0.06em; color: #ffffff;
+    }
+    .brand-txt small {
+      display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.58rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose); font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 1.65rem;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted-light);
+    }
+    .nav-links a:hover { color: #ffffff; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.85rem 1.6rem; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; border-radius: 99px;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.22s ease;
+    }
+    .btn-rose { background: var(--rose); color: var(--noir); }
+    .btn-rose:hover { background: #e59ab0; transform: translateY(-1px); }
+    .btn-outline-light { background: transparent; color: #ffffff; border-color: rgba(255,255,255,0.28); }
+    .btn-outline-light:hover { border-color: var(--rose); color: var(--rose); }
+    .btn-dark { background: var(--noir); color: #ffffff; }
+    .btn-dark:hover { background: var(--rose-deep); }
+    .btn-sm { padding: 0.6rem 1.15rem; font-size: 0.64rem; }
+
+    /* ===========================
+       STAGE HERO (Noir Velvet + Architectural Aerial Hoop & Pole Geometry)
+    =========================== */
+    .stage-hero {
+      position: relative;
+      background: radial-gradient(circle at 50% 24%, #2b1822 0%, var(--noir) 68%);
+      color: #ffffff;
+      padding: 5.5rem 0 4.5rem;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    /* Architectural Aerial Hoop & Vertical Pole Lines (Zero fake photos!) */
+    .stage-hoop {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -56%);
+      width: 580px; height: 580px; border-radius: 50%;
+      border: 1px solid rgba(217, 130, 153, 0.16);
+      pointer-events: none;
+    }
+    .stage-hoop::after {
+      content: ""; position: absolute; inset: 34px; border-radius: 50%;
+      border: 1px solid rgba(226, 197, 168, 0.09);
+    }
+    .stage-pole {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(217, 130, 153, 0.22) 30%, rgba(217, 130, 153, 0.22) 70%, transparent);
+      pointer-events: none;
+    }
+
+    .stage-center {
+      position: relative; z-index: 2; text-align: center;
+      max-width: 880px; margin: 0 auto 4rem;
+    }
+    .stage-kicker {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--champagne); margin-bottom: 1.5rem;
+      padding: 0.4rem 1.1rem; border-radius: 99px; border: 1px solid rgba(226, 197, 168, 0.28);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .stage-center h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(3rem, 6.8vw, 5.6rem);
+      font-weight: 400; line-height: 1.03; letter-spacing: -0.01em;
+      margin-bottom: 1.4rem;
+    }
+    .kobiecej-bounce {
+      display: inline-block;
+      font-style: italic;
+      color: var(--rose);
+      animation: gentleBounce 2.8s ease-in-out infinite;
+    }
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .stage-lead {
+      font-size: 1rem; color: var(--muted-light); max-width: 580px;
+      margin: 0 auto 2.25rem;
+    }
+    .stage-actions { display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; }
+
+    /* 4 Interactive Quick-Path Tiles right inside Stage Hero */
+    .path-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    }
+    .path-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-dark);
+      border-radius: 16px; padding: 1.45rem 1.35rem;
+      text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+    }
+    .path-card:hover {
+      border-color: var(--rose); background: rgba(217, 130, 153, 0.1); transform: translateY(-3px);
+    }
+    .path-num { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.18em; color: var(--champagne); }
+    .path-card h3 {
+      font-family: "Cormorant Garamond", serif; font-size: 1.42rem; font-weight: 500; color: #ffffff;
+      line-height: 1.15; margin-bottom: 0.25rem;
+    }
+    .path-card p { font-size: 0.78rem; color: var(--muted-light); }
+    .path-go { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose); }
+
+    /* Moving Ticker of all 12 real classes */
+    .ribbon {
+      background: var(--noir-2); border-bottom: 1px solid var(--line-dark);
+      padding: 0.95rem 0; overflow: hidden;
+    }
+    .ribbon-track {
+      display: flex; align-items: center; gap: 1.4rem; width: max-content;
+      animation: moveRibbon 32s linear infinite;
+    }
+    .ribbon:hover .ribbon-track { animation-play-state: paused; }
+    .ribbon-track a {
+      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; white-space: nowrap;
+      padding: 0.38rem 0.9rem; border-radius: 99px;
+      border: 1px solid rgba(217, 130, 153, 0.3); color: #f6e7ec;
+      transition: background 0.2s ease;
+    }
+    .ribbon-track a:hover { background: rgba(217, 130, 153, 0.2); }
+    .ribbon-track i { font-style: normal; color: var(--rose); font-size: 0.75rem; }
+    @keyframes moveRibbon { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* ===========================
+       BENTO EDITORIAL: Studio Highlights + Interactive Beginner Guide
+    =========================== */
+    .section { padding: 5.5rem 0; border-bottom: 1px solid var(--line-light); }
+    .section-alt { background: var(--silk-2); }
+    .eyebrow {
+      display: block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--rose-deep); margin-bottom: 0.65rem;
+    }
+    .sec-h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.2rem, 4vw, 3.35rem); font-weight: 500; line-height: 1.08;
+      margin-bottom: 0.8rem;
+    }
+    .sec-h2 em { font-style: italic; color: var(--rose-deep); }
+
+    .bento-info {
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem; margin-top: 2.25rem;
+    }
+    .bento-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .bs-tile {
+      background: #ffffff; border: 1px solid var(--line-light); border-radius: 20px;
+      padding: 1.65rem; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .bs-tile.dark { background: var(--noir); color: #ffffff; border-color: var(--noir); }
+    .bs-tile strong {
+      font-family: "Cormorant Garamond", serif; font-size: 2.6rem; font-weight: 500;
+      line-height: 1; color: var(--rose-deep);
+    }
+    .bs-tile.dark strong { color: var(--rose); }
+    .bs-tile span { font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem; display: block; }
+    .bs-tile.dark span { color: var(--muted-light); }
+
+    /* Interactive First-Time Guide Toggle (Pole Dance vs Aerial Hoop) */
+    .guide-box {
+      background: #ffffff; border: 1px solid var(--line-light); border-radius: 22px;
+      padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .guide-tabs {
+      display: inline-flex; padding: 4px; background: var(--silk); border-radius: 99px;
+      border: 1px solid var(--line-light); margin-bottom: 1.4rem; align-self: flex-start;
+    }
+    .g-tab {
+      padding: 0.5rem 1.2rem; border-radius: 99px; border: none; background: transparent;
+      font-size: 0.76rem; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .g-tab.active { background: var(--noir); color: #ffffff; }
+    .guide-panel { display: none; }
+    .guide-panel.active { display: block; }
+    .guide-panel h3 { font-family: "Cormorant Garamond", serif; font-size: 1.65rem; margin-bottom: 0.6rem; }
+    .guide-panel p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.15rem; }
+    .guide-checks {
+      list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem 1rem;
+      font-size: 0.84rem; color: var(--ink);
+    }
+    .guide-checks li::before { content: "✓ "; color: var(--rose-deep); font-weight: 800; }
+
+    /* ===========================
+       OPEN WEEKLY SCHEDULE (100% Real Gracja Ciała Schedule)
+    =========================== */
+    .sch-shell {
+      background: #ffffff; border: 1px solid var(--line-light); border-radius: 22px; overflow: hidden;
+      margin-top: 2rem; box-shadow: 0 16px 40px rgba(30, 21, 25, 0.05);
+    }
+    .sch-bar {
+      background: var(--noir); color: #ffffff; padding: 1.35rem 1.75rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .day-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .d-pill {
+      padding: 0.48rem 0.95rem; border-radius: 99px; border: 1px solid var(--line-dark);
+      background: transparent; color: var(--muted-light); font-size: 0.76rem; font-weight: 600;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .d-pill:hover { border-color: var(--rose); color: #ffffff; }
+    .d-pill.active { background: var(--rose); border-color: var(--rose); color: var(--noir); font-weight: 700; }
+
+    .sch-filters {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;
+      padding: 1rem 1.75rem; background: var(--silk); border-bottom: 1px solid var(--line-light);
+    }
+    .sch-filters select {
+      height: 40px; padding: 0 2rem 0 0.9rem; border-radius: 99px;
+      border: 1px solid var(--line-light); background: #ffffff; font-size: 0.8rem; outline: none;
+      -webkit-appearance: none; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%236e5d64' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 0.8rem center;
+    }
+    .sch-reset {
+      background: none; border: none; font-size: 0.76rem; font-weight: 700;
+      color: var(--rose-deep); cursor: pointer; margin-left: auto;
+    }
+
+    .sch-rows { padding: 0.5rem 1.75rem 1.25rem; }
+    .sch-row {
+      display: grid; grid-template-columns: 145px 1.3fr 1fr 140px auto;
+      align-items: center; gap: 1rem; padding: 1.05rem 0;
+      border-bottom: 1px solid var(--line-light);
+    }
+    .sch-row:last-child { border-bottom: none; }
+    .sr-time { font-weight: 700; font-size: 0.88rem; color: var(--ink); }
+    .sr-time small { display: block; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+    .sr-name strong { display: block; font-size: 0.96rem; color: var(--ink); }
+    .sr-name span { font-size: 0.78rem; color: var(--muted); }
+    .sr-coach { font-size: 0.82rem; color: var(--muted); }
+    .sr-coach strong { color: var(--ink); }
+    .sr-lvl {
+      display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.7rem;
+      border-radius: 99px; background: var(--silk-2); color: var(--rose-deep); text-align: center;
+    }
+
+    /* ===========================
+       PRICING (100% Real Fitssey Prices)
+    =========================== */
+    .p-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.75rem 0 2rem; }
+    .p-tab {
+      padding: 0.65rem 1.25rem; border-radius: 99px; border: 1px solid var(--line-light);
+      background: #ffffff; font-size: 0.78rem; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .p-tab.active { background: var(--noir); border-color: var(--noir); color: #ffffff; }
+
+    .p-panel { display: none; }
+    .p-panel.active { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .p-card {
+      background: #ffffff; border: 1px solid var(--line-light); border-radius: 20px;
+      padding: 1.85rem; display: flex; flex-direction: column; justify-content: space-between;
+      transition: background 0.24s ease, color 0.24s ease, border-color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
+    }
+    .p-card.featured { border-color: rgba(217, 130, 153, 0.55); }
+    .p-card h3 { font-family: "Cormorant Garamond", serif; font-size: 1.55rem; margin-bottom: 0.35rem; transition: color 0.24s ease; }
+    .p-price {
+      font-family: "Cormorant Garamond", serif; font-size: 2.2rem; font-weight: 600;
+      color: var(--rose-deep); margin: 0.75rem 0; transition: color 0.24s ease;
+    }
+    .p-card p { font-size: 0.83rem; color: var(--muted); margin-bottom: 1.35rem; transition: color 0.24s ease; }
+    .p-card:hover {
+      background: var(--noir); color: #ffffff; border-color: var(--noir);
+      transform: translateY(-4px); box-shadow: 0 18px 36px rgba(20, 14, 17, 0.2);
+    }
+    .p-card:hover h3 { color: #ffffff; }
+    .p-card:hover .p-price { color: var(--rose); }
+    .p-card:hover p { color: var(--muted-light); }
+    .p-card:hover .btn-dark { background: var(--rose); color: var(--noir); }
+    .p-card:hover .btn-rose { background: #e59ab0; color: var(--noir); }
+
+    /* ===========================
+       STYLES / OFFER GRID
+    =========================== */
+    .styles-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.25rem;
+    }
+    .style-card {
+      background: #ffffff; border: 1px solid var(--line-light); border-radius: 20px;
+      padding: 1.85rem; display: flex; flex-direction: column; gap: 0.7rem;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .style-card:hover { transform: translateY(-3px); border-color: var(--rose); }
+    .style-tag {
+      display: inline-flex; align-self: flex-start; font-size: 0.64rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase; padding: 0.3rem 0.75rem;
+      border-radius: 99px; background: var(--silk-2); color: var(--rose-deep);
+    }
+    .style-card h3 {
+      font-family: "Cormorant Garamond", serif; font-size: 1.55rem; font-weight: 500;
+      line-height: 1.15; color: var(--ink);
+    }
+    .style-card p { font-size: 0.86rem; color: var(--muted); }
+
+    /* ===========================
+       ORGANIZATIONAL RULES BOX (under Pricing)
+    =========================== */
+    .rules-box {
+      margin-top: 2.75rem; background: var(--noir); color: #ffffff;
+      border: 1px solid var(--line-dark); border-radius: 22px; padding: 2.25rem;
+      display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem; align-items: start;
+    }
+    .rules-box .eyebrow { color: var(--rose); }
+    .rules-box h3 {
+      font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 500;
+      line-height: 1.1; margin-bottom: 0.75rem;
+    }
+    .rules-box p { font-size: 0.88rem; color: var(--muted-light); }
+    .rules-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+    .rules-list li {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-dark);
+      border-radius: 14px; padding: 1rem 1.15rem; font-size: 0.85rem; color: var(--muted-light);
+    }
+    .rules-list li strong { color: #ffffff; }
+
+    /* ===========================
+       SOCIAL MEDIA BANNER
+    =========================== */
+    .social-banner {
+      background: radial-gradient(circle at 85% 20%, #2d1823 0%, var(--noir) 68%);
+      color: #ffffff; border: 1px solid var(--line-dark); border-radius: 24px;
+      padding: 2.75rem; display: flex; justify-content: space-between; align-items: center;
+      gap: 2rem; flex-wrap: wrap;
+    }
+    .social-banner .eyebrow { color: var(--champagne); }
+    .social-banner h2 {
+      font-family: "Cormorant Garamond", serif; font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+      font-weight: 500; line-height: 1.1; margin-bottom: 0.65rem;
+    }
+    .social-banner p { font-size: 0.9rem; color: var(--muted-light); max-width: 520px; }
+    .social-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    /* ===========================
+       REVIEWS (Google 4.7/5)
+    =========================== */
+    .reviews-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1.25rem;
+    }
+    .google-pill {
+      display: inline-flex; align-items: center; gap: 0.65rem;
+      background: #ffffff; border: 1px solid var(--line-light); border-radius: 99px;
+      padding: 0.55rem 1.15rem; font-size: 0.82rem; color: var(--muted);
+    }
+    .google-pill .g-stars { color: var(--rose-deep); letter-spacing: 0.08em; }
+    .google-pill strong { color: var(--ink); }
+
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.25rem;
+    }
+    .review-card {
+      background: #ffffff; border: 1px solid var(--line-light); border-radius: 20px;
+      padding: 1.85rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
+    }
+    .r-top { display: flex; justify-content: space-between; align-items: center; }
+    .r-stars { color: var(--rose-deep); font-size: 0.88rem; letter-spacing: 0.1em; }
+    .r-source {
+      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .r-text { font-size: 0.88rem; color: var(--ink); line-height: 1.65; }
+    .r-author { display: flex; align-items: center; gap: 0.75rem; }
+    .r-avatar {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--noir); color: var(--rose);
+      display: grid; place-items: center; font-family: "Cormorant Garamond", serif;
+      font-size: 1.15rem; font-weight: 600;
+    }
+    .r-author strong { display: block; font-size: 0.88rem; color: var(--ink); }
+    .r-author small { font-size: 0.75rem; color: var(--muted); }
+
+    /* ===========================
+       FAQ ACCORDION
+    =========================== */
+    .faq-list {
+      margin-top: 2rem; display: flex; flex-direction: column; gap: 0.85rem; max-width: 880px;
+    }
+    .faq-item {
+      background: #ffffff; border: 1px solid var(--line-light); border-radius: 18px;
+      overflow: hidden; transition: border-color 0.2s ease;
+    }
+    .faq-item.open { border-color: var(--rose); }
+    .faq-btn {
+      width: 100%; background: transparent; border: none; padding: 1.35rem 1.6rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      text-align: left; cursor: pointer; font-weight: 600; font-size: 0.96rem; color: var(--ink);
+    }
+    .faq-plus {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--silk);
+      color: var(--rose-deep); display: grid; place-items: center; flex-shrink: 0;
+      font-size: 1.1rem; font-weight: 500; transition: transform 0.22s ease, background 0.22s ease;
+    }
+    .faq-item.open .faq-plus { transform: rotate(45deg); background: var(--noir); color: #ffffff; }
+    .faq-body {
+      display: none; padding: 0 1.6rem 1.4rem; font-size: 0.88rem; color: var(--muted); line-height: 1.68;
+    }
+    .faq-item.open .faq-body { display: block; }
+    .faq-body strong { color: var(--ink); }
+
+    /* ===========================
+       DARK FINALE: Live Fitssey Widget + Google Map + Reviews
+    =========================== */
+    .finale {
+      background: var(--noir); color: #ffffff; padding: 5.5rem 0 3.5rem;
+    }
+    .finale .eyebrow { color: var(--rose); }
+    .finale .sec-h2 { color: #ffffff; }
+    .finale .sec-h2 em { color: var(--rose); }
+
+    .widget-frame {
+      background: #ffffff; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--line-dark); margin: 2rem 0 2.5rem;
+    }
+    .wf-head {
+      background: var(--noir-2); color: #ffffff; padding: 1.15rem 1.65rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .wf-head span { font-size: 0.82rem; color: var(--muted-light); }
+
+    .bottom-grid {
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 2rem; align-items: stretch;
+    }
+    .contact-card {
+      background: var(--noir-2); border: 1px solid var(--line-dark); border-radius: 20px;
+      padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem;
+    }
+    .cc-row { padding: 0.85rem 0; border-bottom: 1px solid var(--line-dark); }
+    .cc-row small { display: block; font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.25rem; }
+    .cc-row strong { font-size: 0.96rem; font-weight: 500; }
+
+    .map-box {
+      border-radius: 20px; overflow: hidden; border: 1px solid var(--line-dark); min-height: 300px;
+    }
+    .map-box iframe { width: 100%; height: 100%; min-height: 300px; border: none; display: block; }
+
+    .foot-bar {
+      margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line-dark);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      font-size: 0.76rem; color: var(--muted-light);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .path-grid, .p-panel.active, .styles-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .bento-info, .bottom-grid, .rules-box { grid-template-columns: 1fr; }
+      .sch-row { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    }
+    @media (max-width: 600px) {
+      .path-grid, .bento-stats, .p-panel.active, .styles-grid, .reviews-grid, .guide-checks, .sch-row { grid-template-columns: 1fr; }
+      .social-banner, .rules-box { padding: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-crest"><img src="assets/logo.png" alt="Gracja Ciała — logo" /></span>
+        <span class="brand-txt">Gracja Ciała<small>Pruszcz Gdański</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Nawigacja">
+        <a href="#zajecia">Zajęcia</a>
+        <a href="#studio">Pierwszy raz?</a>
+        <a href="#grafik">Grafik</a>
+        <a href="#cennik">Cennik</a>
+        <a href="#opinie">Opinie</a>
+        <a href="#faq">FAQ</a>
+        <a href="#fitssey-live">Zapisy Fitssey</a>
+      </nav>
+
+      <a href="https://app.fitssey.com/Gracjaciala" target="_blank" rel="noopener" class="btn btn-rose btn-sm">Panel Fitssey ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- STAGE HERO (Noir Velvet + Aerial Hoop & Pole Geometry) -->
+    <section class="stage-hero">
+      <div class="stage-hoop" aria-hidden="true"></div>
+      <div class="stage-pole" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="stage-center">
+          <span class="stage-kicker">Pole Dance · Aerial Hoop · Stretching · Pruszcz Gdański</span>
+          <h1>
+            Odkryj swoją siłę w<br />
+            <span class="kobiecej-bounce">kobiecej</span> odsłonie.
+          </h1>
+          <p class="stage-lead">
+            Kameralne studio tańca i akrobatyki powietrznej przy ul. Dobrowolskiego 6. Bez wymaganej siły na start — otwarty grafik, prawdziwy cennik i zapisy przez Fitssey.
+          </p>
+          <div class="stage-actions">
+            <a href="#grafik" class="btn btn-rose">Zobacz grafik zajęć ↓</a>
+            <a href="#fitssey-live" class="btn btn-outline-light">Zapisz się w Fitssey</a>
+          </div>
+        </div>
+
+        <!-- 4 Quick-Path Interactive Cards -->
+        <div class="path-grid">
+          <button type="button" class="path-card" data-day="wt" data-lvl="Intro-podstawy">
+            <div>
+              <span class="path-num">01 · OD ZERA</span>
+              <h3>Pierwszy raz na rurce</h3>
+              <p>Grupy naborowe Pole Dance P0 — zaczynasz spokojnie od podstaw.</p>
+            </div>
+            <span class="path-go">Pokaż terminy ↓</span>
+          </button>
+
+          <button type="button" class="path-card" data-day="czw" data-lvl="Wszystkie poziomy">
+            <div>
+              <span class="path-num">02 · W POWIETRZU</span>
+              <h3>Aerial Hoop (Koło)</h3>
+              <p>Akrobatyka na kole cyrkowym dla dorosłych — siła i gracja.</p>
+            </div>
+            <span class="path-go">Pokaż terminy ↓</span>
+          </button>
+
+          <button type="button" class="path-card" data-day="sob" data-lvl="Podstawowy">
+            <div>
+              <span class="path-num">03 · TANIEC</span>
+              <h3>Pole Choreo &amp; Exotic</h3>
+              <p>Płynność ruchu, muzykalność i pewność siebie przy rurce.</p>
+            </div>
+            <span class="path-go">Pokaż terminy ↓</span>
+          </button>
+
+          <button type="button" class="path-card" data-day="pt" data-lvl="Kids">
+            <div>
+              <span class="path-num">04 · OD 5 LAT</span>
+              <h3>Zajęcia dla dzieci</h3>
+              <p>Aerial Hoop oraz Akrobatyka na drążku (5–9 lat) przez zabawę.</p>
+            </div>
+            <span class="path-go">Pokaż terminy ↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moving 12-Class Ribbon -->
+    <div class="ribbon">
+      <div class="ribbon-track">
+        <a href="#grafik">Pole Dance P0</a><i>✦</i>
+        <a href="#grafik">Pole Dance P1–P3</a><i>✦</i>
+        <a href="#grafik">Pole Dance Mix</a><i>✦</i>
+        <a href="#grafik">Pole Choreo</a><i>✦</i>
+        <a href="#grafik">Exotic Basic 1</a><i>✦</i>
+        <a href="#grafik">Aerial Hoop (dorośli)</a><i>✦</i>
+        <a href="#grafik">Aerial Hoop (dzieci)</a><i>✦</i>
+        <a href="#grafik">Akrobatyka (5–9 lat)</a><i>✦</i>
+        <a href="#grafik">Stretching</a><i>✦</i>
+        <a href="#grafik">Szpagaty</a><i>✦</i>
+        <a href="#grafik">Pilates</a><i>✦</i>
+        <a href="#grafik">Pole Dance P0</a><i>✦</i>
+        <a href="#grafik">Pole Dance P1–P3</a><i>✦</i>
+        <a href="#grafik">Pole Dance Mix</a><i>✦</i>
+        <a href="#grafik">Pole Choreo</a><i>✦</i>
+        <a href="#grafik">Exotic Basic 1</a><i>✦</i>
+        <a href="#grafik">Aerial Hoop (dorośli)</a><i>✦</i>
+        <a href="#grafik">Aerial Hoop (dzieci)</a><i>✦</i>
+        <a href="#grafik">Akrobatyka (5–9 lat)</a><i>✦</i>
+        <a href="#grafik">Stretching</a><i>✦</i>
+        <a href="#grafik">Szpagaty</a><i>✦</i>
+        <a href="#grafik">Pilates</a><i>✦</i>
+      </div>
+    </div>
+
+    <!-- Nasze zajęcia (Pełna oferta stylów) -->
+    <section class="section section-alt" id="zajecia">
+      <div class="container">
+        <span class="eyebrow">Nasze zajęcia</span>
+        <h2 class="sec-h2">Wybierz ruch, który <em>pokochasz</em></h2>
+        <p style="color:var(--muted);max-width:620px;font-size:0.94rem;">
+          Kameralne grupy, indywidualne podejście i pełne wsparcie instruktorek — niezależnie od wieku i kondycji.
+        </p>
+
+        <div class="styles-grid">
+          <article class="style-card">
+            <span class="style-tag">Bestseller</span>
+            <h3>Pole Dance (od podstaw po zaawansowane)</h3>
+            <p>Połączenie tańca, akrobatyki i treningu siłowego. Budujesz siłę, gibkość i pewność siebie krok po kroku — od pierwszych obrotów po figury odwrócone.</p>
+          </article>
+          <article class="style-card">
+            <span class="style-tag">Zmysłowość</span>
+            <h3>Exotic Pole</h3>
+            <p>Kobieca, płynna choreografia przy rurce i na podłodze (floorwork), często na obcasach. Praca nad muzykalnością, gracją i ekspresją.</p>
+          </article>
+          <article class="style-card">
+            <span class="style-tag">Powietrze</span>
+            <h3>Akrobatyka Powietrzna (Aerial Hoop)</h3>
+            <p>Efektowne figury i sekwencje na zawieszonym kole cyrkowym. Niesamowita satysfakcja i trening całego ciała w powietrzu.</p>
+          </article>
+          <article class="style-card">
+            <span class="style-tag">Elastyczność</span>
+            <h3>Stretching &amp; Mobility</h3>
+            <p>Rozciąganie mięśni, otwieranie bioder i barków, praca nad szpagatami oraz zdrowym kręgosłupem. Idealne uzupełnienie Pole Dance.</p>
+          </article>
+          <article class="style-card">
+            <span class="style-tag">Dla najmłodszych</span>
+            <h3>Pole Kids / Akrobatyka</h3>
+            <p>Bezpieczne zajęcia rozwijające koordynację, siłę i równowagę dzieci oraz młodzieży poprzez zabawę i naukę efektownych figur.</p>
+          </article>
+          <article class="style-card">
+            <span class="style-tag">Na wyłączność</span>
+            <h3>Treningi indywidualne &amp; Panieńskie</h3>
+            <p>Zajęcia 1 na 1 dopasowane do Twojego tempa oraz niezapomniane wieczory panieńskie z nauką choreografii i pamiątkowym filmikiem.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Studio Stats + Interactive Beginner Guide -->
+    <section class="section" id="studio">
+      <div class="container">
+        <span class="eyebrow">Pierwszy raz w Gracji Ciała?</span>
+        <h2 class="sec-h2">Wszystko, co warto wiedzieć przed <em>pierwszą</em> wizytą</h2>
+
+        <div class="bento-info">
+          <div class="bento-stats">
+            <div class="bs-tile dark">
+              <strong>4.7 ★</strong>
+              <span>Średnia ocen w Google — kameralna atmosfera bez oceniania</span>
+            </div>
+            <div class="bs-tile">
+              <strong>2 sale</strong>
+              <span>Osobna Sala Pole Dance oraz Sala Dance (Aerial, Pilates, Stretching)</span>
+            </div>
+            <div class="bs-tile">
+              <strong>6 trenerek</strong>
+              <span>Ania R., Daria G., Sofiia O., Sylwia J., Weronika W., Yana L.</span>
+            </div>
+            <div class="bs-tile">
+              <strong>2,2 tys.+</strong>
+              <span>Społeczność kobiet na Instagramie i Facebooku</span>
+            </div>
+          </div>
+
+          <div class="guide-box">
+            <div>
+              <div class="guide-tabs">
+                <button type="button" class="g-tab active" data-g="pole">Na Pole Dance</button>
+                <button type="button" class="g-tab" data-g="aerial">Na Aerial Hoop</button>
+              </div>
+
+              <div class="guide-panel active" id="g-pole">
+                <h3>Co zabrać na pierwsze zajęcia Pole Dance?</h3>
+                <p>Nie musisz mieć siły ani być rozciągnięta — wszystkiego nauczysz się od zera na grupie P0.</p>
+                <ul class="guide-checks">
+                  <li>Krótkie spodenki (przyczepność skóry)</li>
+                  <li>Wygodny top / koszulka na ramiączkach</li>
+                  <li>Zero balsamu do ciała w dniu zajęć!</li>
+                  <li>Ćwiczymy boso lub w skarpetkach</li>
+                  <li>Woda i mały ręcznik</li>
+                  <li>Zdejmij pierścionki i bransoletki</li>
+                </ul>
+              </div>
+
+              <div class="guide-panel" id="g-aerial">
+                <h3>Co zabrać na pierwsze zajęcia Aerial Hoop?</h3>
+                <p>Koło cyrkowe pięknie wzmacnia plecy, brzuch i ramiona — strój ma przede wszystkim chronić skórę.</p>
+                <ul class="guide-checks">
+                  <li>Długie, przylegające legginsy (za kolano)</li>
+                  <li>Dopasowana bluzka lub body</li>
+                  <li>Skarpetki (najlepiej bez śliskiej podeszwy)</li>
+                  <li>Brak suwaków i biżuterii (nie zahaczają)</li>
+                  <li>Woda niegazowana</li>
+                  <li>Włosy związane w wygodny kucyk</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Real Weekly Schedule -->
+    <section class="section section-alt" id="grafik">
+      <div class="container">
+        <span class="eyebrow">Otwarty harmonogram (Poniedziałek – Niedziela)</span>
+        <h2 class="sec-h2">Aktualny grafik <em>zajęć</em></h2>
+
+        <div class="sch-shell">
+          <div class="sch-bar">
+            <div class="day-pills" id="dayPills">
+              <button type="button" class="d-pill active" data-day="pon">Poniedziałek</button>
+              <button type="button" class="d-pill" data-day="wt">Wtorek</button>
+              <button type="button" class="d-pill" data-day="sr">Środa</button>
+              <button type="button" class="d-pill" data-day="czw">Czwartek</button>
+              <button type="button" class="d-pill" data-day="pt">Piątek</button>
+              <button type="button" class="d-pill" data-day="sob">Sobota</button>
+              <button type="button" class="d-pill" data-day="nd">Niedziela</button>
+            </div>
+            <a href="#fitssey-live" style="font-size:0.74rem;color:var(--rose);font-weight:700;">Zapisy online przez Fitssey ↓</a>
+          </div>
+
+          <div class="sch-filters">
+            <select id="fTrainer" aria-label="Filtruj trenera">
+              <option value="all">Wszystkie trenerki</option>
+              <option value="Ania R.">Ania R.</option>
+              <option value="Daria G.">Daria G.</option>
+              <option value="Sofiia O.">Sofiia O.</option>
+              <option value="Sylwia J.">Sylwia J.</option>
+              <option value="Weronika W.">Weronika W.</option>
+              <option value="Yana L.">Yana L.</option>
+            </select>
+            <select id="fRoom" aria-label="Filtruj salę">
+              <option value="all">Obie sale</option>
+              <option value="Sala Pole Dance">Sala Pole Dance</option>
+              <option value="Sala Dance">Sala Dance</option>
+            </select>
+            <select id="fLevel" aria-label="Filtruj poziom">
+              <option value="all">Wszystkie poziomy</option>
+              <option value="Intro-podstawy">Intro-podstawy (P0)</option>
+              <option value="Początkujący">Początkujący (P1)</option>
+              <option value="Podstawowy">Podstawowy (Exotic)</option>
+              <option value="Wszystkie poziomy">Wszystkie poziomy</option>
+              <option value="Kids">Zajęcia dla dzieci</option>
+            </select>
+            <button type="button" class="sch-reset" id="fReset">Wyczyść filtry</button>
+          </div>
+
+          <div class="sch-rows" id="schRows"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 100% Complete Official Fitssey Pricing — Separate Tab for Every Class! -->
+    <section class="section" id="cennik">
+      <div class="container">
+        <span class="eyebrow">Pełny, oficjalny cennik z Fitssey</span>
+        <h2 class="sec-h2">Wybierz zajęcia i sprawdź <em>wszystkie karnety</em></h2>
+
+        <div class="p-tabs" id="priceCatTabs">
+          <button type="button" class="p-tab active" data-cat="pole">Pole Dance</button>
+          <button type="button" class="p-tab" data-cat="aerial">Aerial Hoop</button>
+          <button type="button" class="p-tab" data-cat="exotic">Exotic Dance</button>
+          <button type="button" class="p-tab" data-cat="choreo">Pole Choreo</button>
+          <button type="button" class="p-tab" data-cat="stretch">Stretching</button>
+          <button type="button" class="p-tab" data-cat="pilates">Pilates</button>
+          <button type="button" class="p-tab" data-cat="forma">Forma &amp; Relax &amp; Roll</button>
+          <button type="button" class="p-tab" data-cat="hoop_spec">Hoop Flex / Mobility / Power</button>
+          <button type="button" class="p-tab" data-cat="szpagat">Kurs Szpagatu</button>
+          <button type="button" class="p-tab" data-cat="kids">Pole Kids &amp; Junior</button>
+          <button type="button" class="p-tab" data-cat="tance">Tańce dla dzieci</button>
+          <button type="button" class="p-tab" data-cat="wynajem">Wynajem sali</button>
+        </div>
+
+        <div class="p-panel active" id="priceCardsGrid"></div>
+
+        <!-- Official Organizational Rules Box from Fitssey -->
+        <div class="rules-box">
+          <div>
+            <span class="eyebrow">Ważne zasady w Gracji Ciała</span>
+            <h3>Informacje organizacyjne</h3>
+            <p>Pracujemy w kameralnych grupach <strong style="color:#fff;">od 5 do 8 osób</strong>, dzięki czemu każda uczestniczka otrzymuje indywidualną uwagę instruktora i czuje się komfortowo oraz bezpiecznie.</p>
+          </div>
+          <ul class="rules-list">
+            <li><strong>Odwoływanie zajęć:</strong> Rezygnacja z zajęć jest możliwa najpóźniej <strong>12 godzin</strong> przed ich rozpoczęciem.</li>
+            <li><strong>Ważność karnetu:</strong> Karnet jest ważny wyłącznie przez <strong>4 tygodnie (28 dni)</strong> od daty zakupu i nie ma możliwości jego przedłużenia.</li>
+            <li><strong>Karty MultiSport, Medicover, PZU:</strong> W ramach programów partnerskich istnieje możliwość zakupu wyłącznie karnetu (zajęcia jednorazowe nie są dostępne), z wpłatą kaucji zwrotnej.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Media Strip -->
+    <section class="section section-alt" id="social">
+      <div class="container">
+        <div class="social-banner">
+          <div>
+            <span class="eyebrow">Nasze social media</span>
+            <h2>Zobacz salę, rolki i atmosferę na żywo</h2>
+            <p>Codziennie dzielimy się fragmentami treningów, figurami na rurce i kole oraz nowymi naborami na naszym Instagramie i Facebooku.</p>
+          </div>
+          <div class="social-actions">
+            <a href="https://www.instagram.com/pole_dance_gracja_ciala/" target="_blank" rel="noopener" class="btn btn-rose">
+              Instagram · @pole_dance_gracja_ciala ↗
+            </a>
+            <a href="https://www.facebook.com/PoleDanceGracjaCialaa" target="_blank" rel="noopener" class="btn btn-outline-light">
+              Facebook · 2,2 tys.+ obserwujących ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Reviews Section -->
+    <section class="section" id="opinie">
+      <div class="container">
+        <div class="reviews-head">
+          <div>
+            <span class="eyebrow">Opinie kursantek</span>
+            <h2 class="sec-h2">Dlaczego dziewczyny <em>wracają</em> na salę?</h2>
+          </div>
+          <div class="google-pill">
+            <span class="g-stars">★★★★★</span>
+            <strong>4,7 / 5</strong>
+            <span>na podstawie opinii w Google</span>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div>
+              <div class="r-top">
+                <span class="r-stars">★★★★★</span>
+                <span class="r-source">Google</span>
+              </div>
+              <p class="r-text" style="margin-top:0.85rem;">
+                „Cudowne miejsce z niesamowitą atmosferą! Przyszłam bez żadnego doświadczenia i ze stresem, a wyszłam zachwycona i pełna energii. Instruktorki tłumaczą wszystko cierpliwie i z sercem.”
+              </p>
+            </div>
+            <div class="r-author">
+              <span class="r-avatar">K</span>
+              <div><strong>Karolina</strong><small>Kursantka Pole Dance</small></div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="r-top">
+                <span class="r-stars">★★★★★</span>
+                <span class="r-source">Google</span>
+              </div>
+              <p class="r-text" style="margin-top:0.85rem;">
+                „Piękna, zadbana sala w Pruszczu Gdańskim, super sprzęt i kameralne grupy. W końcu miejsce, w którym każda z nas czuje wsparcie i motywację zamiast oceniania. Polecam z całego serca!”
+              </p>
+            </div>
+            <div class="r-author">
+              <span class="r-avatar">M</span>
+              <div><strong>Martyna</strong><small>Exotic &amp; Stretching</small></div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="r-top">
+                <span class="r-stars">★★★★★</span>
+                <span class="r-source">Google</span>
+              </div>
+              <p class="r-text" style="margin-top:0.85rem;">
+                „Świetne zajęcia z akrobatyki powietrznej i Pole Dance. Już po kilku tygodniach czuć ogromną różnicę w sile i pewności siebie. Najlepszy prezent, jaki można sobie zrobić!”
+              </p>
+            </div>
+            <div class="r-author">
+              <span class="r-avatar">A</span>
+              <div><strong>Agnieszka</strong><small>Aerial Hoop &amp; Pole</small></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <span class="eyebrow">Najczęstsze pytania</span>
+        <h2 class="sec-h2">Wszystko, co warto wiedzieć przed <em>startem</em></h2>
+        <p style="color:var(--muted);max-width:620px;font-size:0.94rem;">
+          Zebrałyśmy odpowiedzi na pytania, które najczęściej zadają osoby wybierające się do nas po raz pierwszy.
+        </p>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-btn" aria-expanded="true">
+              <span>Czy muszę mieć siłę lub być rozciągnięta przed pierwszymi zajęciami?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              Absolutnie nie! Grupy <strong>Pole Dance P0 (nabór)</strong> oraz otwarte zajęcia Aerial są stworzone właśnie dla osób zaczynających od zupełnego zera. Siłę, koordynację i gibkość budujesz stopniowo na kolejnych treningach w swoim tempie.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Jak ubrać się na Pole Dance, a jak na Aerial Hoop?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              Na <strong>Pole Dance</strong> zabierz krótkie spodenki i top (skóra daje przyczepność do rurki) — ćwiczymy boso lub w skarpetkach i <strong>nie smarujemy ciała balsamem</strong> w dniu zajęć. Na <strong>Aerial Hoop</strong> ubierz długie legginsy i przylegającą bluzkę, które ochronią skórę pod kolanami i na plecach.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Jak zapisać się na zajęcia i opłacić karnet?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              Wszystkie zapisy i płatności online realizujemy w naszym panelu <strong>Fitssey</strong> (znajdziesz go bezpośrednio na dole strony). Zakładasz darmowe konto, wybierasz zajęcia lub karnet i opłacasz je w kilka sekund.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Co jeśli wypadnie mi coś nagłego i nie mogę przyjść?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              Swoją obecność możesz wygodnie wypisać jednym kliknięciem w panelu <strong>Fitssey</strong> najpóźniej <strong>12 godzin</strong> przed rozpoczęciem zajęć — dzięki temu wejście z karnetu nie przepada, a miejsce zwalnia się dla kolejnej osoby.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Od jakiego wieku dzieci mogą uczęszczać na zajęcia?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              Zapraszamy dzieci już <strong>od 5. roku życia</strong> na zajęcia <em>Akrobatyka na drążku (5–9 lat)</em>, <em>Pole Junior (10–14 lat)</em> oraz <em>Aerial Hoop (dzieci)</em>. Zajęcia prowadzone są w bezpiecznych, kameralnych grupach przez doświadczone instruktorki.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK FINALE: Live Fitssey Widget + Map + Contact -->
+    <section class="finale" id="fitssey-live">
+      <div class="container">
+        <span class="eyebrow">Rezerwacje i płatności online</span>
+        <h2 class="sec-h2">Zapisz się bezpośrednio w <em>Fitssey</em></h2>
+
+        <div class="widget-frame">
+          <div class="wf-head">
+            <div>
+              <strong>Panel rezerwacji Gracja Ciała na żywo</strong>
+              <span style="display:block;">Wszystkie rezerwacje miejsc i płatności online realizujemy w Fitssey</span>
+            </div>
+            <a href="https://app.fitssey.com/Gracjaciala" target="_blank" rel="noopener" class="btn btn-rose btn-sm">Otwórz w osobnym oknie ↗</a>
+          </div>
+          <iframe title="Fitssey Gracja Ciała" src="https://app.fitssey.com/Gracjaciala/frontoffice" style="width:100%;height:600px;border:none;display:block;" loading="lazy"></iframe>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="contact-card">
+            <div>
+              <div class="cc-row"><small>Adres studia</small><strong>ul. Dobrowolskiego 6, 83-000 Pruszcz Gdański</strong></div>
+              <div class="cc-row"><small>Rezerwacje i płatności online 24/7</small><strong><a href="https://app.fitssey.com/Gracjaciala" target="_blank" rel="noopener" style="text-decoration:underline;">app.fitssey.com/Gracjaciala ↗</a></strong></div>
+              <div class="cc-row"><small>Social Media</small><strong>
+                <a href="https://www.instagram.com/pole_dance_gracja_ciala/" target="_blank" rel="noopener" style="text-decoration:underline;">IG: @pole_dance_gracja_ciala</a> ·
+                <a href="https://www.facebook.com/PoleDanceGracjaCialaa" target="_blank" rel="noopener" style="text-decoration:underline;">FB: @PoleDanceGracjaCialaa</a>
+              </strong></div>
+              <div class="cc-row" style="border:none;font-size:0.82rem;color:var(--muted-light);">
+                ✓ Wybierz grupę lub karnet · ✓ Bezpieczna płatność online 24/7 · ✓ Natychmiastowe potwierdzenie miejsca
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=ul.+Dobrowolskiego+6+Pruszcz+Gda%C5%84ski" target="_blank" rel="noopener" class="btn btn-rose btn-sm">Wyznacz trasę w Google Maps ↗</a>
+              <a href="https://www.instagram.com/pole_dance_gracja_ciala/" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Instagram ↗</a>
+              <a href="https://www.facebook.com/PoleDanceGracjaCialaa" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Facebook ↗</a>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <iframe title="Mapa Gracja Ciała" src="https://maps.google.com/maps?q=Dobrowolskiego+6,+Pruszcz+Gda%C5%84ski&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="foot-bar">
+          <span>© 2026 Gracja Ciała — Pruszcz Gdański · Koncepcja V2 (podgląd)</span>
+          <a href="#top">Wróć na górę ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const schedule = {
+      pon: [
+        { time: "16:00 – 16:50", dur: "50 min", title: "Pole Junior (10–14 lat)", room: "Sala Pole Dance", coach: "Sylwia J.", lvl: "Kids" },
+        { time: "17:00 – 17:50", dur: "50 min", title: "Aerial Hoop (dzieci)", room: "Sala Dance", coach: "Ania R.", lvl: "Kids" },
+        { time: "17:00 – 18:00", dur: "60 min", title: "Pole Dance P0 (nabór)", room: "Sala Pole Dance", coach: "Sylwia J.", lvl: "Intro-podstawy" },
+        { time: "18:00 – 19:00", dur: "60 min", title: "Aerial Hoop (dorośli)", room: "Sala Dance", coach: "Ania R.", lvl: "Wszystkie poziomy" },
+        { time: "18:05 – 19:05", dur: "60 min", title: "Pole Dance P1", room: "Sala Pole Dance", coach: "Sylwia J.", lvl: "Początkujący" },
+        { time: "19:10 – 20:10", dur: "60 min", title: "Stretching", room: "Sala Pole Dance", coach: "Sylwia J.", lvl: "Wszystkie poziomy" },
+        { time: "20:15 – 21:15", dur: "60 min", title: "Pole Dance Mix", room: "Sala Pole Dance", coach: "Sylwia J.", lvl: "Wszystkie poziomy" }
+      ],
+      wt: [
+        { time: "09:00 – 10:00", dur: "60 min", title: "Pole Dance Mix", room: "Sala Pole Dance", coach: "Sylwia J.", lvl: "Wszystkie poziomy" },
+        { time: "10:05 – 11:05", dur: "60 min", title: "Stretching", room: "Sala Pole Dance", coach: "Sylwia J.", lvl: "Wszystkie poziomy" },
+        { time: "17:00 – 17:50", dur: "50 min", title: "Aerial Hoop (dzieci)", room: "Sala Dance", coach: "Ania R.", lvl: "Kids" },
+        { time: "17:00 – 18:00", dur: "60 min", title: "Pole Dance P0", room: "Sala Pole Dance", coach: "Sylwia J.", lvl: "Intro-podstawy" },
+        { time: "18:00 – 19:00", dur: "60 min", title: "Aerial Hoop (dorośli)", room: "Sala Dance", coach: "Ania R.", lvl: "Wszystkie poziomy" },
+        { time: "18:05 – 19:05", dur: "60 min", title: "Pole Dance P1", room: "Sala Pole Dance", coach: "Sylwia J.", lvl: "Początkujący" },
+        { time: "20:15 – 21:15", dur: "60 min", title: "Pole Dance P0 (nabór)", room: "Sala Pole Dance", coach: "Sylwia J.", lvl: "Intro-podstawy" }
+      ],
+      sr: [
+        { time: "16:00 – 17:00", dur: "60 min", title: "Pole Dance Mix", room: "Sala Pole Dance", coach: "Sylwia J.", lvl: "Wszystkie poziomy" },
+        { time: "17:00 – 18:00", dur: "60 min", title: "Pilates", room: "Sala Dance", coach: "Yana L.", lvl: "Wszystkie poziomy" },
+        { time: "17:00 – 18:00", dur: "60 min", title: "Pole Dance P0 (nabór)", room: "Sala Pole Dance", coach: "Ania R.", lvl: "Intro-podstawy" },
+        { time: "18:05 – 19:00", dur: "55 min", title: "Akrobatyka na drążku (5–9 lat)", room: "Sala Pole Dance", coach: "Weronika W.", lvl: "Kids" },
+        { time: "19:10 – 20:10", dur: "60 min", title: "Pole Choreo", room: "Sala Pole Dance", coach: "Weronika W.", lvl: "Wszystkie poziomy" }
+      ],
+      czw: [
+        { time: "09:00 – 10:00", dur: "60 min", title: "Pole Dance Mix", room: "Sala Pole Dance", coach: "Ania R.", lvl: "Wszystkie poziomy" },
+        { time: "17:00 – 17:50", dur: "50 min", title: "Aerial Hoop (dzieci)", room: "Sala Dance", coach: "Ania R.", lvl: "Kids" },
+        { time: "17:00 – 18:00", dur: "60 min", title: "Pole Dance P1", room: "Sala Pole Dance", coach: "Daria G.", lvl: "Początkujący" },
+        { time: "18:00 – 19:00", dur: "60 min", title: "Aerial Hoop (dorośli)", room: "Sala Dance", coach: "Ania R.", lvl: "Wszystkie poziomy" },
+        { time: "19:10 – 20:10", dur: "60 min", title: "Stretching", room: "Sala Pole Dance", coach: "Yana L.", lvl: "Wszystkie poziomy" }
+      ],
+      pt: [
+        { time: "16:00 – 17:00", dur: "60 min", title: "Aerial (dzieci)", room: "Sala Dance", coach: "Sofiia O.", lvl: "Kids" },
+        { time: "16:00 – 16:50", dur: "50 min", title: "Akrobatyka na drążku (5–9 lat)", room: "Sala Pole Dance", coach: "Yana L.", lvl: "Kids" },
+        { time: "17:00 – 18:00", dur: "60 min", title: "Pole Dance P0 (nabór)", room: "Sala Pole Dance", coach: "Ania R.", lvl: "Intro-podstawy" },
+        { time: "18:05 – 19:05", dur: "60 min", title: "Pole Dance Mix", room: "Sala Pole Dance", coach: "Ania R.", lvl: "Wszystkie poziomy" },
+        { time: "19:00 – 20:00", dur: "60 min", title: "Szpagaty", room: "Sala Dance", coach: "Sofiia O.", lvl: "Wszystkie poziomy" }
+      ],
+      sob: [
+        { time: "09:00 – 10:00", dur: "60 min", title: "Pole Dance Mix", room: "Sala Pole Dance", coach: "Weronika W.", lvl: "Wszystkie poziomy" },
+        { time: "10:05 – 11:05", dur: "60 min", title: "Exotic Basic 1", room: "Sala Pole Dance", coach: "Weronika W.", lvl: "Podstawowy" },
+        { time: "10:05 – 11:05", dur: "60 min", title: "Stretching", room: "Sala Dance", coach: "Yana L.", lvl: "Wszystkie poziomy" },
+        { time: "11:10 – 12:10", dur: "60 min", title: "Pilates", room: "Sala Dance", coach: "Yana L.", lvl: "Wszystkie poziomy" }
+      ],
+      nd: [
+        { time: "11:00 – 12:00", dur: "60 min", title: "Aerial (dzieci)", room: "Sala Dance", coach: "Sofiia O.", lvl: "Kids" },
+        { time: "12:00 – 13:00", dur: "60 min", title: "Aerial (dorośli)", room: "Sala Dance", coach: "Sofiia O.", lvl: "Wszystkie poziomy" },
+        { time: "13:00 – 14:00", dur: "60 min", title: "Szpagaty", room: "Sala Dance", coach: "Sofiia O.", lvl: "Wszystkie poziomy" }
+      ]
+    };
+
+    let activeDay = "pon";
+    const rowsEl = document.getElementById("schRows");
+    const fTrainer = document.getElementById("fTrainer");
+    const fRoom = document.getElementById("fRoom");
+    const fLevel = document.getElementById("fLevel");
+
+    function renderSch() {
+      const t = fTrainer.value, r = fRoom.value, l = fLevel.value;
+      const items = (schedule[activeDay] || []).filter((x) =>
+        (t === "all" || x.coach === t) &&
+        (r === "all" || x.room === r) &&
+        (l === "all" || x.lvl === l)
+      );
+      if (!items.length) {
+        rowsEl.innerHTML = `<p style="padding:1.5rem 0;color:var(--muted);text-align:center;">Brak zajęć dla wybranych filtrów w tym dniu. Zmień dzień lub wyczyść filtry.</p>`;
+        return;
+      }
+      rowsEl.innerHTML = items.map((x) => `
+        <div class="sch-row">
+          <div class="sr-time">${x.time}<small>${x.dur}</small></div>
+          <div class="sr-name"><strong>${x.title}</strong><span>${x.room}</span></div>
+          <div class="sr-coach">Trenerka: <strong>${x.coach}</strong></div>
+          <div><span class="sr-lvl">${x.lvl}</span></div>
+          <a href="#fitssey-live" class="btn btn-dark btn-sm">Zapisz się</a>
+        </div>`).join("");
+    }
+
+    document.querySelectorAll(".d-pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".d-pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        activeDay = b.dataset.day;
+        renderSch();
+      });
+    });
+    [fTrainer, fRoom, fLevel].forEach((s) => s.addEventListener("change", renderSch));
+    document.getElementById("fReset").addEventListener("click", () => {
+      fTrainer.value = "all"; fRoom.value = "all"; fLevel.value = "all"; renderSch();
+    });
+
+    // Hero Quick-Path buttons jump straight into filtered schedule
+    document.querySelectorAll(".path-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        activeDay = card.dataset.day;
+        document.querySelectorAll(".d-pill").forEach((x) => x.classList.toggle("active", x.dataset.day === activeDay));
+        fTrainer.value = "all"; fRoom.value = "all";
+        fLevel.value = [...fLevel.options].some((o) => o.value === card.dataset.lvl) ? card.dataset.lvl : "all";
+        renderSch();
+        document.getElementById("grafik").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    // Guide tabs
+    document.querySelectorAll(".g-tab").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".g-tab").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll(".guide-panel").forEach((p) => p.classList.remove("active"));
+        b.classList.add("active");
+        document.getElementById("g-" + b.dataset.g).classList.add("active");
+      });
+    });
+
+    // Complete Official Fitssey Pricing per Class Category
+    const priceByClass = {
+      pole: [
+        { name: "Pierwsze próbne", price: "30 zł", desc: "1 sesja · ważne 7 dni. Jednorazowo na start na dowolne zajęcia." },
+        { name: "Wejście jednorazowe", price: "60 zł", desc: "1 sesja · ważne 28 dni. Pole Dance, Exotic Dance, Aerial Hoop." },
+        { name: "Karnet 4", price: "180 zł", desc: "4 sesje · ważny 28 dni. Pole Dance, Exotic Dance." },
+        { name: "Karnet 8", price: "320 zł", desc: "8 sesji · ważny 28 dni. Pole Dance, Exotic Dance, Aerial Hoop.", feat: true },
+        { name: "Karnet 12", price: "420 zł", desc: "12 sesji · ważny 28 dni. Pole Dance, Exotic Dance, Aerial Hoop." },
+        { name: "Karnet 16", price: "500 zł", desc: "16 sesji · ważny 28 dni od daty zakupu." },
+        { name: "Karnet 8 / 12 (Pole + Stretching)", price: "280 / 360 zł", desc: "8 sesji (280 zł) lub 12 sesji (360 zł) · łączony ze stretchingiem." },
+        { name: "Karnet Open", price: "550 zł", desc: "Nielimitowany dostęp do wszystkich zajęć · 28 dni.", feat: true },
+        { name: "Indywidualne 1:1", price: "160 zł", desc: "1 sesja · ważne 1 tydzień od daty zakupu." },
+        { name: "MultiSport / Medicover / PZU (4 / 8 / 12)", price: "60 / 120 / 180 zł", desc: "Dopłata dla posiadaczy kart sportowych · 28 dni." }
+      ],
+      aerial: [
+        { name: "Pierwsze próbne", price: "30 zł", desc: "1 sesja · ważne 7 dni. Jednorazowo na start." },
+        { name: "Wejście jednorazowe (dorośli / dzieci)", price: "60 / 50 zł", desc: "1 sesja · ważne 28 dni." },
+        { name: "Karnet 4 / 8 / 12 / 16", price: "180 / 320 / 420 / 500 zł", desc: "Pole Dance, Exotic Dance, Aerial Hoop · ważne 28 dni.", feat: true },
+        { name: "Kids / Junior 4 / 8 / 12", price: "170 / 300 / 380 zł", desc: "Pole Dance, Aerial Hoop dla dzieci i młodzieży · 28 dni." },
+        { name: "Karnet 8 / 12 (Pole + Stretching)", price: "280 / 360 zł", desc: "Pakiet łączony na rurkę, kółka i stretching · 28 dni." },
+        { name: "Karnet Open", price: "550 zł", desc: "Nielimitowany dostęp do wszystkich zajęć · 28 dni.", feat: true },
+        { name: "Indywidualne 1:1", price: "160 zł", desc: "1 sesja · ważne 1 tydzień od zakupu." },
+        { name: "Wynajem sali 2 (3 os. / 4 os.)", price: "100 / 120 zł", desc: "Sala z kołami na 1 godzinę · ważne 1 tydzień." },
+        { name: "MultiSport / Medicover / PZU (4 / 8 / 12)", price: "60 / 120 / 180 zł", desc: "Dopłata z kartą sportową · 28 dni." }
+      ],
+      exotic: [
+        { name: "Pierwsze próbne", price: "30 zł", desc: "1 sesja · ważne 7 dni." },
+        { name: "Wejście jednorazowe", price: "60 zł", desc: "1 sesja · ważne 28 dni. Exotic Dance / Pole Dance." },
+        { name: "Karnet 4 / 8 / 12 / 16", price: "180 / 320 / 420 / 500 zł", desc: "Ważne 28 dni od daty zakupu.", feat: true },
+        { name: "Karnet 8 / 12 (Pole + Stretching)", price: "280 / 360 zł", desc: "Pakiet łączony · 28 dni." },
+        { name: "Karnet Open", price: "550 zł", desc: "Nielimitowany dostęp do wszystkich zajęć · 28 dni.", feat: true },
+        { name: "Indywidualne 1:1", price: "160 zł", desc: "1 sesja · ważne 1 tydzień." },
+        { name: "MultiSport / Medicover / PZU (4 / 8 / 12)", price: "60 / 120 / 180 zł", desc: "Dopłata dla posiadaczy kart sportowych · 28 dni." }
+      ],
+      choreo: [
+        { name: "Pierwsze próbne", price: "30 zł", desc: "1 sesja · ważne 7 dni." },
+        { name: "Wejście jednorazowe", price: "60 zł", desc: "1 sesja · ważne 28 dni." },
+        { name: "Karnet 4 / 8 / 12 / 16", price: "180 / 320 / 420 / 500 zł", desc: "Pole Choreo, Pole Dance, Exotic, Aerial · 28 dni.", feat: true },
+        { name: "Karnet 8 / 12 (Pole + Stretching)", price: "280 / 360 zł", desc: "Pakiet łączony · 28 dni." },
+        { name: "Karnet Open", price: "550 zł", desc: "Nielimitowane wejścia · 28 dni." },
+        { name: "Indywidualne 1:1", price: "160 zł", desc: "1 sesja · ważne 1 tydzień." },
+        { name: "MultiSport / Medicover / PZU (4 / 8 / 12)", price: "60 / 120 / 180 zł", desc: "Dopłata z kartą sportową · 28 dni." }
+      ],
+      stretch: [
+        { name: "Pierwsze próbne", price: "30 zł", desc: "1 sesja · ważne 7 dni." },
+        { name: "Wejście jednorazowe", price: "50 zł", desc: "1 sesja · Stretching, Pilates, Forma, Relax & Roll · 28 dni." },
+        { name: "Stretching 4", price: "160 zł", desc: "4 sesje · ważny 28 dni od zakupu." },
+        { name: "Stretching 8", price: "260 zł", desc: "8 sesji · ważny 28 dni od zakupu.", feat: true },
+        { name: "Stretching 12", price: "340 zł", desc: "12 sesji · ważny 28 dni od zakupu." },
+        { name: "Karnet 8 / 12 (Pole + Stretching)", price: "280 / 360 zł", desc: "Rurka / kółka + stretching · 28 dni." },
+        { name: "Karnet Open", price: "550 zł", desc: "Nielimitowany dostęp · 28 dni." },
+        { name: "Indywidualne 1:1", price: "160 zł", desc: "1 sesja · ważne 1 tydzień." },
+        { name: "MultiSport / Medicover / PZU (4 / 8 / 12)", price: "60 / 120 / 180 zł", desc: "Dopłata z kartą sportową · 28 dni." }
+      ],
+      pilates: [
+        { name: "Pierwsze próbne", price: "30 zł", desc: "1 sesja · ważne 7 dni." },
+        { name: "Wejście jednorazowe", price: "50 zł", desc: "1 sesja · Pilates, Stretching, Forma, Relax & Roll · 28 dni." },
+        { name: "Pilates 4", price: "160 zł", desc: "4 sesje · ważny 28 dni od pierwszej wizyty." },
+        { name: "Pilates 8", price: "260 zł", desc: "8 sesji · ważny 28 dni od pierwszej wizyty.", feat: true },
+        { name: "Karnet 8 / 12 (Pole + Stretching)", price: "280 / 360 zł", desc: "Pakiet łączony · 28 dni." },
+        { name: "Karnet Open", price: "550 zł", desc: "Nielimitowany dostęp · 28 dni." },
+        { name: "Indywidualne 1:1", price: "160 zł", desc: "1 sesja · ważne 1 tydzień." },
+        { name: "MultiSport / Medicover / PZU (4 / 8 / 12)", price: "60 / 120 / 180 zł", desc: "Dopłata z kartą sportową · 28 dni." }
+      ],
+      forma: [
+        { name: "Pierwsze próbne", price: "30 zł", desc: "1 sesja · ważne 7 dni." },
+        { name: "Wejście jednorazowe", price: "50 zł", desc: "1 sesja · Forma, Relax & Roll, Stretching, Pilates · 28 dni." },
+        { name: "Karnet 4 / 8 / 16", price: "180 / 320 / 500 zł", desc: "Dostęp również do Pole Dance, Exotic i Aerial · 28 dni." },
+        { name: "Karnet 8 / 12 (Pole + Stretching)", price: "280 / 360 zł", desc: "Pakiet łączony na wszystkie zajęcia · 28 dni.", feat: true },
+        { name: "Karnet Open", price: "550 zł", desc: "Nielimitowane wejścia · 28 dni." },
+        { name: "MultiSport / Medicover / PZU (4 / 8 / 12)", price: "60 / 120 / 180 zł", desc: "Dopłata z kartą sportową · 28 dni." }
+      ],
+      hoop_spec: [
+        { name: "Karnet 4", price: "180 zł", desc: "4 sesje · Hoop Flex, Hoop Mobility, Hoop Power · 28 dni." },
+        { name: "Karnet 8", price: "320 zł", desc: "8 sesji · Hoop Flex, Mobility, Power, Aerial · 28 dni.", feat: true },
+        { name: "Karnet 12", price: "420 zł", desc: "12 sesji · ważny 28 dni." },
+        { name: "Karnet 16", price: "500 zł", desc: "16 sesji · ważny 28 dni." },
+        { name: "Karnet 8 / 12 (Pole + Stretching)", price: "280 / 360 zł", desc: "Również dla Hoop Teens (8 sesji: 280 zł) · 28 dni." }
+      ],
+      szpagat: [
+        { name: "PZU Sport 4", price: "60 zł", desc: "4 sesje · ważny 28 dni od zakupu." },
+        { name: "PZU Sport 8", price: "120 zł", desc: "8 sesji · ważny 28 dni od zakupu.", feat: true },
+        { name: "Zajęcia indywidualne (Szpagaty)", price: "160 zł", desc: "1 sesja 1:1 · ważne 1 tydzień od zakupu." }
+      ],
+      kids: [
+        { name: "Pierwsze próbne", price: "30 zł", desc: "1 sesja · ważne 7 dni. Na start dla dziecka." },
+        { name: "Wejście jednorazowe", price: "50 zł", desc: "1 sesja · wszystkie zajęcia dla dzieci · 28 dni." },
+        { name: "Kids / Junior 4", price: "170 zł", desc: "4 sesje · Pole Dance Kids/Junior, Aerial Hoop · 28 dni." },
+        { name: "Kids / Junior 8", price: "300 zł", desc: "8 sesji · Pole Dance Kids/Junior, Aerial Hoop · 28 dni.", feat: true },
+        { name: "Kids / Junior 12", price: "380 zł", desc: "12 sesji · Pole Dance Kids/Junior, Aerial Hoop · 28 dni." },
+        { name: "Kids / Junior 16", price: "480 zł", desc: "16 sesji · ważny 28 dni." },
+        { name: "Stretching dla dzieci / Karnet 8 łączony", price: "280 zł", desc: "8 sesji · ważny 28 dni." },
+        { name: "Medicover / PZU Sport (4 / 8 / 12)", price: "60 / 120 / 180 zł", desc: "Dopłata z kartą sportową · 28 dni." },
+        { name: "Indywidualne 1:1", price: "160 zł", desc: "1 sesja · ważne 1 tydzień." }
+      ],
+      tance: [
+        { name: "Pierwsze próbne", price: "30 zł", desc: "1 sesja · ważne 7 dni." },
+        { name: "Wejście jednorazowe", price: "50 zł", desc: "1 sesja · wszystkie zajęcia dla dzieci · 28 dni." },
+        { name: "Tańce dla dzieci 4", price: "170 zł", desc: "4 sesje · ważny 28 dni od zakupu." },
+        { name: "Tańce dla dzieci 8", price: "280 zł", desc: "8 sesji · ważny 28 dni od zakupu.", feat: true },
+        { name: "Kids / Junior 16", price: "480 zł", desc: "16 sesji · ważny 28 dni." },
+        { name: "PZU Sport (4 / 8 / 12)", price: "60 / 120 / 180 zł", desc: "Dopłata z kartą PZU Sport · 28 dni." }
+      ],
+      wynajem: [
+        { name: "Wynajem sali 2 (3 osoby)", price: "100 zł", desc: "1h · Sala z kołami (3 osoby) · ważne 1 tydzień od zakupu.", feat: true },
+        { name: "Wynajem sali 2 (4 osoby)", price: "120 zł", desc: "1h · Sala z kołami (4 osoby) · ważne 1 tydzień od zakupu.", feat: true },
+        { name: "Zajęcia indywidualne 1:1", price: "160 zł", desc: "1 sesja z instruktorką · ważne 1 tydzień od zakupu." }
+      ]
+    };
+
+    const priceCardsGrid = document.getElementById("priceCardsGrid");
+    function renderPrices(cat) {
+      const list = priceByClass[cat] || [];
+      priceCardsGrid.innerHTML = list.map((item) => `
+        <article class="p-card ${item.feat ? "featured" : ""}">
+          <div>
+            <h3>${item.name}</h3>
+            <div class="p-price">${item.price}</div>
+            <p>${item.desc}</p>
+          </div>
+          <a href="#fitssey-live" class="btn ${item.feat ? "btn-rose" : "btn-dark"} btn-sm">Wybierz w Fitssey</a>
+        </article>`).join("");
+    }
+
+    document.querySelectorAll("#priceCatTabs .p-tab").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#priceCatTabs .p-tab").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        renderPrices(b.dataset.cat);
+      });
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach((el) => {
+          el.classList.remove("open");
+          el.querySelector(".faq-btn").setAttribute("aria-expanded", "false");
+        });
+        if (!isOpen) {
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    renderPrices("pole");
+    renderSch();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELVET ATELIER · Manicure, Rzęsy &amp; Akademia — Poznań</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf6f2;
+      --blush: #f2e8e0;
+      --espresso: #23191b;
+      --espresso-2: #342629;
+      --mauve: #9b646d;
+      --mauve-soft: rgba(155, 100, 109, 0.12);
+      --muted: #6e5f61;
+      --line: rgba(35, 25, 27, 0.12);
+      --line-dark: rgba(255, 255, 255, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--espresso);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container { width: min(100% - 3rem, 1220px); margin-inline: auto; }
+
+    /* Back to Portfolio Pill (hidden inside iframe) */
+    .back-pill {
+      position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 300;
+      padding: 0.65rem 1.15rem; background: var(--espresso); color: var(--cream);
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 26px rgba(35, 25, 27, 0.3);
+    }
+
+    /* ===========================
+       Top Parisian Boutique Header with 2-View Switcher
+    =========================== */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250, 246, 242, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 78px; gap: 1.25rem;
+    }
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .brand small {
+      display: block; font-family: "DM Sans", sans-serif; font-size: 0.58rem;
+      letter-spacing: 0.2em; color: var(--mauve); font-weight: 600;
+    }
+
+    .view-switcher {
+      display: inline-flex; padding: 4px; background: var(--blush);
+      border: 1px solid var(--line); border-radius: 99px;
+    }
+    .vs-btn {
+      padding: 0.5rem 1.25rem; border-radius: 99px; border: none; background: transparent;
+      font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; color: var(--muted);
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .vs-btn.active { background: var(--espresso); color: var(--cream); }
+
+    .nav-right { display: flex; align-items: center; gap: 1.1rem; }
+    .nav-phone { font-size: 0.8rem; font-weight: 600; color: var(--espresso); white-space: nowrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.85rem 1.65rem; font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+      border: 1px solid var(--espresso); border-radius: 99px; transition: all 0.2s ease;
+    }
+    .btn-dark { background: var(--espresso); color: var(--cream); }
+    .btn-dark:hover { background: var(--espresso-2); }
+    .btn-mauve { background: var(--mauve); color: #ffffff; border-color: var(--mauve); }
+    .btn-mauve:hover { background: #85525b; border-color: #85525b; }
+    .btn-outline { background: transparent; color: var(--espresso); border-color: rgba(35, 25, 27, 0.35); }
+    .btn-outline:hover { border-color: var(--espresso); background: rgba(35, 25, 27, 0.04); }
+    .btn-sm { padding: 0.6rem 1.15rem; font-size: 0.65rem; }
+
+    /* Top-level switchable views */
+    .main-view { display: none; }
+    .main-view.active { display: block; }
+
+    /* ===========================
+       Vogue / Magazine-Cover Editorial Hero (Totally Unique!)
+    =========================== */
+    .hero { padding: 2.5rem 0 4.5rem; border-bottom: 1px solid var(--line); }
+    .mag-masthead {
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .mag-meta-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--mauve); margin-bottom: 0.5rem;
+    }
+    .mag-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(3.6rem, 10.5vw, 8.6rem);
+      font-weight: 400; line-height: 0.88; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--espresso);
+    }
+    .mag-title em { font-style: italic; font-weight: 400; color: var(--mauve); text-transform: none; letter-spacing: 0.01em; font-size: 0.62em; }
+
+    .mag-collage {
+      display: grid;
+      grid-template-columns: 1.05fr 1.05fr 0.9fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+    .mag-photo-main {
+      border-radius: 18px; overflow: hidden; border: 1px solid var(--line);
+      min-height: 460px; position: relative;
+    }
+    .mag-photo-main img { width: 100%; height: 100%; object-fit: cover; }
+    .mag-photo-tag {
+      position: absolute; bottom: 1rem; left: 1rem;
+      background: rgba(250, 246, 242, 0.94); padding: 0.45rem 0.9rem; border-radius: 99px;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--espresso);
+    }
+
+    .mag-center-card {
+      background: var(--espresso); color: var(--cream); border-radius: 18px;
+      padding: 2.5rem 2.25rem; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mag-center-card h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2rem, 3.1vw, 2.75rem); font-weight: 400; line-height: 1.12;
+      margin: 0.85rem 0 1.1rem; color: #ffffff;
+    }
+    .mag-center-card h1 em { font-style: italic; color: #e6c2c8; }
+    .mag-center-card p { font-size: 0.9rem; color: rgba(250, 246, 242, 0.76); margin-bottom: 1.75rem; }
+    .mag-btns { display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.75rem; }
+    .mag-btn-light {
+      background: var(--cream); color: var(--espresso); border-color: var(--cream);
+    }
+    .mag-btn-light:hover { background: #ffffff; }
+    .mag-btn-ghost {
+      background: transparent; color: var(--cream); border-color: rgba(250, 246, 242, 0.35);
+    }
+    .mag-btn-ghost:hover { border-color: #ffffff; background: rgba(255,255,255,0.06); }
+    .mag-mini-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;
+      padding-top: 1.25rem; border-top: 1px solid var(--line-dark);
+      font-size: 0.74rem; color: rgba(250, 246, 242, 0.68);
+    }
+    .mag-mini-stats strong { display: block; color: #f0d2d7; font-size: 0.96rem; margin-bottom: 0.1rem; }
+
+    .mag-right-col { display: flex; flex-direction: column; gap: 1.25rem; }
+    .mag-photo-side {
+      flex: 1; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); min-height: 240px;
+    }
+    .mag-photo-side img { width: 100%; height: 100%; object-fit: cover; }
+    .mag-duo-card {
+      background: var(--blush); border: 1px solid var(--line); border-radius: 18px;
+      padding: 1.5rem 1.65rem;
+    }
+    .mag-duo-card span {
+      display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--mauve); margin-bottom: 0.45rem;
+    }
+    .mag-duo-card h3 {
+      font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-weight: 600;
+      line-height: 1.2; margin-bottom: 0.45rem;
+    }
+    .mag-duo-card p { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .mag-duo-link { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--espresso); }
+    .mag-duo-link:hover { color: var(--mauve); }
+
+    /* ===========================
+       Shared Sections
+    =========================== */
+    .section { padding: 5.5rem 0; border-bottom: 1px solid var(--line); }
+    .section-blush { background: var(--blush); }
+    .sec-head { max-width: 660px; margin-bottom: 2.75rem; }
+    .sec-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.1rem, 3.8vw, 3.2rem); font-weight: 500; line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+    .sec-title em { font-style: italic; color: var(--mauve); }
+    .sec-sub { font-size: 0.94rem; color: var(--muted); }
+
+    /* ===========================
+       INTERACTIVE LIVE CALCULATOR (Nails + Lashes + Nail Art -> Price & Duration!)
+    =========================== */
+    .calc-grid {
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 2rem; align-items: start;
+    }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--line); border-radius: 20px; padding: 2rem;
+      display: flex; flex-direction: column; gap: 1.75rem;
+    }
+    .cp-block h4 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--mauve); margin-bottom: 0.85rem;
+    }
+    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .opt-pill {
+      text-align: left; padding: 0.85rem 1rem; border-radius: 12px;
+      border: 1.5px solid var(--line); background: var(--cream); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      transition: all 0.18s ease;
+    }
+    .opt-pill:hover { border-color: var(--mauve); }
+    .opt-pill.active { background: var(--espresso); border-color: var(--espresso); color: var(--cream); }
+    .opt-pill strong { display: block; font-size: 0.84rem; font-weight: 600; }
+    .opt-pill small { font-size: 0.72rem; color: var(--muted); }
+    .opt-pill.active small { color: rgba(250, 246, 242, 0.68); }
+    .opt-pill b { font-size: 0.84rem; color: var(--mauve); white-space: nowrap; }
+    .opt-pill.active b { color: #e5c3c8; }
+
+    .addon-chips { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .a-chip {
+      display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.6rem 0.95rem;
+      border-radius: 99px; border: 1px solid var(--line); background: var(--cream);
+      font-size: 0.8rem; cursor: pointer;
+    }
+    .a-chip input { accent-color: var(--mauve); }
+
+    .calc-summary {
+      background: var(--espresso); color: var(--cream); border-radius: 20px; padding: 2rem;
+      position: sticky; top: 96px;
+    }
+    .cs-head {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #d9b0b7; padding-bottom: 1rem; border-bottom: 1px solid var(--line-dark);
+      margin-bottom: 1.15rem;
+    }
+    .cs-row {
+      display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0;
+      font-size: 0.84rem; color: rgba(250, 246, 242, 0.75);
+    }
+    .cs-row strong { color: #ffffff; font-weight: 600; text-align: right; }
+    .cs-total-box {
+      margin: 1.15rem 0 1.35rem; padding-top: 1.1rem; border-top: 1px solid var(--line-dark);
+      display: flex; justify-content: space-between; align-items: baseline;
+    }
+    .cs-total-box span { font-size: 0.76rem; color: rgba(250, 246, 242, 0.7); }
+    .cs-total-box strong {
+      font-family: "Cormorant Garamond", serif; font-size: 2.3rem; font-weight: 600; color: #f0d2d7;
+    }
+
+    /* ===========================
+       MOVING BEAUTY RIBBON + INTERACTIVE FACTS & MYTHS
+    =========================== */
+    .v-ticker {
+      background: var(--espresso); color: #edd7db; padding: 0.85rem 0; overflow: hidden;
+      border-block: 1px solid var(--line);
+    }
+    .v-ticker-track {
+      display: flex; align-items: center; gap: 2rem; width: max-content;
+      animation: vMarquee 28s linear infinite;
+    }
+    .v-ticker:hover .v-ticker-track { animation-play-state: paused; }
+    .v-ticker-track span {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap;
+    }
+    .v-ticker-track i { font-style: normal; color: var(--mauve); }
+    @keyframes vMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    .facts-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+    }
+    .fact-card {
+      background: #ffffff; border: 1.5px solid var(--line); border-radius: 18px;
+      padding: 1.65rem; text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .fact-card:hover { border-color: var(--mauve); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(35,25,27,0.06); }
+    .fact-card.open { background: var(--espresso); border-color: var(--espresso); color: var(--cream); }
+    .fc-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .fc-badge {
+      font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 0.26rem 0.68rem; border-radius: 99px; background: var(--mauve-soft); color: var(--mauve);
+    }
+    .fact-card.open .fc-badge { background: rgba(237, 215, 219, 0.16); color: #edd7db; }
+    .fc-toggle { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+    .fact-card.open .fc-toggle { color: #d9b0b7; }
+    .fact-card h3 {
+      font-family: "Cormorant Garamond", serif; font-size: 1.32rem; font-weight: 600; line-height: 1.25;
+    }
+    .fc-ans {
+      display: none; font-size: 0.84rem; line-height: 1.6; color: rgba(250, 246, 242, 0.84);
+      padding-top: 0.85rem; border-top: 1px solid var(--line-dark);
+    }
+    .fact-card.open .fc-ans { display: block; }
+
+    /* ===========================
+       REVIEWS & LIVE COMMENT BOX
+    =========================== */
+    .rev-layout {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem; align-items: start;
+    }
+    .rev-list { display: flex; flex-direction: column; gap: 1rem; }
+    .rev-card {
+      background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem 1.65rem;
+    }
+    .rev-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+    .rev-stars { color: var(--mauve); letter-spacing: 0.12em; font-size: 0.88rem; }
+    .rev-srv { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+    .rev-card p { font-size: 0.88rem; color: var(--espresso); margin-bottom: 0.8rem; }
+    .rev-author { font-size: 0.76rem; font-weight: 700; color: var(--mauve); }
+
+    .rev-form-box {
+      background: #ffffff; border: 1.5px solid var(--line); border-radius: 20px; padding: 1.85rem;
+      display: flex; flex-direction: column; gap: 0.9rem; position: sticky; top: 96px;
+    }
+    .rev-form-box h3 { font-family: "Cormorant Garamond", serif; font-size: 1.55rem; font-weight: 600; }
+    .v-stars { display: inline-flex; gap: 0.25rem; }
+    .v-star { background: none; border: none; font-size: 1.4rem; color: #ddd1cc; cursor: pointer; padding: 0; }
+    .v-star.active { color: var(--mauve); }
+    .rev-form-box textarea {
+      width: 100%; min-height: 92px; padding: 0.8rem 0.95rem; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--cream); font-size: 0.86rem; outline: none; resize: vertical;
+    }
+    .rev-form-box textarea:focus { border-color: var(--mauve); }
+
+    /* ===========================
+       GALLERY & BOOKING (Salon View)
+    =========================== */
+    .atelier-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;
+    }
+    .atelier-img {
+      border-radius: 18px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 3;
+    }
+    .atelier-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .book-form {
+      background: #ffffff; border: 1px solid var(--line); border-radius: 20px;
+      padding: 2.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .bf-field.full { grid-column: 1 / -1; }
+    .bf-field label {
+      display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem;
+    }
+    .bf-field input, .bf-field select {
+      width: 100%; height: 48px; padding: 0 0.95rem; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--cream); font-size: 0.88rem; outline: none;
+      -webkit-appearance: none; appearance: none;
+    }
+    .bf-field input:focus, .bf-field select:focus { border-color: var(--mauve); }
+    .bf-msg { grid-column: 1 / -1; font-size: 0.86rem; font-weight: 600; color: var(--mauve); min-height: 1.2em; }
+
+    /* ===========================
+       ACADEMY VIEW (Szkolenia z paznokci & rzęs!)
+    =========================== */
+    .acad-hero {
+      padding: 4.5rem 0; background: var(--espresso); color: var(--cream);
+    }
+    .acad-hero-grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3.5rem; align-items: center;
+    }
+    .acad-hero h1 {
+      font-family: "Cormorant Garamond", serif; font-size: clamp(2.6rem, 4.8vw, 4rem);
+      font-weight: 500; line-height: 1.08; margin-bottom: 1.15rem;
+    }
+    .acad-hero h1 em { font-style: italic; color: #e2bfc5; }
+    .acad-hero p { color: rgba(250, 246, 242, 0.78); margin-bottom: 2rem; max-width: 500px; }
+    .acad-photo {
+      border-radius: 18px; overflow: hidden; border: 1px solid var(--line-dark); aspect-ratio: 4 / 3;
+    }
+    .acad-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .courses-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem;
+    }
+    .course-card {
+      background: #ffffff; border: 1px solid var(--line); border-radius: 20px;
+      padding: 2.25rem; display: flex; flex-direction: column;
+    }
+    .c-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .c-badges span {
+      font-size: 0.68rem; font-weight: 700; padding: 0.28rem 0.75rem; border-radius: 99px;
+      background: var(--mauve-soft); color: var(--mauve);
+    }
+    .course-card h3 {
+      font-family: "Cormorant Garamond", serif; font-size: 1.65rem; font-weight: 600; margin-bottom: 0.6rem;
+    }
+    .course-card > p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.25rem; }
+    .course-list {
+      list-style: none; display: flex; flex-direction: column; gap: 0.45rem;
+      font-size: 0.84rem; color: var(--espresso); margin-bottom: 1.75rem; flex: 1;
+    }
+    .course-list li::before { content: "✓ "; color: var(--mauve); font-weight: 700; }
+    .course-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 1.25rem; border-top: 1px solid var(--line);
+    }
+    .course-price {
+      font-family: "Cormorant Garamond", serif; font-size: 1.8rem; font-weight: 600; color: var(--espresso);
+    }
+
+    footer {
+      background: var(--espresso); color: rgba(250, 246, 242, 0.7);
+      padding: 3.5rem 0 2.25rem; font-size: 0.82rem;
+    }
+    .f-inner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;
+    }
+
+    @media (max-width: 960px) {
+      .nav-phone { display: none; }
+      .mag-collage, .calc-grid, .facts-grid, .rev-layout, .atelier-grid, .acad-hero-grid, .courses-grid {
+        grid-template-columns: 1fr;
+      }
+      .mag-meta-bar { flex-direction: column; gap: 0.25rem; }
+    }
+    @media (max-width: 600px) {
+      .opt-grid, .book-form, .hero-stats { grid-template-columns: 1fr; }
+      .nav-inner { height: auto; padding: 0.85rem 0; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <a href="../../index.html#realizacje" class="back-pill" id="backPill" style="display:none;">← Wróć do WebReal</a>
+
+  <!-- Top Parisian Header with Salon / Academy Switcher -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        VELVET ATELIER
+        <small>Poznań · Jeżyce</small>
+      </a>
+
+      <div class="view-switcher" role="tablist" aria-label="Przełącz widok">
+        <button type="button" class="vs-btn active" data-view="salon">Salon &amp; Cennik</button>
+        <button type="button" class="vs-btn" data-view="akademia">Akademia Szkoleń</button>
+      </div>
+
+      <div class="nav-right">
+        <a href="tel:+48618421930" class="nav-phone">+48 61 842 19 30</a>
+        <a href="#rezerwacja-salon" class="btn btn-dark btn-sm" id="topBookBtn">Umów wizytę</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: SALON & CENNIK ==================== -->
+  <main class="main-view active" id="view-salon">
+    <!-- Magazine-Cover Editorial Hero -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="mag-masthead">
+          <div class="mag-meta-bar">
+            <span>Poznań · Jeżyce · ul. Dąbrowskiego 34</span>
+            <span>Manicure · Stylizacja Rzęs · Akademia</span>
+          </div>
+          <div class="mag-title">VELVET <em>atelier</em></div>
+        </div>
+
+        <div class="mag-collage">
+          <div class="mag-photo-main">
+            <img src="img/nails-almond-hero.jpg" alt="Przedłużane paznokcie migdałowe z babyboomerem i złotkiem — VELVET ATELIER Poznań" />
+            <span class="mag-photo-tag">French &amp; Migdał M</span>
+          </div>
+
+          <div class="mag-center-card">
+            <div>
+              <span class="kicker" style="color:#e6c2c8;">Nails &amp; Lashes · Poznań</span>
+              <h1>Perfekcyjny manicure i <em>spojrzenie</em> z charakterem.</h1>
+              <p>
+                Kameralne atelier na Jeżycach. Sterylizacja medyczna (autoklaw klasy B), precyzyjne przedłużanie w 3 długościach oraz lekkie, trwałe stylizacje rzęs.
+              </p>
+            </div>
+
+            <div>
+              <div class="mag-btns">
+                <a href="#kalkulator" class="btn mag-btn-light">Oblicz cenę i czas wizyty ↓</a>
+                <button type="button" class="btn mag-btn-ghost" id="goToAcademyHero">Przejdź do Akademii Szkoleń →</button>
+              </div>
+              <div class="mag-mini-stats">
+                <div><strong>4.9 ★ Booksy</strong>340+ opinii z Poznania</div>
+                <div><strong>Autoklaw B</strong>100% sterylności</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mag-right-col">
+            <div class="mag-photo-side">
+              <img src="img/beauty-atelier.jpg" alt="Wnętrze Velvet Atelier Poznań" />
+            </div>
+            <div class="mag-duo-card">
+              <span>Wizyta DUO · Oszczędzasz czas</span>
+              <h3>Paznokcie + Rzęsy za jednym razem</h3>
+              <p>Połącz hybrydę lub żel z liftingiem albo przedłużaniem rzęs i wyjdź gotowa na cały miesiąc.</p>
+              <a href="#kalkulator" class="mag-duo-link">Skomponuj pakiet DUO →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Price & Duration Calculator (Nails + Lashes + Add-ons) -->
+    <section class="section section-blush" id="kalkulator">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker">Kreator wizyty</span>
+          <h2 class="sec-title">Dobierz stylizację paznokci i <em>rzęs</em></h2>
+          <p class="sec-sub">Zaznacz wybrane usługi — od razu zobaczysz łączną cenę oraz dokładny czas, jaki zarezerwować w kalendarzu.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <div class="cp-block">
+              <h4>1. Manicure i przedłużanie paznokci (3 długości · kliknij ponownie, aby odznaczyć)</h4>
+              <div class="opt-grid" id="nailOpts">
+                <button type="button" class="opt-pill active" data-price="120" data-min="60" data-name="Manicure Hybrydowy">
+                  <div><strong>Manicure Hybrydowy</strong><small>Skórki + kolor · 60 min</small></div><b>120 zł</b>
+                </button>
+                <button type="button" class="opt-pill" data-price="145" data-min="75" data-name="Żel na naturalnej płytce">
+                  <div><strong>Żel na naturalnej płytce</strong><small>Wzmocnienie · 75 min</small></div><b>145 zł</b>
+                </button>
+                <button type="button" class="opt-pill" data-price="155" data-min="90" data-name="Uzupełnienie żelu">
+                  <div><strong>Uzupełnienie żelu</strong><small>Do 4 tyg. · 1h 30 min</small></div><b>155 zł</b>
+                </button>
+                <button type="button" class="opt-pill" data-price="170" data-min="100" data-name="Przedłużanie krótkie (S)">
+                  <div><strong>Przedłużanie krótkie (S)</strong><small>Długość 1–2 · 1h 40 min</small></div><b>170 zł</b>
+                </button>
+                <button type="button" class="opt-pill" data-price="195" data-min="115" data-name="Przedłużanie średnie (M)">
+                  <div><strong>Przedłużanie średnie (M)</strong><small>Długość 3–4 · 1h 55 min</small></div><b>195 zł</b>
+                </button>
+                <button type="button" class="opt-pill" data-price="220" data-min="135" data-name="Przedłużanie długie (L)">
+                  <div><strong>Przedłużanie długie (L)</strong><small>Długość 5+ · 2h 15 min</small></div><b>220 zł</b>
+                </button>
+                <button type="button" class="opt-pill" data-price="50" data-min="30" data-name="Ściągnięcie + odżywka">
+                  <div><strong>Ściągnięcie stylizacji</strong><small>Usunięcie + odżywka · 30 min</small></div><b>50 zł</b>
+                </button>
+                <button type="button" class="opt-pill" data-price="160" data-min="75" data-name="Pedicure hybrydowy SPA">
+                  <div><strong>Pedicure hybrydowy SPA</strong><small>Pięty + peeling + kolor · 75 min</small></div><b>160 zł</b>
+                </button>
+              </div>
+            </div>
+
+            <div class="cp-block">
+              <h4>2. Stylizacja rzęs i brwi (opcjonalnie · kliknij ponownie, aby odznaczyć)</h4>
+              <div class="opt-grid" id="lashOpts">
+                <button type="button" class="opt-pill active" data-price="180" data-min="60" data-name="Lifting i laminacja rzęs">
+                  <div><strong>Lifting &amp; Laminacja rzęs</strong><small>Botoks + farbka · 60 min</small></div><b>180 zł</b>
+                </button>
+                <button type="button" class="opt-pill" data-price="210" data-min="110" data-name="Przedłużanie rzęs 1:1">
+                  <div><strong>Przedłużanie rzęs 1:1</strong><small>Naturalny efekt · 1h 50 min</small></div><b>210 zł</b>
+                </button>
+                <button type="button" class="opt-pill" data-price="250" data-min="125" data-name="Rzęsy Light Volume 2–3D">
+                  <div><strong>Light Volume 2–3D</strong><small>Miękkie zagęszczenie · 2h 05 min</small></div><b>250 zł</b>
+                </button>
+                <button type="button" class="opt-pill" data-price="290" data-min="140" data-name="Mega Volume 4–5D / Wet Look">
+                  <div><strong>Volume 4–5D / Wet Look</strong><small>Efekt Kim / Mokry · 2h 20 min</small></div><b>290 zł</b>
+                </button>
+                <button type="button" class="opt-pill" data-price="160" data-min="50" data-name="Laminacja brwi + henna">
+                  <div><strong>Laminacja brwi + henna</strong><small>Geometria i regulacja · 50 min</small></div><b>160 zł</b>
+                </button>
+                <button type="button" class="opt-pill" data-price="105" data-min="40" data-name="Henna pudrowa + geometria brwi">
+                  <div><strong>Henna pudrowa brwi</strong><small>Geometria nicią + regulacja · 40 min</small></div><b>105 zł</b>
+                </button>
+              </div>
+            </div>
+
+            <div class="cp-block">
+              <h4>3. Zdobienia paznokci i dodatki</h4>
+              <div class="addon-chips">
+                <label class="a-chip"><input type="checkbox" class="v-add" value="10" data-min="10" data-label="Babyboomer" /> Babyboomer (+10 zł)</label>
+                <label class="a-chip"><input type="checkbox" class="v-add" value="20" data-min="15" data-label="French klasyczny" /> French (+20 zł)</label>
+                <label class="a-chip"><input type="checkbox" class="v-add" value="15" data-min="10" data-label="Pyłek Chrom / Glazed" /> Chrom / Glazed (+15 zł)</label>
+                <label class="a-chip"><input type="checkbox" class="v-add" value="25" data-min="15" data-label="Zdobienie ręczne" /> Zdobienie ręczne (+25 zł)</label>
+                <label class="a-chip"><input type="checkbox" class="v-add" value="20" data-min="15" data-label="Ściągnięcie po innym salonie" /> Ściągnięcie po innym salonie (+20 zł)</label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-summary">
+            <div class="cs-head">Twoja wizyta w Poznaniu</div>
+            <div class="cs-row"><span>Paznokcie</span><strong id="csNail">Manicure Hybrydowy</strong></div>
+            <div class="cs-row"><span>Rzęsy / Brwi</span><strong id="csLash">Lifting i laminacja rzęs</strong></div>
+            <div class="cs-row"><span>Zdobienia</span><strong id="csAdds">Brak</strong></div>
+            <div class="cs-row"><span>Szacowany czas</span><strong id="csTime">2h 00 min</strong></div>
+            <div class="cs-total-box">
+              <span>Razem do zapłaty</span>
+              <strong id="csTotal">310 zł</strong>
+            </div>
+            <button type="button" class="btn btn-mauve" style="width:100%;" id="csOrderBtn">Zarezerwuj ten pakiet ↓</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moving Boutique Strip -->
+    <div class="v-ticker" aria-hidden="true">
+      <div class="v-ticker-track">
+        <span>Autoklaw klasy B</span><i>✦</i>
+        <span>Manicure kombinowany</span><i>✦</i>
+        <span>Przedłużanie S / M / L</span><i>✦</i>
+        <span>Babyboomer &amp; Micro-French</span><i>✦</i>
+        <span>Lifting &amp; Laminacja Rzęs</span><i>✦</i>
+        <span>Light Volume 2–3D</span><i>✦</i>
+        <span>Poznań · Jeżyce</span><i>✦</i>
+        <span>Autoklaw klasy B</span><i>✦</i>
+        <span>Manicure kombinowany</span><i>✦</i>
+        <span>Przedłużanie S / M / L</span><i>✦</i>
+        <span>Babyboomer &amp; Micro-French</span><i>✦</i>
+        <span>Lifting &amp; Laminacja Rzęs</span><i>✦</i>
+        <span>Light Volume 2–3D</span><i>✦</i>
+        <span>Poznań · Jeżyce</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- Interactive Nail & Lash Facts / Myths -->
+    <section class="section" id="ciekawostki">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker">Wiedza z naszego atelier</span>
+          <h2 class="sec-title">Ciekawostki i mity o <em>paznokciach i rzęsach</em></h2>
+          <p class="sec-sub">Kliknij wybraną kartę, żeby zobaczyć odpowiedź naszych stylistek — krótko, konkretnie i bez ściemy.</p>
+        </div>
+
+        <div class="facts-grid">
+          <button type="button" class="fact-card open">
+            <div>
+              <div class="fc-top"><span class="fc-badge">Mit czy fakt?</span><span class="fc-toggle">Kliknij ↻</span></div>
+              <h3>Czy paznokcie muszą „oddychać” między hybrydami?</h3>
+            </div>
+            <p class="fc-ans"><strong>MIT!</strong> Płytka paznokcia składa się z martwej keratyny i nie ma płuc — tlen dociera do macierzy z krwiobiegu. Jeśli hybryda jest dobrze położona i bezpiecznie zdejmowana frezarką, nie trzeba robić przerw.</p>
+          </button>
+
+          <button type="button" class="fact-card">
+            <div>
+              <div class="fc-top"><span class="fc-badge">Pielęgnacja</span><span class="fc-toggle">Kliknij ↻</span></div>
+              <h3>Żel na naturalnej płytce czy zwykła hybryda — co wybrać?</h3>
+            </div>
+            <p class="fc-ans">Jeśli Twoje paznokcie są cienkie, giętkie lub rozdwajają się przy brzegach, <strong>żel budujący</strong> da im sztywność i trwałość nawet na 4 tygodnie bez zapowietrzeń. Hybryda najlepiej sprawdza się na twardej, krótkiej płytce.</p>
+          </button>
+
+          <button type="button" class="fact-card">
+            <div>
+              <div class="fc-top"><span class="fc-badge">Stylizacja rzęs</span><span class="fc-toggle">Kliknij ↻</span></div>
+              <h3>Czy przedłużanie rzęs niszczy naturalne włoski?</h3>
+            </div>
+            <p class="fc-ans"><strong>NIE</strong> — pod warunkiem idealnej separacji każdej rzęsy i dobrania lekkiej grubości (0.05–0.07 mm). Naturalna rzęsa i tak wymienia się cyklicznie co 60–90 dni, więc dobrze wykonana aplikacja jest całkowicie bezpieczna.</p>
+          </button>
+
+          <button type="button" class="fact-card">
+            <div>
+              <div class="fc-top"><span class="fc-badge">Zdobienia</span><span class="fc-toggle">Kliknij ↻</span></div>
+              <h3>Dlaczego Babyboomer wygląda dobrze nawet przy odroście?</h3>
+            </div>
+            <p class="fc-ans">Bo zaczyna się od mlecznego, półtransparentnego różu przy skórkach, który miękko wtapia się w kolor naturalnej płytki — dzięki temu nawet po 3 tygodniach odrost jest prawie niewidoczny.</p>
+          </button>
+
+          <button type="button" class="fact-card">
+            <div>
+              <div class="fc-top"><span class="fc-badge">Trwałość rzęs</span><span class="fc-toggle">Kliknij ↻</span></div>
+              <h3>Jak sprawić, żeby rzęsy trzymały się nawet 5 tygodni?</h3>
+            </div>
+            <p class="fc-ans">Myj rzęsy codziennie delikatną pianką i pędzelkiem (sebum rozpuszcza klej!), unikaj tłustych płynów dwufazowych w okolicy oczu i rozczesuj je szczoteczką po osuszeniu.</p>
+          </button>
+
+          <button type="button" class="fact-card">
+            <div>
+              <div class="fc-top"><span class="fc-badge">Ważne!</span><span class="fc-toggle">Kliknij ↻</span></div>
+              <h3>Czemu nie wolno samodzielnie zrywać hybrydy?</h3>
+            </div>
+            <p class="fc-ans">Baza hybrydowa wiąże się z górną warstwą płytki — odrywając lakier palcami, zrywasz przy okazji zdrowe łuski paznokcia. Płytka staje się wtedy cienka, piekąca w lampie i łamliwa przez kolejne 3 miesiące.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Reviews + Live Comment Box -->
+    <section class="section section-blush" id="opinie">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker">Społeczność z Poznania</span>
+          <h2 class="sec-title">Komentarze i <em>opinie</em> klientek</h2>
+          <p class="sec-sub">Byłaś u nas na paznokciach lub rzęsach? Zostaw kilka słów — Twój komentarz od razu pojawi się poniżej.</p>
+        </div>
+
+        <div class="rev-layout">
+          <div class="rev-list" id="revList">
+            <article class="rev-card">
+              <div class="rev-top"><span class="rev-stars">★★★★★</span><span class="rev-srv">Przedłużanie M + Babyboomer</span></div>
+              <p>„Najrówniejszy migdał, jaki kiedykolwiek miałam w Poznaniu! Chodzę już 4. tydzień i nie ma ani jednego zapowietrzenia. Do tego pyszna kawa i mega spokojna atmosfera na Jeżycach.”</p>
+              <span class="rev-author">Weronika K. · Poznań</span>
+            </article>
+            <article class="rev-card">
+              <div class="rev-top"><span class="rev-stars">★★★★★</span><span class="rev-srv">Light Volume 2–3D + Hybryda</span></div>
+              <p>„Uwielbiam to, że mogę zrobić paznokcie i rzęsy na jednej wizycie! Rzęsy są leciutkie jak piórko, w ogóle ich nie czuć na oku, a French wyszedł jak od linijki.”</p>
+              <span class="rev-author">Natalia M. · Jeżyce</span>
+            </article>
+            <article class="rev-card">
+              <div class="rev-top"><span class="rev-stars">★★★★★</span><span class="rev-srv">Lifting rzęs + Laminacja brwi</span></div>
+              <p>„Bardzo naturalny efekt bez przerysowania — dokładnie o taki mi chodziło. Dziewczyny dokładnie tłumaczą jak dbać o rzęsy w domu, na pewno wrócę!”</p>
+              <span class="rev-author">Aleksandra S. · Poznań</span>
+            </article>
+          </div>
+
+          <form class="rev-form-box" id="commentForm" novalidate>
+            <h3>Dodaj swój komentarz</h3>
+            <div>
+              <div class="v-stars" id="vStars" role="radiogroup" aria-label="Ocena">
+                <button type="button" class="v-star active" data-v="1">★</button>
+                <button type="button" class="v-star active" data-v="2">★</button>
+                <button type="button" class="v-star active" data-v="3">★</button>
+                <button type="button" class="v-star active" data-v="4">★</button>
+                <button type="button" class="v-star active" data-v="5">★</button>
+              </div>
+            </div>
+            <div class="bf-field">
+              <label for="cmName">Twoje imię *</label>
+              <input type="text" id="cmName" placeholder="np. Karolina" required />
+            </div>
+            <div class="bf-field">
+              <label for="cmSrv">Usługa (opcjonalnie)</label>
+              <input type="text" id="cmSrv" placeholder="np. Hybryda + French" />
+            </div>
+            <div class="bf-field">
+              <label for="cmText">Twój komentarz *</label>
+              <textarea id="cmText" placeholder="Podziel się wrażeniami z wizyty..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-dark" style="width:100%;">Dodaj komentarz</button>
+            <p class="bf-msg" id="cmMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking & Atelier Photo -->
+    <section class="section section-blush" id="rezerwacja-salon">
+      <div class="container atelier-grid">
+        <div class="atelier-img">
+          <img src="img/beauty-atelier.jpg" alt="Atelier Manicure i Rzęs Poznań Jeżyce" />
+        </div>
+
+        <form class="book-form" id="salonForm" novalidate>
+          <div class="bf-field full">
+            <span class="kicker" style="margin-bottom:0.35rem;">Poznań · ul. Dąbrowskiego 34</span>
+            <h2 class="sec-title" style="font-size:2rem;margin-bottom:0.2rem;">Zarezerwuj termin wizyty</h2>
+          </div>
+          <div class="bf-field">
+            <label for="sName">Imię i nazwisko *</label>
+            <input type="text" id="sName" placeholder="np. Paulina Nowak" required />
+          </div>
+          <div class="bf-field">
+            <label for="sPhone">Telefon *</label>
+            <input type="tel" id="sPhone" placeholder="+48 500 000 000" required />
+          </div>
+          <div class="bf-field full">
+            <label for="sSet">Wybrany zestaw usług</label>
+            <input type="text" id="sSet" value="Manicure Hybrydowy + Lifting i laminacja rzęs (310 zł · 2h 00 min)" />
+          </div>
+          <div class="bf-field full">
+            <button type="submit" class="btn btn-dark" style="width:100%;">Wyślij rezerwację</button>
+          </div>
+          <p class="bf-msg" id="salonMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: AKADEMIA SZKOLEŃ ==================== -->
+  <section class="main-view" id="view-akademia">
+    <div class="acad-hero">
+      <div class="container acad-hero-grid">
+        <div>
+          <span class="kicker" style="color:#e2bfc5;">Akademia Szkoleń · Poznań</span>
+          <h1>Naucz się fachu stylistki <em>paznokci i rzęs</em> w małej grupie.</h1>
+          <p>
+            Praktyczne szkolenia 1- i 2-dniowe w grupach maksymalnie 3-osobowych lub indywidualnie. Zapewniamy modelki, wszystkie produkty premium, skrypt szkoleniowy oraz imienny certyfikat PL/EN.
+          </p>
+          <a href="#zapis-szkolenie" class="btn btn-mauve">Zapisz się na szkolenie ↓</a>
+        </div>
+        <div class="acad-photo">
+          <img src="img/nails-nude.jpg" alt="Szkolenie z przedłużania paznokci w Poznaniu" />
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker">Oferta szkoleniowa 2026</span>
+          <h2 class="sec-title">Kursy z certyfikatem <em>PL / EN</em></h2>
+        </div>
+
+        <div class="courses-grid">
+          <article class="course-card">
+            <div class="c-badges"><span>1 dzień · 8h</span><span>Poziom: Podstawowy</span></div>
+            <h3>Manicure Hybrydowy od Podstaw + Idealne Skórki</h3>
+            <p>Kompletne wprowadzenie do pracy stylistki: dezynfekcja, bezpieczna praca frezarką, idealna linia światła i malowanie pod skórki.</p>
+            <ul class="course-list">
+              <li>Anatomia płytki i higiena (autoklaw klasy B)</li>
+              <li>Manicure kombinowany krok po kroku</li>
+              <li>Praca na 2 modelkach pod okiem instruktorki</li>
+              <li>Certyfikat PL/EN + skrypt + wsparcie po kursie</li>
+            </ul>
+            <div class="course-foot">
+              <span class="course-price">1 100 zł</span>
+              <button type="button" class="btn btn-dark btn-sm pick-course" data-course="Manicure Hybrydowy od Podstaw (1 100 zł)">Wybierz kurs</button>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="c-badges"><span>2 dni · 16h</span><span>Bestseller</span></div>
+            <h3>Przedłużanie Paznokci Żelem na Formie</h3>
+            <p>Podkładanie szablonów bez tajemnic, budowa idealnego migdała i kwadratu salonowego oraz szybkie piłowanie w 5 krokach.</p>
+            <ul class="course-list">
+              <li>Dobór i przycinanie formy do każdego typu płytki</li>
+              <li>Technika żelu bez piłowania i praca dual-formami</li>
+              <li>Kształt migdał salonowy + kwadrat nowoczesny</li>
+              <li>Certyfikat PL/EN + zniżka 15% na produkty</li>
+            </ul>
+            <div class="course-foot">
+              <span class="course-price">1 900 zł</span>
+              <button type="button" class="btn btn-dark btn-sm pick-course" data-course="Przedłużanie Paznokci Żelem (1 900 zł)">Wybierz kurs</button>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="c-badges"><span>1 dzień · 7h</span><span>Zdobienia</span></div>
+            <h3>Zdobienia Salonowe: French, Babyboomer &amp; Princess</h3>
+            <p>Szybkie, najlepiej sprzedające się zdobienia salonowe, które podnoszą wartość każdej wizyty i zachwycają klientki.</p>
+            <ul class="course-list">
+              <li>Symetryczny French malowany i konstrukcyjny</li>
+              <li>Idealne przejście Babyboomer gąbką i żelem</li>
+              <li>Efekt Glazed Donut, chrom i Princess Nails</li>
+              <li>Certyfikat PL/EN + zdjęcia prac do portfolio</li>
+            </ul>
+            <div class="course-foot">
+              <span class="course-price">850 zł</span>
+              <button type="button" class="btn btn-dark btn-sm pick-course" data-course="Zdobienia: French & Babyboomer (850 zł)">Wybierz kurs</button>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="c-badges"><span>2 dni · 16h</span><span>Stylizacja Rzęs</span></div>
+            <h3>Stylizacja Rzęs 1:1 + Light Volume 2–3D</h3>
+            <p>Kompleksowy kurs startowy dla przyszłych stylistek rzęs — modelowanie oka, idealna kępka i praca z klejem bez podrażnień.</p>
+            <ul class="course-list">
+              <li>Dobór skrętu i długości do kształtu oka</li>
+              <li>Tworzenie idealnych kępek 2–3D (metoda drapana)</li>
+              <li>Praca na główce treningowej i 2 modelkach</li>
+              <li>Certyfikat PL/EN + starter pęset w prezencie</li>
+            </ul>
+            <div class="course-foot">
+              <span class="course-price">2 100 zł</span>
+              <button type="button" class="btn btn-dark btn-sm pick-course" data-course="Stylizacja Rzęs 1:1 + 2–3D (2 100 zł)">Wybierz kurs</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="section section-blush" id="zapis-szkolenie">
+      <div class="container" style="max-width:740px;">
+        <form class="book-form" id="courseForm" novalidate>
+          <div class="bf-field full">
+            <span class="kicker" style="margin-bottom:0.35rem;">Zapisy · Poznań Jeżyce</span>
+            <h2 class="sec-title" style="font-size:2rem;margin-bottom:0.2rem;">Zarezerwuj miejsce na szkoleniu</h2>
+          </div>
+          <div class="bf-field">
+            <label for="cName">Imię i nazwisko *</label>
+            <input type="text" id="cName" placeholder="np. Klaudia Wójcik" required />
+          </div>
+          <div class="bf-field">
+            <label for="cPhone">Telefon *</label>
+            <input type="tel" id="cPhone" placeholder="+48 500 000 000" required />
+          </div>
+          <div class="bf-field full">
+            <label for="cSelected">Wybrany kurs</label>
+            <input type="text" id="cSelected" value="Przedłużanie Paznokci Żelem (1 900 zł)" />
+          </div>
+          <div class="bf-field full">
+            <button type="submit" class="btn btn-mauve" style="width:100%;">Wyślij zgłoszenie na kurs</button>
+          </div>
+          <p class="bf-msg" id="courseMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container f-inner">
+      <span><strong>VELVET ATELIER</strong> · ul. Dąbrowskiego 34, Poznań (Jeżyce) · tel. +48 61 842 19 30</span>
+      <span>© 2026 VELVET ATELIER · Projekt pokazowy WebReal</span>
+    </div>
+  </footer>
+
+  <script>
+    if (window.self === window.top) {
+      document.getElementById("backPill").style.display = "inline-flex";
+    }
+
+    // Switch between Salon & Akademia views
+    const vsBtns = document.querySelectorAll(".vs-btn");
+    const views = {
+      salon: document.getElementById("view-salon"),
+      akademia: document.getElementById("view-akademia")
+    };
+    const topBookBtn = document.getElementById("topBookBtn");
+
+    function switchView(v) {
+      vsBtns.forEach((b) => b.classList.toggle("active", b.dataset.view === v));
+      Object.entries(views).forEach(([k, el]) => el.classList.toggle("active", k === v));
+      topBookBtn.setAttribute("href", v === "salon" ? "#rezerwacja-salon" : "#zapis-szkolenie");
+      topBookBtn.textContent = v === "salon" ? "Umów wizytę" : "Zapis na kurs";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    vsBtns.forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+    document.getElementById("goToAcademyHero").addEventListener("click", () => switchView("akademia"));
+
+    // Live Nails + Lashes + Addons Price & Duration Calculator
+    let nail = { price: 120, min: 60, name: "Manicure Hybrydowy" };
+    let lash = { price: 180, min: 60, name: "Lifting i laminacja rzęs" };
+
+    function fmtTime(m) {
+      if (!m) return "0 min";
+      const h = Math.floor(m / 60);
+      const r = m % 60;
+      if (!h) return `${r} min`;
+      return `${h}h ${r < 10 ? "0" + r : r} min`;
+    }
+
+    function updateCalc() {
+      let addP = 0, addM = 0;
+      const labels = [];
+      document.querySelectorAll(".v-add:checked").forEach((c) => {
+        addP += Number(c.value);
+        addM += Number(c.dataset.min);
+        labels.push(c.dataset.label);
+      });
+      const totP = nail.price + lash.price + addP;
+      const totM = nail.min + lash.min + addM;
+
+      document.getElementById("csNail").textContent = nail.name;
+      document.getElementById("csLash").textContent = lash.name;
+      document.getElementById("csAdds").textContent = labels.length ? labels.join(", ") : "Brak";
+      document.getElementById("csTime").textContent = fmtTime(totM);
+      document.getElementById("csTotal").textContent = totP.toLocaleString("pl-PL") + " zł";
+    }
+
+    document.querySelectorAll("#nailOpts .opt-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const wasActive = btn.classList.contains("active");
+        document.querySelectorAll("#nailOpts .opt-pill").forEach((b) => b.classList.remove("active"));
+        if (wasActive) {
+          nail = { price: 0, min: 0, name: "Nie wybrano" };
+        } else {
+          btn.classList.add("active");
+          nail = { price: Number(btn.dataset.price), min: Number(btn.dataset.min), name: btn.dataset.name };
+        }
+        updateCalc();
+      });
+    });
+    document.querySelectorAll("#lashOpts .opt-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const wasActive = btn.classList.contains("active");
+        document.querySelectorAll("#lashOpts .opt-pill").forEach((b) => b.classList.remove("active"));
+        if (wasActive) {
+          lash = { price: 0, min: 0, name: "Nie wybrano" };
+        } else {
+          btn.classList.add("active");
+          lash = { price: Number(btn.dataset.price), min: Number(btn.dataset.min), name: btn.dataset.name };
+        }
+        updateCalc();
+      });
+    });
+    document.querySelectorAll(".v-add").forEach((c) => c.addEventListener("change", updateCalc));
+    updateCalc();
+
+    document.getElementById("csOrderBtn").addEventListener("click", () => {
+      const parts = [];
+      if (nail.price) parts.push(nail.name);
+      if (lash.price) parts.push(lash.name);
+      const adds = document.getElementById("csAdds").textContent;
+      if (adds !== "Brak") parts.push(adds);
+      document.getElementById("sSet").value = `${parts.join(" + ") || "Konsultacja"} (${document.getElementById("csTotal").textContent} · ${document.getElementById("csTime").textContent})`;
+      document.getElementById("rezerwacja-salon").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Interactive Facts & Myths Cards
+    document.querySelectorAll(".fact-card").forEach((card) => {
+      card.addEventListener("click", () => card.classList.toggle("open"));
+    });
+
+    // Live Client Comment Box
+    let cmRating = 5;
+    const vStars = document.querySelectorAll(".v-star");
+    vStars.forEach((s) => {
+      s.addEventListener("click", () => {
+        cmRating = Number(s.dataset.v);
+        vStars.forEach((b) => b.classList.toggle("active", Number(b.dataset.v) <= cmRating));
+      });
+    });
+
+    document.getElementById("commentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cmName").value.trim();
+      const srv = document.getElementById("cmSrv").value.trim() || "Wizyta w Velvet Atelier";
+      const text = document.getElementById("cmText").value.trim();
+      const msg = document.getElementById("cmMsg");
+      if (!name || !text) {
+        msg.textContent = "Wpisz proszę swoje imię oraz treść komentarza (*).";
+        return;
+      }
+      const starsStr = "★".repeat(cmRating) + "☆".repeat(5 - cmRating);
+      const card = document.createElement("article");
+      card.className = "rev-card";
+      card.innerHTML = `
+        <div class="rev-top"><span class="rev-stars">${starsStr}</span><span class="rev-srv">${srv}</span></div>
+        <p>„${text.replace(/</g, "&lt;")}”</p>
+        <span class="rev-author">${name.replace(/</g, "&lt;")} · przed chwilą</span>
+      `;
+      document.getElementById("revList").prepend(card);
+      msg.textContent = "Dziękujemy! Twój komentarz został dodany.";
+      e.target.reset();
+    });
+
+    // Pick course button in Academy
+    document.querySelectorAll(".pick-course").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("cSelected").value = btn.dataset.course;
+        document.getElementById("zapis-szkolenie").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    // Forms
+    document.getElementById("salonForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const n = document.getElementById("sName").value.trim();
+      const p = document.getElementById("sPhone").value.trim();
+      const m = document.getElementById("salonMsg");
+      if (!n || !p) { m.textContent = "Podaj proszę imię i numer telefonu (*)."; return; }
+      m.textContent = `Dziękujemy, ${n}! Zgłoszenie wizyty w Poznaniu zostało zapisane (podgląd).`;
+      e.target.reset();
+    });
+    document.getElementById("courseForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const n = document.getElementById("cName").value.trim();
+      const p = document.getElementById("cPhone").value.trim();
+      const m = document.getElementById("courseMsg");
+      if (!n || !p) { m.textContent = "Podaj proszę imię i numer telefonu (*)."; return; }
+      m.textContent = `Dziękujemy, ${n}! Skontaktujemy się z wolnymi terminami kursu w Poznaniu (podgląd).`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

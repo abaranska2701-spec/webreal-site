@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORMA Studio — Architektura & Projektowanie Wnętrz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --ink: #141414;
+      --muted: #66645e;
+      --line: #dcd9d0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .display { font-family: "Space Grotesk", sans-serif; font-weight: 500; letter-spacing: -0.03em; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(100% - 2.5rem, 1200px); margin-inline: auto; }
+
+    /* Floating Back Pill */
+    .back-pill {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      z-index: 200;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      background: #141414;
+      color: #f6f5f0;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s ease;
+    }
+    .back-pill:hover { transform: translateY(-2px); }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: rgba(246, 245, 240, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 74px;
+    }
+    .logo { font-family: "Space Grotesk", sans-serif; font-size: 1.25rem; font-weight: 600; letter-spacing: 0.08em; }
+    .nav-links { display: flex; gap: 2rem; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      font-size: 0.85rem;
+      padding: 0.6rem 1.25rem;
+      border: 1px solid var(--ink);
+      transition: all 0.2s ease;
+    }
+    .nav-cta:hover { background: var(--ink); color: var(--bg); }
+
+    /* Hero */
+    .hero { padding: 4.5rem 0 5rem; border-bottom: 1px solid var(--line); }
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 2.5rem;
+      align-items: end;
+      margin-bottom: 3rem;
+    }
+    .hero h1 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.02; }
+    .hero-sub { color: var(--muted); font-size: 0.98rem; }
+    .hero-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 8.5;
+      overflow: hidden;
+      background: #e5e2d9;
+    }
+    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+    .stat {
+      padding: 2.25rem 1.5rem;
+      border-right: 1px solid var(--line);
+    }
+    .stat:last-child { border-right: none; }
+    .stat strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 2.5rem; font-weight: 500; }
+    .stat span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Projects */
+    section { padding: 5.5rem 0; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); display: block; margin-bottom: 0.5rem; }
+    .sec-title { font-size: clamp(2rem, 3.8vw, 3rem); }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .work-card:hover { transform: translateY(-4px); border-color: var(--ink); }
+    .work-visual {
+      aspect-ratio: 4 / 3;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .v-1 { background: linear-gradient(135deg, #d8d2c5, #b8b0a0); }
+    .v-2 { background: linear-gradient(135deg, #c9cec8, #9ca69d); }
+    .v-3 { background: linear-gradient(135deg, #ded7cc, #c4b5a2); }
+    .work-index { font-family: "Space Grotesk", sans-serif; font-size: 0.85rem; opacity: 0.75; }
+    .work-tag {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.85);
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .work-body { padding: 1.4rem; }
+    .work-body h3 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+    .work-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem; }
+    .work-more { font-size: 0.84rem; font-weight: 500; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+
+    /* Services */
+    .services-sec { border-top: 1px solid var(--line); }
+    .srv-list { border-top: 1px solid var(--line); }
+    .srv-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 1.2fr;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .srv-num { font-family: "Space Grotesk", sans-serif; color: var(--muted); }
+    .srv-row h3 { font-size: 1.45rem; }
+    .srv-row p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Contact */
+    .contact-box {
+      background: #141414;
+      color: #f6f5f0;
+      padding: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .contact-box h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); max-width: 540px; }
+    .btn-light {
+      background: #f6f5f0;
+      color: #141414;
+      padding: 1rem 1.8rem;
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+    .btn-light:hover { background: #e2dfd7; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 1.5rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg);
+      max-width: 560px;
+      width: 100%;
+      padding: 2.25rem;
+      border: 1px solid var(--ink);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; }
+    .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; line-height: 1; }
+    .modal-meta { display: flex; gap: 1.5rem; font-size: 0.84rem; color: var(--muted); margin: 1rem 0 1.25rem; border-block: 1px solid var(--line); padding: 0.75rem 0; }
+
+    footer { padding: 2.5rem 0 5rem; text-align: center; font-size: 0.85rem; color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .hero-top, .work-grid, .srv-row { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat { border-bottom: 1px solid var(--line); }
+      .nav-links { display: none; }
+      .contact-box { padding: 2.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <a href="../../index.html#realizacje" class="back-pill">← Wróć do portfolio</a>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">FORMA STUDIO</a>
+      <nav class="nav-links">
+        <a href="#realizacje">Realizacje</a>
+        <a href="#zakres">Zakres</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a href="#kontakt" class="nav-cta">Umów konsultację</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <h1>Architektura światła, proporcji i ciszy.</h1>
+        <p class="hero-sub">
+          Krakowska pracownia architektoniczna specjalizująca się w nowoczesnych domach jednorodzinnych oraz ponadczasowych wnętrzach minimalistycznych.
+        </p>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="../../assets/arch-hero.svg" alt="Minimalistyczne wnętrze z betonu i dębu zaprojektowane przez FORMA Studio" />
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><strong>12+</strong><span>Lat doświadczenia</span></div>
+      <div class="stat"><strong>84</strong><span>Zrealizowane projekty</span></div>
+      <div class="stat"><strong>6</strong><span>Nagród architektonicznych</span></div>
+      <div class="stat"><strong>PL / EU</strong><span>Obszar działania</span></div>
+    </div>
+  </div>
+
+  <section id="realizacje">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Wybrane projekty</span>
+          <h2 class="sec-title">Realizacje 2024–2026</h2>
+        </div>
+        <p style="color: var(--muted); max-width: 340px; font-size: 0.92rem;">Kliknij dowolny projekt, aby zobaczyć szczegóły techniczne i opis założeń.</p>
+      </div>
+
+      <div class="work-grid">
+        <article class="work-card" data-title="Dom nad Wisłą" data-loc="Kraków · 280 m²" data-year="2026" data-desc="Jednorodzinny dom z surowego betonu architektonicznego i naturalnego dębu, otwarty panoramicznymi przeszkleniami na południowy ogród.">
+          <div class="work-visual v-1">
+            <span class="work-index">01 / 2026</span>
+            <span class="work-tag">Dom jednorodzinny</span>
+          </div>
+          <div class="work-body">
+            <h3>Dom nad Wisłą</h3>
+            <p>Kraków · 280 m²</p>
+            <span class="work-more">Szczegóły projektu →</span>
+          </div>
+        </article>
+
+        <article class="work-card" data-title="Apartament Powiśle" data-loc="Warszawa · 115 m²" data-year="2025" data-desc="Spokojne, jasne wnętrze dla pary kolekcjonerów sztuki. Ukryta stolarka, kamień naturalny i miękkie rozproszone oświetlenie.">
+          <div class="work-visual v-2">
+            <span class="work-index">02 / 2025</span>
+            <span class="work-tag">Wnętrze</span>
+          </div>
+          <div class="work-body">
+            <h3>Apartament Powiśle</h3>
+            <p>Warszawa · 115 m²</p>
+            <span class="work-more">Szczegóły projektu →</span>
+          </div>
+        </article>
+
+        <article class="work-card" data-title="Pawilon Leśny" data-loc="Zakopane · 160 m²" data-year="2025" data-desc="Współczesna interpretacja domu górskiego z wykorzystaniem lokalnego modrzewia, kamienia i energooszczędnych przeszkleń.">
+          <div class="work-visual v-3">
+            <span class="work-index">03 / 2025</span>
+            <span class="work-tag">Architektura</span>
+          </div>
+          <div class="work-body">
+            <h3>Pawilon Leśny</h3>
+            <p>Zakopane · 160 m²</p>
+            <span class="work-more">Szczegóły projektu →</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-sec" id="zakres">
+    <div class="container">
+      <span class="eyebrow">Zakres usług</span>
+      <h2 class="sec-title" style="margin-bottom: 2.5rem;">Kompleksowo: od koncepcji po nadzór</h2>
+      <div class="srv-list">
+        <div class="srv-row">
+          <span class="srv-num">01</span>
+          <h3>Projekty architektoniczne</h3>
+          <p>Domy jednorodzinne, rezydencje i małe obiekty usługowe — od analizy działki po pozwolenie na budowę i projekt wykonawczy.</p>
+        </div>
+        <div class="srv-row">
+          <span class="srv-num">02</span>
+          <h3>Architektura wnętrz</h3>
+          <p>Spójne, funkcjonalne przestrzenie z autorską stolarką meblową, doborem materiałów, oświetlenia i szczegółową dokumentacją dla wykonawców.</p>
+        </div>
+        <div class="srv-row">
+          <span class="srv-num">03</span>
+          <h3>Nadzór autorski</h3>
+          <p>Regularne wizyty na budowie, koordynacja branżystów i kontrola zgodności realizacji z projektem aż do oddania kluczy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" style="padding-top: 2rem;">
+    <div class="container">
+      <div class="contact-box">
+        <div>
+          <span class="eyebrow" style="color: #a8a49c;">Nowe inwestycje</span>
+          <h2>Planujesz budowę domu lub projekt wnętrza?</h2>
+        </div>
+        <a href="mailto:studio@forma-demo.pl" class="btn-light">studio@forma-demo.pl ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">FORMA Studio — Przykładowy projekt strony pracowni architektonicznej do portfolio.</div>
+  </footer>
+
+  <!-- Project Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="mTitle" style="font-size: 1.75rem;"></h3>
+        <button class="modal-close" id="mClose" aria-label="Zamknij">×</button>
+      </div>
+      <div class="modal-meta">
+        <span id="mLoc"></span>
+        <span id="mYear"></span>
+      </div>
+      <p id="mDesc" style="color: var(--muted);"></p>
+    </div>
+  </div>
+
+  <script>
+    const backdrop = document.getElementById("modalBackdrop");
+    const mTitle = document.getElementById("mTitle");
+    const mLoc = document.getElementById("mLoc");
+    const mYear = document.getElementById("mYear");
+    const mDesc = document.getElementById("mDesc");
+
+    document.querySelectorAll(".work-card").forEach(card => {
+      card.addEventListener("click", () => {
+        mTitle.textContent = card.dataset.title;
+        mLoc.textContent = card.dataset.loc;
+        mYear.textContent = "Rok: " + card.dataset.year;
+        mDesc.textContent = card.dataset.desc;
+        backdrop.classList.add("open");
+      });
+    });
+
+    document.getElementById("mClose").addEventListener("click", () => backdrop.classList.remove("open"));
+    backdrop.addEventListener("click", e => {
+      if (e.target === backdrop) backdrop.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

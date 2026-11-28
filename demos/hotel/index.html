@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORDIC DUNE · Hotel &amp; SPA — Półwysep Helski</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stone: #f4f1ea;
+      --stone-2: #eae5da;
+      --slate: #132024;
+      --slate-2: #1b2c31;
+      --ink: #172125;
+      --muted: #5d686c;
+      --ink-light: #f3f1ec;
+      --muted-light: #a2b0b4;
+      --bronze: #a88b68;
+      --line: rgba(23, 33, 37, 0.13);
+      --line-dark: rgba(255, 255, 255, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--stone);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container { width: min(100% - 3rem, 1220px); margin-inline: auto; }
+
+    /* Back to Portfolio Pill (hidden when inside iframe) */
+    .back-pill {
+      position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 300;
+      padding: 0.65rem 1.15rem; background: var(--slate); color: var(--ink-light);
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 10px 26px rgba(19, 32, 36, 0.35);
+    }
+
+    /* ===========================
+       Centered Editorial Header
+    =========================== */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(244, 241, 234, 0.95);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-grid {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      height: 76px; gap: 1.5rem;
+    }
+    .nav-group {
+      display: flex; align-items: center; gap: 1.7rem;
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-group.right { justify-content: flex-end; }
+    .nav-group a:hover { color: var(--ink); }
+
+    .brand-center {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      font-family: "Marcellus", Georgia, serif;
+      font-size: 1.55rem; font-weight: 600; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--ink);
+    }
+    .nav-cta {
+      padding: 0.6rem 1.2rem; border: 1px solid var(--slate); color: var(--slate);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .nav-cta:hover { background: var(--slate); color: var(--ink-light); }
+
+    /* ===========================
+       Full-Bleed Misty Baltic Hero
+    =========================== */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background:
+        linear-gradient(180deg, rgba(19, 32, 36, 0.5) 0%, rgba(19, 32, 36, 0.28) 46%, rgba(19, 32, 36, 0.84) 100%),
+        url("img/hotel-hero-v2.jpg") center / cover no-repeat;
+      color: var(--ink-light);
+    }
+    .hero-center {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 1.5rem 4rem; max-width: 840px; margin-inline: auto;
+    }
+    .hero-loc {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase;
+      color: #e4d4be; margin-bottom: 1.35rem;
+    }
+    .hero h1 {
+      font-family: "Marcellus", Georgia, serif;
+      font-size: clamp(2.6rem, 5.2vw, 4.35rem);
+      font-weight: 400; line-height: 1.1; letter-spacing: 0.03em;
+      color: #ffffff; margin-bottom: 1.35rem;
+    }
+    .hero h1 em { font-style: normal; color: #e5d2b8; }
+    .hero-lead {
+      font-size: 0.96rem; font-weight: 300; color: rgba(243, 241, 236, 0.9);
+      max-width: 520px; margin-bottom: 2.3rem;
+    }
+    .hero-btns { display: flex; gap: 0.9rem; flex-wrap: wrap; justify-content: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.9rem 1.8rem; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.17em; text-transform: uppercase; cursor: pointer;
+      border: 1px solid transparent; transition: all 0.22s ease;
+    }
+    .btn-light { background: var(--stone); color: var(--slate); border-color: var(--stone); }
+    .btn-light:hover { background: #ffffff; }
+    .btn-ghost-light { background: transparent; color: #ffffff; border-color: rgba(255, 255, 255, 0.42); }
+    .btn-ghost-light:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+    .btn-bronze { background: var(--bronze); color: var(--slate); border-color: var(--bronze); }
+    .btn-bronze:hover { background: #ba9d79; }
+
+    .hero-bottom-bar {
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(19, 32, 36, 0.56);
+    }
+    .hb-inner {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 1.25rem 0; gap: 1rem; text-align: center;
+      font-size: 0.78rem; color: rgba(243, 241, 236, 0.82);
+    }
+    .hb-inner strong {
+      display: block; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #ffffff; margin-bottom: 0.2rem;
+    }
+
+    /* ===========================
+       Shared Editorial Rhythm
+    =========================== */
+    .section { padding: 6.5rem 0; border-bottom: 1px solid var(--line); }
+    .section-alt { background: var(--stone-2); }
+    .sec-num {
+      display: inline-block; font-size: 0.66rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--bronze);
+      margin-bottom: 0.9rem;
+    }
+    .serif-h2 {
+      font-family: "Marcellus", Georgia, serif;
+      font-size: clamp(2.2rem, 3.8vw, 3.3rem); font-weight: 400; line-height: 1.08;
+      margin-bottom: 1.25rem;
+    }
+    .serif-h2 em { font-style: normal; color: #8c704e; }
+
+    /* ===========================
+       01. Filozofia Miejsca
+    =========================== */
+    .story-grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 5rem; align-items: center;
+    }
+    .story-photo {
+      aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line);
+    }
+    .story-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .story-body { font-size: 0.94rem; font-weight: 300; color: var(--muted); margin-bottom: 2rem; }
+    .spec-list { border-top: 1px solid var(--line); }
+    .spec-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+      padding: 0.95rem 0; border-bottom: 1px solid var(--line); font-size: 0.84rem;
+    }
+    .spec-row span { font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+    .spec-row strong { font-weight: 500; color: var(--ink); text-align: right; }
+
+    /* ===========================
+       02. Apartamenty (6 Suites Carousel with Side Arrows)
+    =========================== */
+    .suites-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2.5rem;
+    }
+    .suites-controls { display: flex; align-items: center; gap: 0.65rem; }
+    .arr-btn {
+      width: 44px; height: 44px; border: 1px solid var(--ink); background: transparent;
+      color: var(--ink); font-size: 1.05rem; cursor: pointer;
+      display: grid; place-items: center; transition: background 0.2s ease, color 0.2s ease;
+    }
+    .arr-btn:hover { background: var(--slate); color: var(--ink-light); border-color: var(--slate); }
+    .page-indicator {
+      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+      min-width: 52px; text-align: center;
+    }
+
+    .suites-page { display: none; }
+    .suites-page.active {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+    .suite-card {
+      background: #faf8f3; border: 1px solid var(--line);
+      display: flex; flex-direction: column;
+    }
+    .suite-img {
+      aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 1px solid var(--line);
+    }
+    .suite-img img {
+      width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s ease;
+    }
+    .suite-card:hover .suite-img img { transform: scale(1.04); }
+    .suite-body { padding: 1.65rem; display: flex; flex-direction: column; flex: 1; }
+    .suite-meta {
+      font-size: 0.64rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--bronze); margin-bottom: 0.45rem;
+    }
+    .suite-body h3 {
+      font-family: "Marcellus", Georgia, serif;
+      font-size: 1.55rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--ink);
+    }
+    .suite-body p { font-size: 0.84rem; color: var(--muted); margin-bottom: 1.4rem; flex: 1; }
+    .suite-foot {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-top: 1rem; border-top: 1px solid var(--line);
+    }
+    .suite-price {
+      font-family: "Marcellus", Georgia, serif;
+      font-size: 1.35rem; font-weight: 600; color: var(--ink);
+    }
+    .suite-price small { font-family: "Inter", sans-serif; font-size: 0.72rem; font-weight: 400; color: var(--muted); }
+    .suite-select {
+      font-size: 0.64rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--slate); background: none; border: none; cursor: pointer;
+    }
+    .suite-select:hover { color: var(--bronze); text-decoration: underline; }
+
+    /* ===========================
+       03. Wellness & Udogodnienia (Editorial Split + Hairline Grid)
+    =========================== */
+    .spa-grid {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 4.5rem; align-items: center;
+      margin-bottom: 4rem;
+    }
+    .spa-photo {
+      aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line);
+    }
+    .spa-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .amen-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+    }
+    .amen-cell {
+      padding: 1.5rem 1.4rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.35);
+    }
+    .amen-num {
+      display: block; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em;
+      color: var(--bronze); margin-bottom: 0.55rem;
+    }
+    .amen-cell strong {
+      display: block; font-family: "Marcellus", Georgia, serif;
+      font-size: 1.2rem; font-weight: 600; color: var(--ink); margin-bottom: 0.2rem;
+    }
+    .amen-cell span { font-size: 0.78rem; color: var(--muted); }
+
+    /* ===========================
+       04. Kalkulator & Rezerwacja Pobytu (Dark Baltic Slate)
+    =========================== */
+    .booking-section {
+      padding: 6.5rem 0;
+      background: var(--slate);
+      color: var(--ink-light);
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .booking-section .serif-h2 { color: #ffffff; }
+    .booking-section .serif-h2 em { color: var(--bronze); }
+
+    .booking-layout {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3.5rem; align-items: start;
+      margin-top: 2.5rem;
+    }
+    .bk-form {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem;
+    }
+    .bk-field.full { grid-column: 1 / -1; }
+    .bk-field label {
+      display: block; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--muted-light); margin-bottom: 0.45rem;
+    }
+    .bk-field input, .bk-field select {
+      width: 100%; height: 48px; background: var(--slate-2); border: 1px solid var(--line-dark);
+      padding: 0 0.95rem; font-size: 0.86rem; color: #ffffff; outline: none;
+      border-radius: 0; -webkit-appearance: none; appearance: none;
+    }
+    .bk-field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a2b0b4' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 0.95rem center; padding-right: 2.2rem;
+      cursor: pointer;
+    }
+    .bk-field input:focus, .bk-field select:focus { border-color: var(--bronze); }
+
+    .bk-summary {
+      background: var(--slate-2); border: 1px solid var(--line-dark); padding: 2rem 2.2rem;
+    }
+    .bks-title {
+      font-size: 0.64rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--bronze); padding-bottom: 1rem; border-bottom: 1px solid var(--line-dark);
+      margin-bottom: 1.25rem;
+    }
+    .bks-row {
+      display: flex; justify-content: space-between; padding: 0.55rem 0;
+      font-size: 0.84rem; color: var(--muted-light);
+    }
+    .bks-row strong { color: #ffffff; font-weight: 500; }
+    .bks-total {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin: 1.2rem 0 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--line-dark);
+    }
+    .bks-total span { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-light); }
+    .bks-total strong {
+      font-family: "Marcellus", Georgia, serif;
+      font-size: 2.2rem; font-weight: 500; color: #e5d2b8;
+    }
+    .bk-msg { margin-top: 0.85rem; font-size: 0.82rem; color: #e5d2b8; min-height: 1.3em; }
+
+    /* ===========================
+       Minimal Architectural Footer
+    =========================== */
+    .site-footer {
+      background: #0e181b; color: var(--muted-light); padding: 4.5rem 0 0; overflow: hidden;
+    }
+    .f-grid {
+      display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem;
+      padding-bottom: 3rem; border-bottom: 1px solid var(--line-dark);
+    }
+    .f-brand {
+      font-family: "Marcellus", Georgia, serif;
+      font-size: 1.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: #ffffff;
+      margin-bottom: 0.75rem;
+    }
+    .f-col h4 {
+      font-size: 0.64rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--bronze); margin-bottom: 0.9rem;
+    }
+    .f-col p, .f-col a { display: block; font-size: 0.83rem; color: var(--muted-light); margin-bottom: 0.35rem; }
+    .f-col a:hover { color: #ffffff; }
+    .f-bottom {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      padding: 1.65rem 0 1rem; font-size: 0.74rem;
+    }
+    .mega-word {
+      font-family: "Marcellus", Georgia, serif;
+      font-size: clamp(3.4rem, 12vw, 10.5rem); font-weight: 400; letter-spacing: 0.12em;
+      text-align: center; line-height: 0.86; color: rgba(255, 255, 255, 0.06);
+      user-select: none; margin-top: 1rem;
+    }
+
+    @media (max-width: 960px) {
+      .nav-grid { grid-template-columns: 1fr auto; }
+      .nav-group.left { display: none; }
+      .story-grid, .spa-grid, .booking-layout, .f-grid { grid-template-columns: 1fr; }
+      .suites-page.active { grid-template-columns: 1fr; }
+      .amen-grid { grid-template-columns: repeat(2, 1fr); }
+      .hb-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .bk-form, .amen-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="../../index.html#realizacje" class="back-pill" id="backPill" style="display:none;">← Wróć do WebReal</a>
+
+  <!-- Centered Editorial Header -->
+  <header class="site-header">
+    <div class="container nav-grid">
+      <nav class="nav-group left" aria-label="Nawigacja lewa">
+        <a href="#filozofia">Miejsce</a>
+        <a href="#apartamenty">Apartamenty</a>
+        <a href="#wellness">Wellness &amp; SPA</a>
+      </nav>
+
+      <a href="#top" class="brand-center">NORDIC DUNE</a>
+
+      <div class="nav-group right">
+        <a href="tel:+48586129040">+48 58 612 90 40</a>
+        <a href="#rezerwacja" class="nav-cta">Rezerwacja</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Misty Baltic Hero -->
+    <section class="hero">
+      <div class="hero-center">
+        <span class="hero-loc">Półwysep Helski · Jurata</span>
+        <h1>Cisza wydm i horyzont <em>Bałtyku</em></h1>
+        <p class="hero-lead">
+          Kameralny hotel butikowy ukryty między sosnowym lasem a otwartym morzem. 24 apartamenty z naturalnego drewna i całoroczna strefa wellness.
+        </p>
+        <div class="hero-btns">
+          <a href="#rezerwacja" class="btn btn-light">Zarezerwuj pobyt</a>
+          <a href="#apartamenty" class="btn btn-ghost-light">Zobacz apartamenty</a>
+        </div>
+      </div>
+
+      <div class="hero-bottom-bar">
+        <div class="container hb-inner">
+          <div><strong>Lokalizacja</strong>80 metrów do zejścia na plażę</div>
+          <div><strong>Apartamenty</strong>24 apartamenty z tarasami (38–110 m²)</div>
+          <div><strong>Wellness &amp; SPA</strong>Basen bez krawędzi · Sauny fińskie · Rytuały</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. Filozofia Miejsca -->
+    <section class="section" id="filozofia">
+      <div class="container story-grid">
+        <div>
+          <span class="sec-num">01 · Filozofia miejsca</span>
+          <h2 class="serif-h2">Architektura w <em>rytmie</em> morza</h2>
+          <p class="story-body">
+            NORDIC DUNE powstał z potrzeby spokoju nad Bałtykiem przez cały rok — zarówno w letnie poranki, jak i w sztormowe jesienne weekendy. Jasny wapień, szczotkowany dąb i szerokie przeszklenia otwierają każde wnętrze na sosnowy las i światło znad wody.
+          </p>
+
+          <div class="spec-list">
+            <div class="spec-row"><span>Położenie</span><strong>Jurata, Półwysep Helski</strong></div>
+            <div class="spec-row"><span>Dostępność</span><strong>Otwarte przez cały rok</strong></div>
+            <div class="spec-row"><span>Śniadania</span><strong>Rzemieślnicza piekarnia · 07:30 – 11:00</strong></div>
+            <div class="spec-row"><span>Strefa SPA</span><strong>Wyłącznie dla gości hotelowych</strong></div>
+          </div>
+        </div>
+
+        <div class="story-photo">
+          <img src="img/suite-sea.jpg" alt="Wnętrze apartamentu NORDIC DUNE" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Apartamenty (6 Suites Carousel) -->
+    <section class="section section-alt" id="apartamenty">
+      <div class="container">
+        <div class="suites-head">
+          <div>
+            <span class="sec-num">02 · Apartamenty</span>
+            <h2 class="serif-h2" style="margin-bottom:0;">Przestrzeń do odpoczynku</h2>
+          </div>
+
+          <div class="suites-controls">
+            <button type="button" class="arr-btn" id="prevSuites" aria-label="Poprzednie apartamenty">←</button>
+            <span class="page-indicator" id="suitesPageLabel">01 / 02</span>
+            <button type="button" class="arr-btn" id="nextSuites" aria-label="Kolejne apartamenty">→</button>
+          </div>
+        </div>
+
+        <!-- Page 1 (3 Suites) -->
+        <div class="suites-page active" id="suitesPage1">
+          <article class="suite-card">
+            <div class="suite-img"><img src="img/suite-dune.jpg" alt="Apartament Wydmowy" /></div>
+            <div class="suite-body">
+              <span class="suite-meta">42 m² · 2 osoby · Taras leśny</span>
+              <h3>Apartament Wydmowy</h3>
+              <p>Jasny apartament z prywatnym tarasem wychodzącym na las sosnowy, łóżkiem king-size i kamienną łazienką z deszczownicą.</p>
+              <div class="suite-foot">
+                <span class="suite-price">680 zł <small>/ noc</small></span>
+                <button type="button" class="suite-select" data-suite="680">Wybierz →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div class="suite-img"><img src="img/suite-sea.jpg" alt="Suite Horyzont" /></div>
+            <div class="suite-body">
+              <span class="suite-meta">58 m² · 2–3 osoby · Widok na morze</span>
+              <h3>Suite Horyzont</h3>
+              <p>Panoramiczne przeszklenia z widokiem na Bałtyk, osobna strefa wypoczynkowa oraz wolnostojąca wanna przy oknie.</p>
+              <div class="suite-foot">
+                <span class="suite-price">940 zł <small>/ noc</small></span>
+                <button type="button" class="suite-select" data-suite="940">Wybierz →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div class="suite-img"><img src="img/nordic-spa.jpg" alt="Penthouse Zatoka" /></div>
+            <div class="suite-body">
+              <span class="suite-meta">95 m² · 4 osoby · Prywatna sauna</span>
+              <h3>Penthouse Zatoka</h3>
+              <p>Dwupoziomowy apartament na ostatnim piętrze z prywatną sauną fińską, kominkiem i rozległym tarasem widokowym.</p>
+              <div class="suite-foot">
+                <span class="suite-price">1 490 zł <small>/ noc</small></span>
+                <button type="button" class="suite-select" data-suite="1490">Wybierz →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Page 2 (3 Suites) -->
+        <div class="suites-page" id="suitesPage2">
+          <article class="suite-card">
+            <div class="suite-img"><img src="img/suite-sea.jpg" alt="Loft Sosnowy" /></div>
+            <div class="suite-body">
+              <span class="suite-meta">52 m² · 2 osoby · Balkon południowy</span>
+              <h3>Loft Sosnowy</h3>
+              <p>Wysokie sufity, naturalny len i ciepła dębowa podłoga — idealny na spokojny wyjazd z książką i pracą zdalną.</p>
+              <div class="suite-foot">
+                <span class="suite-price">760 zł <small>/ noc</small></span>
+                <button type="button" class="suite-select" data-suite="760">Wybierz →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div class="suite-img"><img src="img/suite-villa.jpg" alt="Villa Plażowa" /></div>
+            <div class="suite-body">
+              <span class="suite-meta">110 m² · 4–6 osób · Bezpośrednie wyjście</span>
+              <h3>Villa Plażowa</h3>
+              <p>Niezależny domek z dwiema sypialniami, prywatnym ogrodem z balią oraz bezpośrednią ścieżką na plażę.</p>
+              <div class="suite-foot">
+                <span class="suite-price">1 750 zł <small>/ noc</small></span>
+                <button type="button" class="suite-select" data-suite="1750">Wybierz →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div class="suite-img"><img src="img/suite-dune.jpg" alt="Studio Bałtyk" /></div>
+            <div class="suite-body">
+              <span class="suite-meta">38 m² · 2 osoby · Parter z ogródkiem</span>
+              <h3>Studio Bałtyk</h3>
+              <p>Kameralna, przytulna przestrzeń z własnym leżakiem w cieniu wydm — chętnie wybierana na krótkie pobyty weekendowe.</p>
+              <div class="suite-foot">
+                <span class="suite-price">620 zł <small>/ noc</small></span>
+                <button type="button" class="suite-select" data-suite="620">Wybierz →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Wellness & Udogodnienia -->
+    <section class="section" id="wellness">
+      <div class="container">
+        <div class="spa-grid">
+          <div class="spa-photo">
+            <img src="img/nordic-spa.jpg" alt="Strefa Wellness & SPA NORDIC DUNE" />
+          </div>
+          <div>
+            <span class="sec-num">03 · Wellness &amp; Udogodnienia</span>
+            <h2 class="serif-h2">Ciepło saun po spacerze nad <em>morzem</em></h2>
+            <p class="story-body" style="margin-bottom:0;">
+              Nasza strefa SPA jest otwarta wyłącznie dla gości apartamentów — bez tłumów i kolejek. Podgrzewany basen, sauna fińska z zapachem sosny, zewnętrzne balie oraz gabinety masaży naturalnych.
+            </p>
+          </div>
+        </div>
+
+        <div class="amen-grid">
+          <div class="amen-cell"><span class="amen-num">01</span><strong>Basen całoroczny</strong><span>Woda podgrzewana do 30°C</span></div>
+          <div class="amen-cell"><span class="amen-num">02</span><strong>Sauny fińskie i parowe</strong><span>Codzienne seanse zapachowe</span></div>
+          <div class="amen-cell"><span class="amen-num">03</span><strong>Prywatne zejście na plażę</strong><span>80 m leśną ścieżką</span></div>
+          <div class="amen-cell"><span class="amen-num">04</span><strong>Śniadania rzemieślnicze</strong><span>Wypieki i lokalne produkty</span></div>
+          <div class="amen-cell"><span class="amen-num">05</span><strong>Gabinety masażu</strong><span>Autorskie rytuały bursztynowe</span></div>
+          <div class="amen-cell"><span class="amen-num">06</span><strong>Rowery i deski SUP</strong><span>Bezpłatnie dla gości</span></div>
+          <div class="amen-cell"><span class="amen-num">07</span><strong>Parking podziemny</strong><span>Z ładowarkami EV 22 kW</span></div>
+          <div class="amen-cell"><span class="amen-num">08</span><strong>Strefa ciszy 16+</strong><span>W godzinach wieczornych</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Kalkulator & Rezerwacja Pobytu -->
+    <section class="booking-section" id="rezerwacja">
+      <div class="container">
+        <span class="sec-num">04 · Rezerwacja pobytu</span>
+        <h2 class="serif-h2">Oblicz koszt i zarezerwuj <em>bezpośrednio</em></h2>
+
+        <div class="booking-layout">
+          <form class="bk-form" id="hotelForm" novalidate>
+            <div class="bk-field full">
+              <label for="hSuite">Apartament</label>
+              <select id="hSuite">
+                <option value="620" data-name="Studio Bałtyk (38 m²)">Studio Bałtyk — 620 zł / noc</option>
+                <option value="680" data-name="Apartament Wydmowy (42 m²)" selected>Apartament Wydmowy — 680 zł / noc</option>
+                <option value="760" data-name="Loft Sosnowy (52 m²)">Loft Sosnowy — 760 zł / noc</option>
+                <option value="940" data-name="Suite Horyzont (58 m²)">Suite Horyzont — 940 zł / noc</option>
+                <option value="1490" data-name="Penthouse Zatoka (95 m²)">Penthouse Zatoka — 1 490 zł / noc</option>
+                <option value="1750" data-name="Villa Plażowa (110 m²)">Villa Plażowa — 1 750 zł / noc</option>
+              </select>
+            </div>
+
+            <div class="bk-field">
+              <label for="hNights">Liczba nocy</label>
+              <select id="hNights">
+                <option value="2" selected>2 noce (weekend)</option>
+                <option value="3">3 noce</option>
+                <option value="4">4 noce</option>
+                <option value="5">5 nocy</option>
+                <option value="7">7 nocy (-10% rabatu)</option>
+              </select>
+            </div>
+
+            <div class="bk-field">
+              <label for="hPackage">Pakiet dodatkowy</label>
+              <select id="hPackage">
+                <option value="0" data-name="Śniadania + Strefa Wellness w cenie" selected>Śniadania + Wellness (w cenie)</option>
+                <option value="340" data-name="Pakiet SPA (masaż dla dwojga)">Pakiet SPA · Masaż dla dwojga (+340 zł)</option>
+                <option value="480" data-name="Kolacja degustacyjna + wino">Kolacja degustacyjna + wino (+480 zł)</option>
+              </select>
+            </div>
+
+            <div class="bk-field">
+              <label for="hName">Imię i nazwisko</label>
+              <input type="text" id="hName" placeholder="np. Michał Zieliński" required />
+            </div>
+
+            <div class="bk-field">
+              <label for="hPhone">Telefon kontaktowy</label>
+              <input type="tel" id="hPhone" placeholder="+48 500 000 000" required />
+            </div>
+          </form>
+
+          <div class="bk-summary">
+            <div class="bks-title">Podsumowanie pobytu</div>
+            <div class="bks-row"><span>Wybrany apartament</span><strong id="sumSuite">Apartament Wydmowy</strong></div>
+            <div class="bks-row"><span>Długość pobytu</span><strong id="sumNights">2 noce</strong></div>
+            <div class="bks-row"><span>Pakiet</span><strong id="sumPack">Śniadania + Wellness</strong></div>
+            <div class="bks-total">
+              <span>Razem za pobyt</span>
+              <strong id="sumTotal">1 360 zł</strong>
+            </div>
+            <button type="button" class="btn btn-bronze" style="width:100%;" id="hotelSubmitBtn">Wyślij rezerwację pobytu</button>
+            <p class="bk-msg" id="hotelMsg" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="f-grid">
+        <div>
+          <div class="f-brand">NORDIC DUNE</div>
+          <p style="font-size:0.83rem;max-width:290px;">
+            Butikowy hotel &amp; SPA na Półwyspie Helskim. Całoroczny odpoczynek między sosnowym lasem a otwartym morzem.
+          </p>
+        </div>
+        <div class="f-col">
+          <h4>Recepcja</h4>
+          <p>ul. Sosnowa 12, 84-141 Jurata</p>
+          <a href="tel:+48586129040">+48 58 612 90 40</a>
+          <a href="mailto:recepcja@nordicdune.pl">recepcja@nordicdune.pl</a>
+        </div>
+        <div class="f-col">
+          <h4>Doba hotelowa</h4>
+          <p>Zameldowanie: od 15:00</p>
+          <p>Wymeldowanie: do 11:00</p>
+          <p>Strefa Wellness: 08:00 – 22:00</p>
+        </div>
+      </div>
+
+      <div class="f-bottom">
+        <span>© 2026 NORDIC DUNE Hotel &amp; SPA · Projekt pokazowy WebReal</span>
+        <a href="#top" style="letter-spacing:0.14em;text-transform:uppercase;font-size:0.64rem;">Wróć na górę ↑</a>
+      </div>
+    </div>
+    <div class="mega-word" aria-hidden="true">NORDIC DUNE</div>
+  </footer>
+
+  <script>
+    if (window.self === window.top) {
+      document.getElementById("backPill").style.display = "inline-flex";
+    }
+
+    // 6-Suite Carousel (2 pages of 3 suites)
+    let curPage = 1;
+    const p1 = document.getElementById("suitesPage1");
+    const p2 = document.getElementById("suitesPage2");
+    const label = document.getElementById("suitesPageLabel");
+
+    function setSuitePage(p) {
+      curPage = p;
+      p1.classList.toggle("active", p === 1);
+      p2.classList.toggle("active", p === 2);
+      label.textContent = p === 1 ? "01 / 02" : "02 / 02";
+    }
+    document.getElementById("prevSuites").addEventListener("click", () => setSuitePage(curPage === 1 ? 2 : 1));
+    document.getElementById("nextSuites").addEventListener("click", () => setSuitePage(curPage === 2 ? 1 : 2));
+
+    // Live Stay Calculator
+    const hSuite = document.getElementById("hSuite");
+    const hNights = document.getElementById("hNights");
+    const hPackage = document.getElementById("hPackage");
+    const sumSuite = document.getElementById("sumSuite");
+    const sumNights = document.getElementById("sumNights");
+    const sumPack = document.getElementById("sumPack");
+    const sumTotal = document.getElementById("sumTotal");
+
+    function calcHotel() {
+      const rate = Number(hSuite.value);
+      const nights = Number(hNights.value);
+      const pack = Number(hPackage.value);
+      let stay = rate * nights;
+      if (nights >= 7) stay = Math.round(stay * 0.9);
+      const total = stay + pack;
+
+      sumSuite.textContent = hSuite.options[hSuite.selectedIndex].dataset.name;
+      sumNights.textContent = nights === 1 ? "1 noc" : (nights <= 4 ? `${nights} noce` : `${nights} nocy`);
+      sumPack.textContent = hPackage.options[hPackage.selectedIndex].dataset.name;
+      sumTotal.textContent = total.toLocaleString("pl-PL") + " zł";
+    }
+
+    [hSuite, hNights, hPackage].forEach((el) => el.addEventListener("change", calcHotel));
+    calcHotel();
+
+    // Selecting suite directly from cards scrolls to calculator
+    document.querySelectorAll(".suite-select").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        hSuite.value = btn.dataset.suite;
+        calcHotel();
+        document.getElementById("rezerwacja").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("hotelSubmitBtn").addEventListener("click", () => {
+      const name = document.getElementById("hName").value.trim();
+      const phone = document.getElementById("hPhone").value.trim();
+      const msg = document.getElementById("hotelMsg");
+      if (!name || !phone) {
+        msg.textContent = "Podaj proszę imię oraz numer telefonu kontaktowego.";
+        return;
+      }
+      msg.textContent = `Dziękujemy, ${name}. Zapytanie o ${sumSuite.textContent} (${sumTotal.textContent}) zostało zapisane (podgląd).`;
+      document.getElementById("hotelForm").reset();
+      calcHotel();
+    });
+  </script>
+</body>
+</html>

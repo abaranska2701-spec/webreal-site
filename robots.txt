@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Prywatne wersje robocze (dostępne tylko przez bezpośredni link)
+Disallow: /demos/gracja-ciala/
+Disallow: /demos/gracja-ciala-v2/
+
+Sitemap: https://webreal.pl/sitemap.xml

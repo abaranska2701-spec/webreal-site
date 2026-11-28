@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA Skin &amp; Aesthetic · Klinika Medycyny Estetycznej &amp; SPA — Gdańsk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --silk: #f9f6f2;
+      --champagne: #efe8e0;
+      --bordeaux: #471923;
+      --bordeaux-deep: #321018;
+      --gold: #c4a073;
+      --gold-soft: rgba(196, 160, 115, 0.14);
+      --ink: #1e1517;
+      --muted: #6a5b5e;
+      --line: rgba(30, 21, 23, 0.12);
+      --line-dark: rgba(255, 255, 255, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--silk);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container { width: min(100% - 3rem, 1240px); margin-inline: auto; }
+
+    /* Back to Portfolio Pill (hidden when inside iframe) */
+    .back-pill {
+      position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 300;
+      padding: 0.65rem 1.15rem; background: var(--bordeaux); color: #ffffff;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 10px 26px rgba(71, 25, 35, 0.35);
+    }
+
+    /* ===========================
+       Vogue-Style Editorial Header
+    =========================== */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(249, 246, 242, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 78px; gap: 1.5rem;
+    }
+    .brand {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.65rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--bordeaux);
+    }
+    .brand small {
+      display: block; font-family: "Inter", sans-serif; font-size: 0.56rem;
+      letter-spacing: 0.22em; color: var(--muted); font-weight: 500; margin-top: -2px;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 1.65rem;
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--bordeaux); }
+    .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+    .nav-phone { font-size: 0.78rem; font-weight: 500; color: var(--ink); white-space: nowrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.9rem 1.7rem; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.17em; text-transform: uppercase; cursor: pointer;
+      border: 1px solid var(--bordeaux); transition: all 0.22s ease;
+    }
+    .btn-bordeaux { background: var(--bordeaux); color: #ffffff; }
+    .btn-bordeaux:hover { background: var(--bordeaux-deep); border-color: var(--bordeaux-deep); }
+    .btn-gold { background: var(--gold); color: var(--bordeaux-deep); border-color: var(--gold); }
+    .btn-gold:hover { background: #d1b085; }
+    .btn-outline { background: transparent; color: var(--bordeaux); border-color: rgba(71, 25, 35, 0.38); }
+    .btn-outline:hover { border-color: var(--bordeaux); background: rgba(71, 25, 35, 0.05); }
+    .btn-sm { padding: 0.62rem 1.15rem; font-size: 0.64rem; }
+
+    /* ===========================
+       High-Fashion Bordeaux & Silk Hero
+    =========================== */
+    .hero {
+      border-bottom: 1px solid var(--line);
+      background: var(--silk);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.02fr 0.98fr; min-height: 82vh;
+    }
+    .hero-left {
+      padding: 5.5rem 4rem 4.5rem 0;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.64rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--bordeaux); margin-bottom: 1.35rem;
+    }
+    .kicker::before { content: ""; width: 24px; height: 1px; background: var(--gold); }
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.5rem, 4.5vw, 3.9rem); font-weight: 600; line-height: 1.12;
+      letter-spacing: -0.015em; color: var(--ink); margin-bottom: 1.35rem;
+    }
+    .hero h1 em { font-style: normal; color: inherit; }
+    .hero-lead {
+      font-size: 0.96rem; font-weight: 300; color: var(--muted);
+      max-width: 500px; margin-bottom: 2.25rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 3rem; }
+
+    .hero-metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      padding-top: 1.5rem; border-top: 1px solid var(--line);
+    }
+    .hero-metrics strong {
+      display: block; font-family: "Playfair Display", serif; font-size: 1.6rem; font-weight: 500;
+      color: var(--bordeaux); line-height: 1.1; margin-bottom: 0.2rem;
+    }
+    .hero-metrics span { font-size: 0.72rem; color: var(--muted); }
+
+    .hero-right {
+      position: relative; background: var(--bordeaux);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 2.75rem;
+    }
+    .hero-img-frame {
+      flex: 1; min-height: 430px; overflow: hidden; border: 1px solid rgba(196, 160, 115, 0.35);
+    }
+    .hero-img-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-right-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding-top: 1.25rem; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(249, 246, 242, 0.78);
+    }
+    .hero-right-foot strong { color: var(--gold); font-weight: 600; }
+
+    /* ===========================
+       Shared Sections
+    =========================== */
+    .section { padding: 6rem 0; border-bottom: 1px solid var(--line); }
+    .section-champagne { background: var(--champagne); }
+    .sec-head { max-width: 680px; margin-bottom: 3rem; }
+    .sec-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 3.5vw, 2.95rem); font-weight: 600; line-height: 1.15;
+      margin-bottom: 0.85rem;
+    }
+    .sec-title em { font-style: normal; color: inherit; }
+    .sec-sub { font-size: 0.94rem; font-weight: 300; color: var(--muted); }
+
+    /* ===========================
+       1. INTERACTIVE SKIN DIAGNOSTIC MATCHER
+    =========================== */
+    .diag-grid {
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 2rem; align-items: stretch;
+    }
+    .skin-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .skin-btn {
+      background: #ffffff; border: 1px solid var(--line); padding: 1.35rem 1.3rem;
+      text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+    .skin-btn:hover { border-color: var(--bordeaux); }
+    .skin-btn.active { background: var(--bordeaux); border-color: var(--bordeaux); color: #ffffff; }
+    .skin-btn small {
+      display: block; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.45rem;
+    }
+    .skin-btn h3 {
+      font-family: "Playfair Display", serif; font-size: 1.15rem; font-weight: 500; margin-bottom: 0.3rem;
+    }
+    .skin-btn p { font-size: 0.78rem; color: var(--muted); }
+    .skin-btn.active p { color: rgba(255,255,255,0.75); }
+
+    .skin-result {
+      background: var(--bordeaux-deep); color: #ffffff; padding: 2.4rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid rgba(196, 160, 115, 0.3);
+    }
+    .sr-eyebrow {
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); padding-bottom: 1rem; border-bottom: 1px solid var(--line-dark);
+      margin-bottom: 1.4rem;
+    }
+    .skin-result h3 {
+      font-family: "Playfair Display", serif; font-size: 1.85rem; font-weight: 400; line-height: 1.2;
+      margin-bottom: 0.85rem;
+    }
+    .sr-desc { font-size: 0.9rem; font-weight: 300; color: rgba(255,255,255,0.8); margin-bottom: 1.75rem; }
+    .sr-specs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.85rem;
+    }
+    .sr-spec {
+      border: 1px solid var(--line-dark); padding: 0.85rem; background: rgba(255,255,255,0.03);
+    }
+    .sr-spec small { display: block; font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 0.25rem; }
+    .sr-spec strong { font-size: 0.88rem; font-weight: 500; color: #ffffff; }
+    .sr-foot {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      padding-top: 1.25rem; border-top: 1px solid var(--line-dark);
+    }
+    .sr-price small { display: block; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+    .sr-price strong { font-family: "Playfair Display", serif; font-size: 1.75rem; color: var(--gold); font-weight: 500; }
+
+    /* ===========================
+       2. FULL 36-TREATMENT DIRECTORY (6 TABS + SEARCH)
+    =========================== */
+    .dir-tools {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 1rem; margin-bottom: 1.75rem;
+    }
+    .dir-search {
+      width: min(100%, 360px); height: 46px; padding: 0 1rem;
+      border: 1px solid var(--line); background: #ffffff; font-size: 0.86rem; outline: none;
+    }
+    .dir-search:focus { border-color: var(--bordeaux); }
+
+    .dir-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .d-tab {
+      padding: 0.62rem 1.05rem; border: 1px solid var(--line); background: #ffffff;
+      font-size: 0.66rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); cursor: pointer; transition: all 0.18s ease;
+    }
+    .d-tab:hover { border-color: var(--bordeaux); color: var(--bordeaux); }
+    .d-tab.active { background: var(--bordeaux); border-color: var(--bordeaux); color: #ffffff; }
+
+    .dir-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line); background: #ffffff;
+    }
+    .dir-item {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1.25rem;
+      padding: 1.35rem 1.75rem; border-bottom: 1px solid var(--line);
+    }
+    .dir-item:nth-child(odd) { border-right: 1px solid var(--line); }
+    .dir-cat {
+      display: inline-block; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem;
+    }
+    .dir-item h4 { font-family: "Playfair Display", serif; font-size: 1.12rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .dir-item small { display: block; font-size: 0.78rem; color: var(--muted); }
+    .dir-price {
+      font-family: "Playfair Display", serif; font-size: 1.22rem; font-weight: 600;
+      color: var(--bordeaux); white-space: nowrap;
+    }
+
+    /* ===========================
+       3. LIVE 3D GIFT VOUCHER BUILDER (Bordeaux & Gold Card)
+    =========================== */
+    .voucher-band {
+      padding: 6rem 0; background: var(--bordeaux); color: #ffffff;
+    }
+    .voucher-band .kicker { color: var(--gold); }
+    .voucher-band .sec-title { color: #ffffff; }
+    .voucher-band .sec-title em { color: inherit; }
+    .voucher-band .sec-sub { color: rgba(255,255,255,0.72); }
+
+    .v-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center;
+      margin-top: 2.5rem;
+    }
+    .v-controls { display: flex; flex-direction: column; gap: 1.15rem; }
+    .v-amounts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.55rem; }
+    .va-btn {
+      padding: 0.75rem 0.4rem; border: 1px solid var(--line-dark); background: var(--bordeaux-deep);
+      color: rgba(255,255,255,0.8); font-size: 0.8rem; cursor: pointer; transition: all 0.18s ease;
+    }
+    .va-btn.active { background: var(--gold); border-color: var(--gold); color: var(--bordeaux-deep); font-weight: 600; }
+
+    .vf-label {
+      display: block; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65); margin-bottom: 0.4rem;
+    }
+    .v-input {
+      width: 100%; height: 48px; padding: 0 0.95rem; background: var(--bordeaux-deep);
+      border: 1px solid var(--line-dark); color: #ffffff; font-size: 0.88rem; outline: none;
+    }
+    .v-input:focus { border-color: var(--gold); }
+
+    .voucher-card-3d {
+      background: linear-gradient(135deg, #2d0d14 0%, #521d28 55%, #37121a 100%);
+      border: 1.5px solid var(--gold);
+      padding: 2.5rem; min-height: 310px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.42);
+      position: relative;
+    }
+    .vc-top {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-bottom: 1px solid rgba(196, 160, 115, 0.35); padding-bottom: 1rem;
+    }
+    .vc-brand { font-family: "Playfair Display", serif; font-size: 1.5rem; letter-spacing: 0.24em; color: var(--gold); }
+    .vc-tag { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.68); }
+    .vc-mid { margin: 1.5rem 0; }
+    .vc-for { font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.58); }
+    .vc-name { font-family: "Playfair Display", serif; font-style: italic; font-size: 2rem; color: #ffffff; margin: 0.2rem 0 0.5rem; }
+    .vc-note { font-size: 0.84rem; font-weight: 300; color: rgba(255,255,255,0.78); }
+    .vc-foot {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-top: 1rem; border-top: 1px solid rgba(196, 160, 115, 0.35);
+    }
+    .vc-val { font-family: "Playfair Display", serif; font-size: 1.9rem; color: var(--gold); }
+    .vc-city { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+
+    /* ===========================
+       4. SPA & CLINICAL SAFETY + TEAM + FAQ + BOOKING
+    =========================== */
+    .spa-split {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 4.5rem; align-items: center;
+    }
+    .spa-photo {
+      aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line);
+    }
+    .spa-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .safety-list { border-top: 1px solid var(--line); }
+    .s-row {
+      display: grid; grid-template-columns: 44px 1fr; gap: 1rem;
+      padding: 1.25rem 0; border-bottom: 1px solid var(--line);
+    }
+    .s-row span { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; color: var(--gold); padding-top: 0.2rem; }
+    .s-row h3 { font-family: "Playfair Display", serif; font-size: 1.1rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .s-row p { font-size: 0.85rem; color: var(--muted); }
+
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-q {
+      width: 100%; background: none; border: none; padding: 1.2rem 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      text-align: left; font-family: "Playfair Display", serif; font-size: 1.06rem; cursor: pointer;
+    }
+    .faq-q i { font-style: normal; color: var(--bordeaux); font-size: 1.25rem; }
+    .faq-a { display: none; padding-bottom: 1.2rem; font-size: 0.86rem; color: var(--muted); }
+    .faq-item.open .faq-a { display: block; }
+
+    .aura-form {
+      background: #ffffff; border: 1px solid var(--line); padding: 2.25rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .af-field.full { grid-column: 1 / -1; }
+    .af-field label {
+      display: block; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem;
+    }
+    .af-field input, .af-field select {
+      width: 100%; height: 48px; padding: 0 0.9rem; border: 1px solid var(--line);
+      background: var(--silk); font-size: 0.86rem; outline: none; border-radius: 0;
+      -webkit-appearance: none; appearance: none;
+    }
+    .af-field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236a5b5e' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.2rem;
+    }
+    .af-field input:focus, .af-field select:focus { border-color: var(--bordeaux); }
+    .af-msg { grid-column: 1 / -1; font-size: 0.84rem; font-weight: 500; color: var(--bordeaux); min-height: 1.2em; }
+
+    footer {
+      background: var(--bordeaux-deep); color: rgba(255,255,255,0.68); padding: 3.5rem 0 2.25rem;
+      font-size: 0.82rem;
+    }
+    .f-grid {
+      display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 2.5rem;
+      padding-bottom: 2.25rem; border-bottom: 1px solid var(--line-dark);
+    }
+    .f-grid h4 { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+    .f-grid p, .f-grid a { display: block; margin-bottom: 0.35rem; color: rgba(255,255,255,0.72); }
+    .f-bottom {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      padding-top: 1.5rem; font-size: 0.72rem;
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .nav-phone { display: none; }
+      .hero-grid, .diag-grid, .dir-grid, .v-grid, .spa-split, .faq-grid, .f-grid { grid-template-columns: 1fr; }
+      .hero-left { padding: 3.5rem 0 2.5rem; }
+      .dir-item:nth-child(odd) { border-right: none; }
+    }
+    @media (max-width: 580px) {
+      .skin-choices, .sr-specs, .v-amounts, .aura-form, .hero-metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="../../index.html#realizacje" class="back-pill" id="backPill" style="display:none;">← Wróć do WebReal</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        AURA
+        <small>Skin &amp; Aesthetic · Gdańsk</small>
+      </a>
+
+      <nav class="nav-links" aria-label="Nawigacja">
+        <a href="#diagnostyka">Diagnostyka skóry</a>
+        <a href="#zabiegi">36 zabiegów</a>
+        <a href="#voucher">Voucher 3D</a>
+        <a href="#standard">Klinika &amp; SPA</a>
+        <a href="#konsultacja">FAQ &amp; Kontakt</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="tel:+48587214490" class="nav-phone">+48 58 721 44 90</a>
+        <a href="#konsultacja" class="btn btn-bordeaux btn-sm">Konsultacja</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- High-Fashion Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <span class="kicker">Medycyna Estetyczna · Kosmetologia · SPA</span>
+          <h1>Naturalne piękno wsparte <em>wiedzą</em> medyczną.</h1>
+          <p class="hero-lead">
+            Klinika AURA w Gdańsku łączy subtelną medycynę estetyczną, zaawansowaną laseroterapię oraz wyciszające rytuały SPA — bez efektu przerysowania, z poszanowaniem naturalnych rysów twarzy.
+          </p>
+          <div class="hero-actions">
+            <a href="#diagnostyka" class="btn btn-bordeaux">Dobierz zabieg dla skóry</a>
+            <a href="#zabiegi" class="btn btn-outline">Zobacz 36 zabiegów i ceny</a>
+          </div>
+          <div class="hero-metrics">
+            <div><strong>36+</strong><span>Procedur klinicznych</span></div>
+            <div><strong>100%</strong><span>Certyfikowane preparaty</span></div>
+            <div><strong>4.9 ★</strong><span>Ocena pacjentek</span></div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-img-frame">
+            <img src="img/aura-hero.jpg" alt="Zabieg pielęgnacyjny w klinice AURA Skin & Aesthetic w Gdańsku" />
+          </div>
+          <div class="hero-right-foot">
+            <span>Gdańsk Wrzeszcz · al. Grunwaldzka 118</span>
+            <strong>Lekarze &amp; Kosmetolodzy</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. INTERACTIVE SKIN DIAGNOSTIC MATCHER -->
+    <section class="section section-champagne" id="diagnostyka">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker">Konsultacja wstępna online</span>
+          <h2 class="sec-title">Dobierz terapię do <em>potrzeby</em> swojej skóry</h2>
+          <p class="sec-sub">Wskaż, co najbardziej chciałabyś poprawić — podpowiemy sprawdzony protokół kliniczny z realną ceną.</p>
+        </div>
+
+        <div class="diag-grid">
+          <div class="skin-choices" id="skinChoices">
+            <button type="button" class="skin-btn active"
+              data-title="Stymulatory tkankowe Profhilo / Nucleofill"
+              data-desc="Bioremodeling bez zmiany rysów twarzy — głębokie zagęszczenie skóry, uniesienie owalu i natychmiastowe nawilżenie od wewnątrz."
+              data-seria="2 zabiegi co 30 dni" data-rekon="Brak (0 dni)" data-efekt="Do 12 mies." data-price="950 – 1 150 zł">
+              <small>Anti-Aging</small>
+              <h3>Utrata jędrności i owalu</h3>
+              <p>Opadający owal, wiotka skóra policzków i szyi.</p>
+            </button>
+
+            <button type="button" class="skin-btn"
+              data-title="Laserowe zamykanie naczynek + IPL"
+              data-desc="Precyzyjna wiązka światła redukuje rumień, popękane naczynka oraz przebarwienia posłoneczne, wyrównując koloryt cery."
+              data-seria="2–3 zabiegi" data-rekon="1–2 dni lekkiego rumienia" data-efekt="Trwały" data-price="od 350 zł">
+              <small>Laseroterapia</small>
+              <h3>Przebarwienia i naczynka</h3>
+              <p>Rumień, piegi posłoneczne i nierówny koloryt.</p>
+            </button>
+
+            <button type="button" class="skin-btn"
+              data-title="Oczyszczanie wodorowe + PRX-T33 / Dermapen 4.0"
+              data-desc="Głębokie oczyszczenie porów, wyciszenie stanów zapalnych oraz stymulacja odnowy naskórka wygładzająca blizny potrądzikowe."
+              data-seria="3–4 zabiegi" data-rekon="0–1 dzień" data-efekt="Gładka cera" data-price="260 – 580 zł">
+              <small>Kosmetologia</small>
+              <h3>Trądzik, pory i blizny</h3>
+              <p>Niedoskonałości, zaskórniki i blizny potrądzikowe.</p>
+            </button>
+
+            <button type="button" class="skin-btn"
+              data-title="Toksyna botulinowa (Baby Botox)"
+              data-desc="Delikatne rozluźnienie mięśni mimicznych w okolicy lwiej zmarszczki, czoła i kurzych łapek — twarz pozostaje naturalna i wypoczęta."
+              data-seria="1 wizyta (20 min)" data-rekon="Brak" data-efekt="4–6 mies." data-price="od 450 zł">
+              <small>Medycyna Estetyczna</small>
+              <h3>Zmarszczki mimiczne</h3>
+              <p>Lwia zmarszczka, czoło i okolice oczu.</p>
+            </button>
+
+            <button type="button" class="skin-btn"
+              data-title="HydraFacial MD + Mezoterapia NCTF"
+              data-desc="Intensywna bomba witaminowa i kwasu hialuronowego, która przywraca skórze natychmiastowy blask (efekt Glass Skin) przed ważnym wyjściem."
+              data-seria="1–3 zabiegi" data-rekon="Brak" data-efekt="Natychmiastowy" data-price="480 – 490 zł">
+              <small>Glow &amp; Nawilżenie</small>
+              <h3>Suchość i szara cera</h3>
+              <p>Brak blasku, zmęczona skóra i odwodnienie.</p>
+            </button>
+
+            <button type="button" class="skin-btn"
+              data-title="Endermologia LPG Alliance + Fala Uderzeniowa"
+              data-desc="Medyczna stymulacja komórkowa, która redukuje cellulit, ujędrnia skórę po ciąży lub odchudzaniu i pobudza drenaż limfatyczny."
+              data-seria="Seria 6–10 zabiegów" data-rekon="Brak" data-efekt="Smukła sylwetka" data-price="220 zł / zabieg">
+              <small>Ciało &amp; Sylwetka</small>
+              <h3>Cellulit i modelowanie ciała</h3>
+              <p>Ujędrnienie ud, brzucha, pośladków i obrzęki.</p>
+            </button>
+          </div>
+
+          <div class="skin-result">
+            <div>
+              <div class="sr-eyebrow">Rekomendacja specjalisty AURA</div>
+              <h3 id="srTitle">Stymulatory tkankowe Profhilo / Nucleofill</h3>
+              <p class="sr-desc" id="srDesc">Bioremodeling bez zmiany rysów twarzy — głębokie zagęszczenie skóry, uniesienie owalu i natychmiastowe nawilżenie od wewnątrz.</p>
+
+              <div class="sr-specs">
+                <div class="sr-spec"><small>Zalecana seria</small><strong id="srSeria">2 zabiegi co 30 dni</strong></div>
+                <div class="sr-spec"><small>Rekonwalescencja</small><strong id="srRekon">Brak (0 dni)</strong></div>
+                <div class="sr-spec"><small>Efekt</small><strong id="srEfekt">Do 12 mies.</strong></div>
+              </div>
+            </div>
+
+            <div class="sr-foot">
+              <div class="sr-price">
+                <small>Realna cena w klinice</small>
+                <strong id="srPrice">950 – 1 150 zł</strong>
+              </div>
+              <a href="#konsultacja" class="btn btn-gold">Umów ten zabieg →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FULL 36-TREATMENT DIRECTORY (6 TABS + SEARCH) -->
+    <section class="section" id="zabiegi">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:2rem;">
+          <span class="kicker">Pełna oferta i realne ceny</span>
+          <h2 class="sec-title">36 zabiegów z zakresu <em>medycyny i kosmetologii</em></h2>
+        </div>
+
+        <div class="dir-tools">
+          <input type="text" id="aSearch" class="dir-search" placeholder="Wyszukaj zabieg (np. usta, Kobido, depilacja, botoks, SPA)..." />
+          <div class="dir-tabs" id="aTabs">
+            <button type="button" class="d-tab active" data-cat="all">Wszystkie (36)</button>
+            <button type="button" class="d-tab" data-cat="Medycyna">Medycyna Estetyczna</button>
+            <button type="button" class="d-tab" data-cat="Kosmetologia">Twarz &amp; Hi-Tech</button>
+            <button type="button" class="d-tab" data-cat="Laser">Laser &amp; Depilacja</button>
+            <button type="button" class="d-tab" data-cat="Ciało">Ciało &amp; Sylwetka</button>
+            <button type="button" class="d-tab" data-cat="SPA">SPA &amp; Pakiety</button>
+          </div>
+        </div>
+
+        <div class="dir-grid" id="aGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. LIVE 3D GIFT VOUCHER BUILDER -->
+    <section class="voucher-band" id="voucher">
+      <div class="container">
+        <span class="kicker">Podaruj chwilę luksusu</span>
+        <h2 class="sec-title">Kreator Imiennego <em>Vouchera</em> Podarunkowego</h2>
+        <p class="sec-sub">Stwórz elegancki prezent na żywo — gotowy do odbioru w kopercie z lakową pieczęcią w Gdańsku lub w wersji PDF na maila w 5 minut.</p>
+
+        <div class="v-grid">
+          <div class="v-controls">
+            <div>
+              <span class="vf-label">1. Wybierz wartość vouchera</span>
+              <div class="v-amounts" id="vAmounts">
+                <button type="button" class="va-btn" data-val="250 zł">250 zł</button>
+                <button type="button" class="va-btn active" data-val="450 zł">450 zł</button>
+                <button type="button" class="va-btn" data-val="700 zł">700 zł</button>
+                <button type="button" class="va-btn" data-val="1 000 zł">1 000 zł</button>
+              </div>
+            </div>
+            <div>
+              <label class="vf-label" for="vRecip">2. Dla kogo jest voucher?</label>
+              <input type="text" id="vRecip" class="v-input" value="Dla Anny Kowalskiej" maxlength="38" />
+            </div>
+            <div>
+              <label class="vf-label" for="vNote">3. Osobista dedykacja</label>
+              <input type="text" id="vNote" class="v-input" value="Z okazji urodzin — na chwilę zasłużonego relaksu" maxlength="65" />
+            </div>
+            <a href="#konsultacja" class="btn btn-gold" style="align-self:flex-start;margin-top:0.4rem;">Zamów ten voucher →</a>
+          </div>
+
+          <div class="voucher-card-3d" aria-label="Podgląd vouchera na żywo">
+            <div class="vc-top">
+              <span class="vc-brand">AURA</span>
+              <span class="vc-tag">Karta Podarunkowa · Ważna 6 mies.</span>
+            </div>
+            <div class="vc-mid">
+              <span class="vc-for">Zaproszenie imienne</span>
+              <div class="vc-name" id="vcName">Dla Anny Kowalskiej</div>
+              <p class="vc-note" id="vcNote">Z okazji urodzin — na chwilę zasłużonego relaksu</p>
+            </div>
+            <div class="vc-foot">
+              <span class="vc-val" id="vcVal">450 zł</span>
+              <span class="vc-city">Gdańsk Wrzeszcz · al. Grunwaldzka 118</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SPA & CLINICAL SAFETY -->
+    <section class="section" id="standard">
+      <div class="container spa-split">
+        <div class="spa-photo">
+          <img src="img/aura-spa.jpg" alt="Rytuał SPA w klinice AURA Gdańsk" />
+        </div>
+
+        <div>
+          <span class="kicker">Standard kliniczny AURA</span>
+          <h2 class="sec-title">Bezpieczeństwo medyczne w <em>wyciszającej</em> atmosferze</h2>
+
+          <div class="safety-list">
+            <div class="s-row">
+              <span>01</span>
+              <div><h3>Zabiegi iniekcyjne wyłącznie u lekarzy</h3><p>Toksynę botulinową, kwas hialuronowy i stymulatory podają wyłącznie certyfikowani lekarze medycyny estetycznej.</p></div>
+            </div>
+            <div class="s-row">
+              <span>02</span>
+              <div><h3>Oryginalne preparaty z paszportem zabiegu</h3><p>Po każdej wizycie otrzymujesz wklejkę z numerem serii certyfikowanego preparatu (Profhilo, Juvederm, Restylane, Filorga).</p></div>
+            </div>
+            <div class="s-row">
+              <span>03</span>
+              <div><h3>Naturalny efekt „wypoczętej skóry”</h3><p>Naszą filozofią jest poprawa jakości tkanki i świeżości spojrzenia — nigdy sztuczna objętość ani zmiana naturalnych rysów.</p></div>
+            </div>
+            <div class="s-row">
+              <span>04</span>
+              <div><h3>Wyciszająca strefa SPA &amp; konsultacja</h3><p>Każda wizyta zaczyna się od spokojnej rozmowy i wywiadu przy filiżance ziołowej herbaty, bez pośpiechu.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ & CONSULTATION BOOKING -->
+    <section class="section section-champagne" id="konsultacja">
+      <div class="container faq-grid">
+        <div>
+          <span class="kicker">Przed pierwszą wizytą</span>
+          <h2 class="sec-title">Najczęstsze pytania</h2>
+
+          <div class="faq-item open">
+            <button type="button" class="faq-q"><span>Czy na pierwszej wizycie muszę wiedzieć, jaki zabieg wybrać?</span><i>+</i></button>
+            <div class="faq-a">Nie! Wystarczy umówić konsultację kosmetologiczną lub lekarską — ocenimy kondycję skóry i ułożymy indywidualny, bezpieczny plan dopasowany do Twojego budżetu.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><span>Jak przygotować się do depilacji laserowej?</span><i>+</i></button>
+            <div class="faq-a">Dzień przed zabiegiem należy dokładnie ogolić wybraną partię maszynką (nie wyrywać woskiem ani depilatorem min. 4 tygodnie przed) i nie opalać skóry przez 2 tygodnie.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><span>Czy zabiegi z użyciem igły są bolesne?</span><i>+</i></button>
+            <div class="faq-a">Przed każdym zabiegiem iniekcyjnym nakładamy krem znieczulający, a wiele preparatów zawiera dodatkowo lidokainę — zabieg jest bardzo dobrze tolerowany.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><span>Czy po zabiegach mogę od razu wrócić do pracy?</span><i>+</i></button>
+            <div class="faq-a">Po większości naszych zabiegów (oczyszczanie wodorowe, HydraFacial, Kobido, botoks, Profhilo) wracasz do codziennych zajęć od razu tego samego dnia.</div>
+          </div>
+        </div>
+
+        <form class="aura-form" id="auraForm" novalidate>
+          <div class="af-field full">
+            <span class="kicker" style="margin-bottom:0.3rem;">Gdańsk Wrzeszcz · al. Grunwaldzka 118</span>
+            <h3 style="font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:400;">Umów wizytę lub konsultację</h3>
+          </div>
+          <div class="af-field">
+            <label for="aName">Imię i nazwisko *</label>
+            <input type="text" id="aName" placeholder="np. Joanna Kowalska" required />
+          </div>
+          <div class="af-field">
+            <label for="aPhone">Telefon *</label>
+            <input type="tel" id="aPhone" placeholder="+48 500 000 000" required />
+          </div>
+          <div class="af-field full">
+            <label for="aTopic">Kategoria wizyty</label>
+            <select id="aTopic">
+              <option>Konsultacja kosmetologiczna / Plan Beauty</option>
+              <option>Medycyna estetyczna (Botoks / Usta / Stymulatory)</option>
+              <option>Kosmetologia Hi-Tech (Wodorowe / HydraFacial / Dermapen)</option>
+              <option>Laseroterapia i depilacja laserowa</option>
+              <option>Modelowanie sylwetki (Endermologia / Kriolipoliza)</option>
+              <option>Rytuał SPA lub Zamówienie Vouchera 3D</option>
+            </select>
+          </div>
+          <div class="af-field full">
+            <button type="submit" class="btn btn-bordeaux" style="width:100%;">Wyślij zgłoszenie wizyty</button>
+          </div>
+          <p class="af-msg" id="auraMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="f-grid">
+        <div>
+          <h4>AURA SKIN &amp; AESTHETIC</h4>
+          <p>Klinika Medycyny Estetycznej, Kosmetologii Hi-Tech i SPA w Gdańsku.</p>
+        </div>
+        <div>
+          <h4>Kontakt</h4>
+          <p>al. Grunwaldzka 118, Gdańsk Wrzeszcz</p>
+          <a href="tel:+48587214490">+48 58 721 44 90</a>
+          <a href="mailto:recepcja@auraskin.pl">recepcja@auraskin.pl</a>
+        </div>
+        <div>
+          <h4>Godziny otwarcia</h4>
+          <p>Poniedziałek – Piątek: 09:00 – 20:00</p>
+          <p>Sobota: 09:00 – 16:00</p>
+          <p>Bezpłatny parking dla pacjentek</p>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <span>© 2026 AURA Skin &amp; Aesthetic · Projekt pokazowy WebReal</span>
+        <a href="#top" style="letter-spacing:0.16em;text-transform:uppercase;font-size:0.62rem;">Wróć na górę ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if (window.self === window.top) {
+      document.getElementById("backPill").style.display = "inline-flex";
+    }
+
+    // 36 Real Polish Beauty & Aesthetic Treatments
+    const auraServices = [
+      // Medycyna Estetyczna (7)
+      { cat: "Medycyna", name: "Toksyna botulinowa — 1 okolica", desc: "Lwia zmarszczka, czoło lub kurze łapki (Baby Botox)", price: "450 zł" },
+      { cat: "Medycyna", name: "Toksyna botulinowa — 3 okolice", desc: "Kompleksowe wygładzenie górnej części twarzy", price: "1 100 zł" },
+      { cat: "Medycyna", name: "Modelowanie ust kwasem hialuronowym", desc: "Naturalne nawilżenie i delikatny kontur (1 ml)", price: "950 zł" },
+      { cat: "Medycyna", name: "Stymulator tkankowy Profhilo", desc: "Bioremodeling owalu i głębokie zagęszczenie skóry", price: "1 150 zł" },
+      { cat: "Medycyna", name: "Stymulator Nucleofill / Ejal 40", desc: "Polinukleotydy pod oczy lub na całą twarz", price: "850 zł" },
+      { cat: "Medycyna", name: "Mezoterapia igłowa NCTF 135HA", desc: "Koktajl witaminowy i kwas hialuronowy na twarz", price: "480 zł" },
+      { cat: "Medycyna", name: "Osocze bogatopłytkowe PRP (Wampirzy Lifting)", desc: "Naturalna regeneracja z własnej krwi pacjentki", price: "650 zł" },
+      // Kosmetologia Hi-Tech (7)
+      { cat: "Kosmetologia", name: "Oczyszczanie wodorowe 6-etapowe", desc: "Wodór + peeling kawitacyjny + infuzja + maska", price: "260 zł" },
+      { cat: "Kosmetologia", name: "HydraFacial MD (oryginalny)", desc: "Głębokie oczyszczenie i nawilżenie z efektem Glass Skin", price: "490 zł" },
+      { cat: "Kosmetologia", name: "Dermapen 4.0 + ampułka medyczna", desc: "Mikronakłuwanie frakcyjne na blizny, pory i jędrność", price: "580 zł" },
+      { cat: "Kosmetologia", name: "Radiofrekwencja mikroigłowa RF", desc: "Silny termolifting twarzy i zagęszczenie skóry", price: "850 zł" },
+      { cat: "Kosmetologia", name: "Peeling medyczny PRX-T33 / BioRePeel", desc: "Biorewitalizacja bez łuszczenia i rekonwalescencji", price: "340 zł" },
+      { cat: "Kosmetologia", name: "Infuzja tlenowa z serum peptydowym", desc: "Natychmiastowe rozświetlenie przed ważnym wyjściem", price: "290 zł" },
+      { cat: "Kosmetologia", name: "Masaż Kobido Up + kinesiotaping", desc: "Japoński lifting manualny twarzy, szyi i dekoltu (75 min)", price: "240 zł" },
+      // Laser & Depilacja (6)
+      { cat: "Laser", name: "Depilacja laserowa — Pachy", desc: "Laser medyczny diodowy z głowicą chłodzącą", price: "190 zł" },
+      { cat: "Laser", name: "Depilacja laserowa — Bikini głębokie", desc: "Bezbolesny zabieg, trwała redukcja owłosienia", price: "290 zł" },
+      { cat: "Laser", name: "Depilacja laserowa — Całe nogi", desc: "Uda + łydki + kolana", price: "490 zł" },
+      { cat: "Laser", name: "Pakiet Depilacja: Pachy + Bikini + Łydki", desc: "Najczęściej wybierany zestaw w niższej cenie", price: "590 zł" },
+      { cat: "Laser", name: "Laserowe zamykanie naczynek", desc: "Policzki, skrzydełka nosa lub cała twarz", price: "od 350 zł" },
+      { cat: "Laser", name: "Fotoodmładzanie IPL / Przebarwienia", desc: "Wyrównanie kolorytu i redukcja rumienia", price: "550 zł" },
+      // Ciało & Sylwetka (6)
+      { cat: "Ciało", name: "Endermologia LPG Alliance (pojedyncza)", desc: "Modelowanie sylwetki, drenaż i redukcja cellulitu", price: "220 zł" },
+      { cat: "Ciało", name: "Pakiet 10× Endermologia LPG Alliance", desc: "Kompletna kuracja ujędrniająca + kostium w cenie", price: "1 790 zł" },
+      { cat: "Ciało", name: "Kriolipoliza medyczna (1 przyłożenie)", desc: "Trwałe wymrażanie opornej tkanki tłuszczowej", price: "450 zł" },
+      { cat: "Ciało", name: "Fala uderzeniowa Storz na cellulit", desc: "Wygładzenie skóry ud i pośladków", price: "260 zł" },
+      { cat: "Ciało", name: "Lipoliza iniekcyjna podbródka", desc: "Redukcja drugiego podbródka i wysmuklenie profilu", price: "420 zł" },
+      { cat: "Ciało", name: "Drenaż limfatyczny Icoone", desc: "Lekkość nóg, redukcja obrzęków i detoks", price: "240 zł" },
+      // SPA & Pakiety (10)
+      { cat: "SPA", name: "Rytuał AURA Signature (90 min)", desc: "Peeling ciała + masaż aromatyczny + maska na twarz", price: "380 zł" },
+      { cat: "SPA", name: "Masaż gorącymi kamieniami bazaltowymi", desc: "Głębokie rozluźnienie mięśni i wyciszenie (60 min)", price: "260 zł" },
+      { cat: "SPA", name: "Masaż relaksacyjny ciepłą świecą", desc: "Odżywcze masło shea i naturalne olejki (60 min)", price: "230 zł" },
+      { cat: "SPA", name: "Rytuał SPA dla Dwojga + Prosecco", desc: "Wspólny masaż w osobnym gabinecie (75 min)", price: "690 zł" },
+      { cat: "SPA", name: "Masaż bezpieczny dla kobiet w ciąży", desc: "Ulga dla kręgosłupa i obrzęków nóg (50 min)", price: "220 zł" },
+      { cat: "SPA", name: "Pakiet Panna Młoda Glow", desc: "HydraFacial + Kobido + relaksacyjny masaż pleców", price: "890 zł" },
+      { cat: "SPA", name: "Pakiet Bankietowy przed wyjściem", desc: "Infuzja tlenowa + masaż liftingujący + ampułka Glow", price: "390 zł" },
+      { cat: "SPA", name: "Kuracja Anti-Aging (3× Stymulator)", desc: "Pełna przebudowa i zagęszczenie skóry w pakiecie", price: "2 690 zł" },
+      { cat: "SPA", name: "Kuracja Czysta Skóra (3× Wodorowe + Peeling)", desc: "Seria oczyszczająco-normalizująca dla cer problematycznych", price: "790 zł" },
+      { cat: "SPA", name: "Pakiet Męska Regeneracja", desc: "Oczyszczanie wodorowe + masaż pleców i karku", price: "340 zł" }
+    ];
+
+    let curCat = "all";
+    let curQ = "";
+    const aGrid = document.getElementById("aGrid");
+
+    function renderDir() {
+      const items = auraServices.filter((s) => {
+        const mCat = curCat === "all" || s.cat === curCat;
+        const q = curQ.toLowerCase();
+        const mQ = !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q);
+        return mCat && mQ;
+      });
+      if (!items.length) {
+        aGrid.innerHTML = `<p style="grid-column:1/-1;padding:2rem;color:var(--muted);">Nie znaleziono zabiegu dla hasła „${curQ}”.</p>`;
+        return;
+      }
+      aGrid.innerHTML = items.map((s) => `
+        <div class="dir-item">
+          <div>
+            <span class="dir-cat">${s.cat}</span>
+            <h4>${s.name}</h4>
+            <small>${s.desc}</small>
+          </div>
+          <span class="dir-price">${s.price}</span>
+        </div>`).join("");
+    }
+
+    document.getElementById("aSearch").addEventListener("input", (e) => { curQ = e.target.value.trim(); renderDir(); });
+    document.querySelectorAll(".d-tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".d-tab").forEach((b) => b.classList.remove("active"));
+        t.classList.add("active");
+        curCat = t.dataset.cat;
+        renderDir();
+      });
+    });
+    renderDir();
+
+    // 1. Skin diagnostic
+    document.querySelectorAll(".skin-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".skin-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("srTitle").textContent = btn.dataset.title;
+        document.getElementById("srDesc").textContent = btn.dataset.desc;
+        document.getElementById("srSeria").textContent = btn.dataset.seria;
+        document.getElementById("srRekon").textContent = btn.dataset.rekon;
+        document.getElementById("srEfekt").textContent = btn.dataset.efekt;
+        document.getElementById("srPrice").textContent = btn.dataset.price;
+      });
+    });
+
+    // 3. Live Voucher Builder
+    document.querySelectorAll(".va-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".va-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("vcVal").textContent = btn.dataset.val;
+      });
+    });
+    document.getElementById("vRecip").addEventListener("input", (e) => {
+      document.getElementById("vcName").textContent = e.target.value.trim() || "Dla Wyjątkowej Osoby";
+    });
+    document.getElementById("vNote").addEventListener("input", (e) => {
+      document.getElementById("vcNote").textContent = e.target.value.trim() || "Zaproszenie na wybrane zabiegi w klinice AURA";
+    });
+
+    // FAQ accordion
+    document.querySelectorAll(".faq-q").forEach((btn) => {
+      btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+    });
+
+    // Form
+    document.getElementById("auraForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const n = document.getElementById("aName").value.trim();
+      const p = document.getElementById("aPhone").value.trim();
+      const m = document.getElementById("auraMsg");
+      if (!n || !p) { m.textContent = "Podaj proszę imię i numer telefonu (*)."; return; }
+      m.textContent = `Dziękujemy, ${n}. Recepcja kliniki AURA oddzwoni z propozycją terminu (podgląd).`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

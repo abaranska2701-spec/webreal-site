@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>adw. Marek Kowalski · Kancelaria Adwokacka — Gdańsk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #f7f5f0;
+      --ivory-2: #efece4;
+      --white: #ffffff;
+      --ink: #141517;
+      --ink-2: #24262a;
+      --muted: #5c5e63;
+      --brass: #8b6d43;
+      --line: rgba(20, 21, 23, 0.13);
+      --line-dark: rgba(255, 255, 255, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container { width: min(100% - 3rem, 1220px); margin-inline: auto; }
+
+    /* Back to Portfolio Pill (hidden inside iframe) */
+    .back-pill {
+      position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 300;
+      padding: 0.65rem 1.15rem; background: var(--ink); color: var(--white);
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 26px rgba(0,0,0,0.25);
+    }
+
+    /* ===========================
+       Top Editorial Header
+    =========================== */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(247, 245, 240, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 78px; gap: 1.5rem;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 0.85rem;
+    }
+    .brand-seal {
+      width: 38px; height: 38px; border: 1.5px solid var(--ink);
+      display: grid; place-items: center;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .brand-name strong {
+      display: block; font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 0.94rem; font-weight: 700; letter-spacing: 0.06em;
+    }
+    .brand-name span {
+      display: block; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 1.65rem;
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-right { display: flex; align-items: center; gap: 1.25rem; }
+    .nav-phone { font-size: 0.78rem; font-weight: 500; color: var(--ink); white-space: nowrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.88rem 1.65rem; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
+      border: 1px solid var(--ink); transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-dark { background: var(--ink); color: var(--white); }
+    .btn-dark:hover { background: var(--ink-2); }
+    .btn-outline { background: transparent; color: var(--ink); border-color: rgba(20, 21, 23, 0.35); }
+    .btn-outline:hover { border-color: var(--ink); background: rgba(20, 21, 23, 0.04); }
+    .btn-brass { background: var(--brass); color: var(--white); border-color: var(--brass); }
+    .btn-brass:hover { background: #7a5e38; border-color: #7a5e38; }
+    .btn-sm { padding: 0.62rem 1.15rem; font-size: 0.64rem; }
+
+    /* ===========================
+       Architectural Split Hero
+    =========================== */
+    .hero {
+      border-bottom: 1px solid var(--line);
+      background: var(--ivory);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.08fr 0.92fr; align-items: stretch;
+      min-height: 82vh;
+    }
+    .hero-left {
+      padding: 5.5rem 4rem 4.5rem 0;
+      display: flex; flex-direction: column; justify-content: center;
+      border-right: 1px solid var(--line);
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--brass); margin-bottom: 1.4rem;
+    }
+    .kicker::before { content: ""; width: 22px; height: 1px; background: var(--brass); }
+
+    .hero h1 {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: clamp(2.15rem, 3.8vw, 3.35rem);
+      font-weight: 400; line-height: 1.22; letter-spacing: -0.015em;
+      color: var(--ink); margin-bottom: 1.5rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--brass); }
+    .hero-lead {
+      font-size: 0.96rem; font-weight: 300; color: var(--muted);
+      max-width: 520px; margin-bottom: 2.25rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 3rem; }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line); padding-top: 1.5rem; gap: 1.5rem;
+    }
+    .hero-stats strong {
+      display: block; font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 1.55rem; font-weight: 400; color: var(--ink); margin-bottom: 0.15rem;
+    }
+    .hero-stats span {
+      font-size: 0.72rem; color: var(--muted); letter-spacing: 0.04em;
+    }
+
+    .hero-right {
+      position: relative; padding: 3rem 0 3rem 3rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-photo-frame {
+      position: relative; height: 100%; min-height: 460px;
+      border: 1px solid var(--line); overflow: hidden; background: var(--ink);
+    }
+    .hero-photo-frame img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
+      filter: saturate(0.88) contrast(1.03);
+    }
+    .hero-photo-caption {
+      margin-top: 0.85rem; display: flex; justify-content: space-between;
+      font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+    }
+
+    /* ===========================
+       Shared Editorial Sections
+    =========================== */
+    .section { padding: 6.25rem 0; border-bottom: 1px solid var(--line); }
+    .section-white { background: var(--white); }
+    .sec-head { max-width: 660px; margin-bottom: 3.25rem; }
+    .sec-num {
+      display: block; font-size: 0.64rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass);
+      margin-bottom: 0.85rem;
+    }
+    .sec-title {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem); font-weight: 400; line-height: 1.2;
+      margin-bottom: 0.9rem;
+    }
+    .sec-sub { font-size: 0.94rem; font-weight: 300; color: var(--muted); }
+
+    /* ===========================
+       01. Specjalizacje (6 Interactive Hairline Practice Cards)
+    =========================== */
+    .practice-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+    }
+    .practice-card {
+      padding: 2.25rem 2rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      background: var(--white); cursor: pointer; transition: background 0.2s ease;
+      text-align: left; display: flex; flex-direction: column;
+    }
+    .practice-card:hover { background: var(--ivory); }
+    .practice-card.active { background: var(--ink); color: var(--white); }
+    .p-idx {
+      font-size: 0.64rem; font-weight: 600; letter-spacing: 0.18em; color: var(--brass);
+      margin-bottom: 1rem;
+    }
+    .practice-card h3 {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 1.18rem; font-weight: 400; margin-bottom: 0.65rem; line-height: 1.35;
+    }
+    .practice-card p { font-size: 0.84rem; font-weight: 300; color: var(--muted); flex: 1; }
+    .practice-card.active p { color: rgba(255,255,255,0.75); }
+    .p-more {
+      margin-top: 1.25rem; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--brass);
+    }
+
+    .practice-detail-box {
+      margin-top: -1px; border: 1px solid var(--ink); background: var(--ivory);
+      padding: 2rem 2.25rem; display: flex; justify-content: space-between;
+      align-items: center; gap: 2rem; flex-wrap: wrap;
+    }
+    .pd-left h4 {
+      font-family: "Libre Baskerville", Georgia, serif; font-size: 1.15rem; font-weight: 400;
+      margin-bottom: 0.45rem;
+    }
+    .pd-left p { font-size: 0.88rem; color: var(--muted); max-width: 720px; }
+
+    /* ===========================
+       02. Dlaczego Kancelaria (Photo + 6 Pillars + Latin Maxim)
+    =========================== */
+    .why-grid {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 4.5rem; align-items: start;
+    }
+    .why-photo {
+      aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); margin-bottom: 1.75rem;
+    }
+    .why-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.75); }
+    .latin-quote {
+      border-left: 2px solid var(--brass); padding-left: 1.25rem;
+    }
+    .latin-quote blockquote {
+      font-family: "Libre Baskerville", Georgia, serif; font-style: italic;
+      font-size: 0.95rem; color: var(--ink); margin-bottom: 0.4rem;
+    }
+    .latin-quote cite {
+      font-size: 0.72rem; font-style: normal; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .pillars-list { border-top: 1px solid var(--line); }
+    .pillar-row {
+      display: grid; grid-template-columns: 44px 1fr; gap: 1rem;
+      padding: 1.25rem 0; border-bottom: 1px solid var(--line);
+    }
+    .pillar-row span {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; color: var(--brass); padding-top: 0.2rem;
+    }
+    .pillar-row h3 {
+      font-family: "Libre Baskerville", Georgia, serif; font-size: 1.02rem; font-weight: 400;
+      margin-bottom: 0.25rem;
+    }
+    .pillar-row p { font-size: 0.85rem; font-weight: 300; color: var(--muted); }
+
+    /* ===========================
+       03. Wynagrodzenie (ALL 3 equal light border -> SOLID BLACK ON HOVER!)
+    =========================== */
+    .fee-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+    .fee-card {
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      padding: 2.4rem 2.1rem;
+      display: flex; flex-direction: column;
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+    .fee-card:hover {
+      border-color: #141517;
+      transform: translateY(-2px);
+    }
+    .fee-tag {
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--brass); margin-bottom: 0.75rem;
+    }
+    .fee-card h3 {
+      font-family: "Libre Baskerville", Georgia, serif; font-size: 1.28rem; font-weight: 400;
+      margin-bottom: 0.65rem;
+    }
+    .fee-price {
+      font-family: "Libre Baskerville", Georgia, serif; font-size: 1.8rem; color: var(--ink);
+      padding-bottom: 1.2rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--line);
+    }
+    .fee-price small { font-family: "Inter", sans-serif; font-size: 0.74rem; color: var(--muted); }
+    .fee-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.25rem; }
+    .fee-list {
+      list-style: none; display: flex; flex-direction: column; gap: 0.55rem;
+      font-size: 0.83rem; color: var(--ink-2); margin-bottom: 1.85rem; flex: 1;
+    }
+    .fee-list li::before { content: "— "; color: var(--brass); }
+
+    /* ===========================
+       04. Publikacje & Zespół
+    =========================== */
+    .pub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+    .pub-card {
+      background: var(--ivory); border: 1px solid var(--line); padding: 2rem;
+      display: flex; flex-direction: column; transition: border-color 0.2s ease;
+    }
+    .pub-card:hover { border-color: var(--ink); }
+    .pub-meta {
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--brass); margin-bottom: 0.75rem;
+    }
+    .pub-card h3 {
+      font-family: "Libre Baskerville", Georgia, serif; font-size: 1.08rem; font-weight: 400;
+      line-height: 1.45; margin-bottom: 0.75rem;
+    }
+    .pub-card p { font-size: 0.84rem; color: var(--muted); margin-bottom: 1.35rem; flex: 1; }
+    .pub-btn {
+      align-self: flex-start; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--ink); border: none; background: none; cursor: pointer;
+    }
+    .pub-btn:hover { color: var(--brass); text-decoration: underline; }
+
+    .team-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+    }
+    .team-card {
+      padding: 2.2rem 2rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      background: var(--white);
+    }
+    .team-init {
+      width: 44px; height: 44px; border: 1px solid var(--ink);
+      display: grid; place-items: center; font-family: "Libre Baskerville", serif;
+      font-size: 0.86rem; margin-bottom: 1.2rem;
+    }
+    .team-card h3 {
+      font-family: "Libre Baskerville", Georgia, serif; font-size: 1.12rem; font-weight: 400;
+      margin-bottom: 0.25rem;
+    }
+    .team-role {
+      display: block; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--brass); margin-bottom: 0.85rem;
+    }
+    .team-card p { font-size: 0.84rem; color: var(--muted); }
+
+    /* ===========================
+       05. Poufna Konsultacja (Dark Charcoal Band)
+    =========================== */
+    .contact-band {
+      padding: 6.5rem 0; background: var(--ink); color: var(--white);
+    }
+    .contact-band .sec-title { color: var(--white); }
+    .contact-band .sec-sub { color: rgba(255,255,255,0.68); }
+    .c-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 4.5rem; align-items: start; }
+
+    .c-info-list { border-top: 1px solid var(--line-dark); margin-top: 2rem; }
+    .c-info-row {
+      display: flex; justify-content: space-between; padding: 1rem 0;
+      border-bottom: 1px solid var(--line-dark); font-size: 0.86rem;
+    }
+    .c-info-row span { font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.52); }
+    .c-info-row strong { font-weight: 400; color: var(--white); text-align: right; }
+
+    .c-form {
+      background: var(--ink-2); border: 1px solid var(--line-dark); padding: 2.5rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem;
+    }
+    .cf-field.full { grid-column: 1 / -1; }
+    .cf-field label {
+      display: block; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 0.45rem;
+    }
+    .cf-field input, .cf-field select, .cf-field textarea {
+      width: 100%; background: var(--ink); border: 1px solid var(--line-dark);
+      padding: 0 0.95rem; font-size: 0.86rem; color: var(--white); outline: none;
+      border-radius: 0; -webkit-appearance: none; appearance: none;
+    }
+    .cf-field input, .cf-field select { height: 48px; }
+    .cf-field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a0a4aa' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 0.95rem center; padding-right: 2.2rem;
+    }
+    .cf-field textarea { padding: 0.85rem 0.95rem; min-height: 110px; resize: vertical; }
+    .cf-field input:focus, .cf-field select:focus, .cf-field textarea:focus { border-color: var(--brass); }
+    .cf-note { grid-column: 1 / -1; font-size: 0.74rem; color: rgba(255,255,255,0.52); }
+    .cf-msg { grid-column: 1 / -1; font-size: 0.84rem; color: #d8be98; min-height: 1.2em; }
+
+    /* Modal for Articles */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(14, 15, 17, 0.78);
+      display: none; place-items: center; z-index: 400; padding: 1.5rem;
+    }
+    .modal-bg.open { display: grid; }
+    .modal-card {
+      background: var(--ivory); color: var(--ink); border: 1px solid var(--ink);
+      max-width: 660px; width: 100%; padding: 2.5rem;
+    }
+    .modal-top {
+      display: flex; justify-content: space-between; align-items: start; gap: 1rem;
+      margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line);
+    }
+    .modal-top h3 { font-family: "Libre Baskerville", serif; font-size: 1.3rem; font-weight: 400; }
+    .modal-x { background: none; border: 1px solid var(--line); width: 34px; height: 34px; cursor: pointer; font-size: 1.1rem; }
+    .modal-body { font-size: 0.9rem; color: var(--muted); line-height: 1.75; }
+
+    /* Footer */
+    .site-footer {
+      background: #0d0e10; color: rgba(255,255,255,0.55); padding: 3.5rem 0 2.25rem;
+      border-top: 1px solid var(--line-dark); font-size: 0.8rem;
+    }
+    .f-grid {
+      display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 2.5rem;
+      padding-bottom: 2.25rem; border-bottom: 1px solid var(--line-dark);
+    }
+    .f-grid h4 {
+      font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--brass); margin-bottom: 0.8rem;
+    }
+    .f-grid p, .f-grid a { display: block; margin-bottom: 0.35rem; color: rgba(255,255,255,0.62); }
+    .f-grid a:hover { color: var(--white); }
+    .f-bottom {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      padding-top: 1.5rem; font-size: 0.72rem;
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .nav-phone { display: none; }
+      .hero-grid, .why-grid, .c-grid, .f-grid { grid-template-columns: 1fr; }
+      .hero-left { border-right: none; padding: 3.5rem 0 2.5rem; }
+      .hero-right { padding: 0 0 3.5rem; }
+      .practice-grid, .fee-grid, .pub-grid, .team-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .c-form, .hero-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="../../index.html#realizacje" class="back-pill" id="backPill" style="display:none;">← Wróć do WebReal</a>
+
+  <!-- Editorial Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-seal">MK</span>
+        <span class="brand-name">
+          <strong>MAREK KOWALSKI</strong>
+          <span>Kancelaria Adwokacka · Gdańsk</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Nawigacja">
+        <a href="#specjalizacje">Specjalizacje</a>
+        <a href="#dlaczego">O kancelarii</a>
+        <a href="#wynagrodzenie">Wynagrodzenie</a>
+        <a href="#publikacje">Publikacje</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="tel:+48583401822" class="nav-phone">+48 58 340 18 22</a>
+        <a href="#kontakt" class="btn btn-dark btn-sm">Konsultacja</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Architectural Split Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <span class="kicker">Kancelaria Adwokacka · Gdańsk</span>
+          <h1>
+            Skuteczna reprezentacja i bezpieczeństwo prawne w sprawach <em>najwyższej</em> wagi.
+          </h1>
+          <p class="hero-lead">
+            Prowadzę indywidualną kancelarię adwokacką w Gdańsku, wspierając klientów prywatnych oraz przedsiębiorców w sprawach sądowych i biznesowych. Każda sprawa prowadzona jest osobiście, z pełną dyskrecją i jasną strategią.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#kontakt" class="btn btn-dark">Umów poufną konsultację</a>
+            <a href="#specjalizacje" class="btn btn-outline">Zakres specjalizacji</a>
+          </div>
+
+          <div class="hero-stats">
+            <div><strong>18+ lat</strong><span>Praktyki procesowej</span></div>
+            <div><strong>1 400+</strong><span>Zakończonych spraw</span></div>
+            <div><strong>100%</strong><span>Tajemnicy adwokackiej</span></div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-photo-frame">
+            <img src="img/law-partner-hero-v2.jpg" alt="adw. Marek Kowalski — Partner Zarządzający" style="object-position: center 20%;" />
+          </div>
+          <div class="hero-photo-caption">
+            <span>adw. Marek Kowalski · Adwokat</span>
+            <span>Gdańsk · ul. Długa 44/3</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. Specjalizacje -->
+    <section class="section section-white" id="specjalizacje">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-num">01 · Zakres usług</span>
+          <h2 class="sec-title">Obszary praktyki kancelarii</h2>
+          <p class="sec-sub">Kliknij wybraną dziedzinę prawa, aby sprawdzić szczegółowy zakres reprezentacji i przykładowe sprawy.</p>
+        </div>
+
+        <div class="practice-grid" id="practiceGrid">
+          <button type="button" class="practice-card active" data-title="Prawo Rodzinne i Spadkowe" data-desc="Sprawy o rozwód i separację (z orzekaniem o winie i bez), podział majątku wspólnego, ustalenie alimentów, władzę rodzicielską i kontakty z dziećmi, a także dziedziczenie, zachowek i dział spadku.">
+            <span class="p-idx">01</span>
+            <h3>Prawo Rodzinne i Spadkowe</h3>
+            <p>Rozwody, podział majątku, kontakty z dziećmi, alimenty, testamenty i zachowek.</p>
+            <span class="p-more">Szczegóły ↓</span>
+          </button>
+
+          <button type="button" class="practice-card" data-title="Prawo Cywilne i Odszkodowania" data-desc="Reprezentacja w sporach o zapłatę, odszkodowania i zadośćuczynienia, niewykonanie umów, ochronę dóbr osobistych, służebności oraz zasiedzenie nieruchomości.">
+            <span class="p-idx">02</span>
+            <h3>Prawo Cywilne i Odszkodowania</h3>
+            <p>Spory majątkowe, umowy, roszczenia odszkodowawcze i ochrona dóbr osobistych.</p>
+            <span class="p-more">Szczegóły ↓</span>
+          </button>
+
+          <button type="button" class="practice-card" data-title="Prawo Karne i Karnoskarbowe" data-desc="Obrona podejrzanych i oskarżonych na etapie postępowania przygotowawczego oraz sądowego, reprezentacja pokrzywdzonych, sprawy gospodarcze i karnoskarbowe, wnioski o dozór elektroniczny.">
+            <span class="p-idx">03</span>
+            <h3>Prawo Karne i Gospodarcze</h3>
+            <p>Obrona przed sądami i prokuraturą, sprawy gospodarcze oraz reprezentacja pokrzywdzonych.</p>
+            <span class="p-more">Szczegóły ↓</span>
+          </button>
+
+          <button type="button" class="practice-card" data-title="Obsługa Firm i Spółek" data-desc="Stała obsługa prawna spółek prawa handlowego i jednoosobowych działalności, zakładanie i przekształcanie spółek, opiniowanie kontraktów B2B, windykacja należności oraz reprezentacja przed sądami gospodarczymi.">
+            <span class="p-idx">04</span>
+            <h3>Obsługa Firm i Spółek</h3>
+            <p>Kontrakty B2B, rejestracja i przekształcenia spółek, spory korporacyjne i windykacja.</p>
+            <span class="p-more">Szczegóły ↓</span>
+          </button>
+
+          <button type="button" class="practice-card" data-title="Nieruchomości i Inwestycje" data-desc="Badanie stanu prawnego nieruchomości (due diligence), umowy deweloperskie, najem komercyjny, spory ze wspólnotami i deweloperami, regulowanie ksiąg wieczystych.">
+            <span class="p-idx">05</span>
+            <h3>Nieruchomości i Inwestycje</h3>
+            <p>Audyty ksiąg wieczystych, umowy deweloperskie, najem komercyjny i spory budowlane.</p>
+            <span class="p-more">Szczegóły ↓</span>
+          </button>
+
+          <button type="button" class="practice-card" data-title="Prawo Pracy i Ubezpieczenia" data-desc="Odwołania od wypowiedzeń umów o pracę, sprawy o mobbing, zakaz konkurencji, kontrakty menedżerskie oraz odwołania od decyzji ZUS.">
+            <span class="p-idx">06</span>
+            <h3>Prawo Pracy i ZUS</h3>
+            <p>Spory pracownicze, kontrakty menedżerskie, zakaz konkurencji i odwołania od decyzji ZUS.</p>
+            <span class="p-more">Szczegóły ↓</span>
+          </button>
+        </div>
+
+        <div class="practice-detail-box" id="practiceDetail">
+          <div class="pd-left">
+            <h4 id="pdTitle">Prawo Rodzinne i Spadkowe</h4>
+            <p id="pdDesc">Sprawy o rozwód i separację (z orzekaniem o winie i bez), podział majątku wspólnego, ustalenie alimentów, władzę rodzicielską i kontakty z dziećmi, a także dziedziczenie, zachowek i dział spadku.</p>
+          </div>
+          <a href="#kontakt" class="btn btn-dark btn-sm">Skonsultuj sprawę</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Dlaczego Kancelaria -->
+    <section class="section" id="dlaczego">
+      <div class="container why-grid">
+        <div>
+          <span class="sec-num">02 · Standard pracy</span>
+          <h2 class="sec-title">Dlaczego klienci powierzają nam swoje sprawy</h2>
+          <div class="why-photo">
+            <img src="img/law-hero.jpg" alt="Kancelaria Adwokacka Kowalski i Wspólnicy w Gdańsku" />
+          </div>
+          <div class="latin-quote">
+            <blockquote>„Iustitia est constans et perpetua voluntas ius suum cuique tribuendi.”</blockquote>
+            <cite>Ulpian — Sprawiedliwość jest stałą i niezmienną wolą przyznania każdemu jego prawa.</cite>
+          </div>
+        </div>
+
+        <div class="pillars-list">
+          <div class="pillar-row">
+            <span>01</span>
+            <div><h3>Rzetelna ocena szans przed procesem</h3><p>Zanim skierujemy sprawę do sądu, przedstawiamy realne scenariusze, ryzyka i przewidywane koszty postępowania.</p></div>
+          </div>
+          <div class="pillar-row">
+            <span>02</span>
+            <div><h3>Bezpośredni kontakt z adwokatem prowadzącym</h3><p>Twoją sprawą zajmuje się konkretny partner kancelarii, który zna akta w każdym detalu — bez przekazywania jej anonimowym podwykonawcom.</p></div>
+          </div>
+          <div class="pillar-row">
+            <span>03</span>
+            <div><h3>Zrozumiały język zamiast prawniczego żargonu</h3><p>Każde pismo i decyzję procesową tłumaczymy jasno i konkretnie, abyś zawsze wiedział, na jakim etapie jest sprawa.</p></div>
+          </div>
+          <div class="pillar-row">
+            <span>04</span>
+            <div><h3>Negocjacje tam, gdzie oszczędzają czas i nerwy</h3><p>Gdy ugoda daje lepszy rezultat niż wieloletni spór, prowadzimy twarde, merytoryczne negocjacje w Twoim imieniu.</p></div>
+          </div>
+          <div class="pillar-row">
+            <span>05</span>
+            <div><h3>Pełna poufność i ochrona tajemnicy</h3><p>Wszystkie przekazane dokumenty i informacje objęte są bezwzględną ustawową tajemnicą adwokacką.</p></div>
+          </div>
+          <div class="pillar-row">
+            <span>06</span>
+            <div><h3>Przejrzyste zasady rozliczeń</h3><p>Wysokość wynagrodzenia ustalamy na piśmie przed podjęciem działań — bez nieprzewidzianych dopłat w trakcie procesu.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Wynagrodzenie (All 3 cards equal light border -> SOLID BLACK ON HOVER!) -->
+    <section class="section section-white" id="wynagrodzenie">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-num">03 · Zasady rozliczeń</span>
+          <h2 class="sec-title">Przejrzyste modele wynagrodzenia</h2>
+          <p class="sec-sub">Każda sprawa wymaga indywidualnej analizy. Stosujemy trzy jasne formy rozliczeń uzgodnione z klientem przed podpisaniem pełnomocnictwa.</p>
+        </div>
+
+        <div class="fee-grid">
+          <article class="fee-card">
+            <span class="fee-tag">Pierwszy krok</span>
+            <h3>Porada prawna</h3>
+            <div class="fee-price">300 zł <small>/ spotkanie 60 min</small></div>
+            <p>Analiza dokumentów, ocena sytuacji prawnej i rekomendacja dalszych kroków — stacjonarnie w Gdańsku lub online.</p>
+            <ul class="fee-list">
+              <li>Wstępna analiza akt i umów</li>
+              <li>Wskazanie możliwych rozwiązań</li>
+              <li>Wycena prowadzenia całej sprawy</li>
+            </ul>
+            <a href="#kontakt" class="btn btn-outline btn-sm">Umów poradę</a>
+          </article>
+
+          <article class="fee-card">
+            <span class="fee-tag">Sprawy indywidualne</span>
+            <h3>Wynagrodzenie ryczałtowe</h3>
+            <div class="fee-price">Wycena <small>/ z góry za sprawę</small></div>
+            <p>Stała kwota za kompleksowe prowadzenie sprawy sądowej lub sporządzenie umowy — możliwość rozłożenia na raty.</p>
+            <ul class="fee-list">
+              <li>Wszystkie pisma i wnioski dowodowe</li>
+              <li>Reprezentacja na rozprawach</li>
+              <li>Pełna przewidywalność kosztów</li>
+            </ul>
+            <a href="#kontakt" class="btn btn-outline btn-sm">Poproś o wycenę</a>
+          </article>
+
+          <article class="fee-card">
+            <span class="fee-tag">Dla przedsiębiorców</span>
+            <h3>Stała obsługa firm</h3>
+            <div class="fee-price">od 1 800 zł <small>/ miesiąc</small></div>
+            <p>Bieżące wsparcie prawne dla spółek i działalności gospodarczych z priorytetowym czasem reakcji.</p>
+            <ul class="fee-list">
+              <li>Opiniowanie i tworzenie umów B2B</li>
+              <li>Bieżące konsultacje telefoniczne</li>
+              <li>Wezwania do zapłaty i windykacja</li>
+            </ul>
+            <a href="#kontakt" class="btn btn-outline btn-sm">Zapytaj o abonament</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Publikacje i Zespół -->
+    <section class="section" id="publikacje">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-num">04 · Wiedza i publikacje</span>
+          <h2 class="sec-title">Wybrane analizy prawne</h2>
+        </div>
+
+        <div class="pub-grid" style="margin-bottom: 5rem;">
+          <article class="pub-card">
+            <span class="pub-meta">Prawo rodzinne · 4 min</span>
+            <h3>Podział majątku po rozwodzie — jak przygotować się do negocjacji?</h3>
+            <p>Kiedy warto rozważyć notarialny podział majątku, a kiedy sprawa wymaga rozstrzygnięcia sądu i wyceny biegłego.</p>
+            <button type="button" class="pub-btn open-article" data-atitle="Podział majątku po rozwodzie — jak przygotować się do negocjacji?" data-abody="Podział majątku wspólnego nie zawsze musi oznaczać wieloletni spór sądowy. Kluczowe przed pierwszym spotkaniem jest rzetelne zestawienie składników majątku, nakładów z majątku osobistego oraz zobowiązań kredytowych. W wielu przypadkach dobrze przygotowane negocjacje pełnomocników pozwalają zamknąć sprawę ugodą notarialną w ciągu kilku tygodni, oszczędzając koszty opinii biegłych.">Czytaj analizę →</button>
+          </article>
+
+          <article class="pub-card">
+            <span class="pub-meta">Obsługa firm · 5 min</span>
+            <h3>5 zapisów w umowie B2B, które najczęściej generują spory sądowe</h3>
+            <p>Kary umowne, nieprecyzyjny odbiór prac i brak klauzul wypowiedzenia — na co zwrócić uwagę przed podpisaniem kontraktu.</p>
+            <button type="button" class="pub-btn open-article" data-atitle="5 zapisów w umowie B2B, które najczęściej generują spory sądowe" data-abody="Większość sporów gospodarczych wynika nie ze złej woli stron, lecz z nieprecyzyjnych zapisów dotyczących zakresu prac, terminów odbioru i momentu przeniesienia praw autorskich. Audyt kluczowej umowy przed podpisaniem zajmuje zazwyczaj 24–48 godzin i pozwala wyeliminować ryzyka, których naprawa w sądzie trwa miesiącami.">Czytaj analizę →</button>
+          </article>
+
+          <article class="pub-card">
+            <span class="pub-meta">Nieruchomości · 4 min</span>
+            <h3>Zakup nieruchomości na rynku wtórnym — co sprawdzić poza księgą wieczystą?</h3>
+            <p>Służebności, roszczenia osób trzecich, miejscowy plan zagospodarowania oraz ukryte zaległości we wspólnocie.</p>
+            <button type="button" class="pub-btn open-article" data-atitle="Zakup nieruchomości na rynku wtórnym — co sprawdzić poza księgą wieczystą?" data-abody="Sama treść księgi wieczystej to dopiero początek bezpiecznej transakcji. Przed podpisaniem umowy przedwstępnej warto zweryfikować wpisy w dziale III i IV, wzmianki o nierozpoznanych wnioskach, zaświadczenia o braku osób zameldowanych oraz uchwały wspólnoty dotyczące planowanych remontów i funduszu remontowego.">Czytaj analizę →</button>
+          </article>
+        </div>
+
+        <div class="sec-head" style="margin-bottom: 2.25rem;">
+          <span class="sec-num">05 · O adwokacie</span>
+          <h2 class="sec-title">Doświadczenie i kwalifikacje</h2>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-init">01</div>
+            <h3>Wykształcenie i aplikacja</h3>
+            <span class="team-role">Pomorska Izba Adwokacka w Gdańsku</span>
+            <p>Absolwent Wydziału Prawa i Administracji Uniwersytetu Gdańskiego. Wpisany na listę adwokatów po ukończeniu aplikacji adwokackiej z wyróżnieniem.</p>
+          </div>
+          <div class="team-card">
+            <div class="team-init">02</div>
+            <h3>Praktyka sądowa</h3>
+            <span class="team-role">Ponad 1 400 poprowadzonych spraw</span>
+            <p>Wieloletnia reprezentacja klientów przed sądami rejonowymi, okręgowymi, apelacyjnymi oraz Sądem Najwyższym w sprawach cywilnych, karnych i gospodarczych.</p>
+          </div>
+          <div class="team-card">
+            <div class="team-init">03</div>
+            <h3>Osobiste prowadzenie spraw</h3>
+            <span class="team-role">Bezpośredni kontakt na każdym etapie</span>
+            <p>Każdą powierzoną sprawę prowadzę osobiście — bez przekazywania akt anonimowym podwykonawcom. Obsługa również w języku angielskim.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Poufna Konsultacja -->
+    <section class="contact-band" id="kontakt">
+      <div class="container c-grid">
+        <div>
+          <span class="sec-num">06 · Kontakt i konsultacja</span>
+          <h2 class="sec-title">Umów poufne spotkanie</h2>
+          <p class="sec-sub">Opisz krótko charakter sprawy. Skontaktujemy się z Tobą w celu zaproponowania terminu spotkania w kancelarii w Gdańsku lub konsultacji online.</p>
+
+          <div class="c-info-list">
+            <div class="c-info-row"><span>Adres kancelarii</span><strong>ul. Długa 44/3, 80-831 Gdańsk</strong></div>
+            <div class="c-info-row"><span>Telefon</span><strong><a href="tel:+48583401822">+48 58 340 18 22</a></strong></div>
+            <div class="c-info-row"><span>E-mail</span><strong><a href="mailto:kancelaria@marekkowalski.pl">kancelaria@marekkowalski.pl</a></strong></div>
+            <div class="c-info-row"><span>Godziny pracy</span><strong>Pon – Pt · 08:30 – 17:30</strong></div>
+          </div>
+        </div>
+
+        <form class="c-form" id="lawForm" novalidate>
+          <div class="cf-field">
+            <label for="lName">Imię i nazwisko *</label>
+            <input type="text" id="lName" placeholder="np. Jan Nowak" required />
+          </div>
+          <div class="cf-field">
+            <label for="lPhone">Telefon *</label>
+            <input type="tel" id="lPhone" placeholder="+48 500 000 000" required />
+          </div>
+          <div class="cf-field full">
+            <label for="lArea">Dziedzina sprawy</label>
+            <select id="lArea">
+              <option>Prawo Rodzinne i Spadkowe</option>
+              <option>Prawo Cywilne i Odszkodowania</option>
+              <option>Prawo Karne i Gospodarcze</option>
+              <option>Obsługa Firm i Spółek</option>
+              <option>Nieruchomości i Inwestycje</option>
+              <option>Prawo Pracy i ZUS</option>
+            </select>
+          </div>
+          <div class="cf-field full">
+            <label for="lMsg">Krótki opis sprawy *</label>
+            <textarea id="lMsg" placeholder="Opisz ogólnie, w czym możemy pomóc..." required></textarea>
+          </div>
+          <p class="cf-note">Przesłane informacje objęte są poufnością i tajemnicą zawodową.</p>
+          <div class="cf-field full">
+            <button type="submit" class="btn btn-brass" style="width:100%;">Wyślij zapytanie o konsultację</button>
+          </div>
+          <p class="cf-msg" id="lawMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="f-grid">
+        <div>
+          <h4>ADW. MAREK KOWALSKI</h4>
+          <p>Indywidualna Kancelaria Adwokacka. Pomorska Izba Adwokacka w Gdańsku.</p>
+        </div>
+        <div>
+          <h4>Kancelaria</h4>
+          <p>ul. Długa 44/3, 80-831 Gdańsk</p>
+          <a href="tel:+48583401822">+48 58 340 18 22</a>
+          <a href="mailto:kancelaria@marekkowalski.pl">kancelaria@marekkowalski.pl</a>
+        </div>
+        <div>
+          <h4>Nawigacja</h4>
+          <a href="#specjalizacje">Specjalizacje</a>
+          <a href="#wynagrodzenie">Wynagrodzenie</a>
+          <a href="#publikacje">Publikacje</a>
+          <a href="#kontakt">Kontakt</a>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <span>© 2026 Kancelaria Adwokacka adw. Marek Kowalski · Projekt pokazowy WebReal</span>
+        <a href="#top" style="letter-spacing:0.14em;text-transform:uppercase;font-size:0.64rem;">Wróć na górę ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-bg" id="artModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="artTitle"></h3>
+        <button type="button" class="modal-x" id="artClose" aria-label="Zamknij">×</button>
+      </div>
+      <p class="modal-body" id="artBody"></p>
+    </div>
+  </div>
+
+  <script>
+    if (window.self === window.top) {
+      document.getElementById("backPill").style.display = "inline-flex";
+    }
+
+    // Interactive practice areas
+    const pCards = document.querySelectorAll(".practice-card");
+    const pdTitle = document.getElementById("pdTitle");
+    const pdDesc = document.getElementById("pdDesc");
+    pCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        pCards.forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        pdTitle.textContent = card.dataset.title;
+        pdDesc.textContent = card.dataset.desc;
+      });
+    });
+
+    // Article modal
+    const artModal = document.getElementById("artModal");
+    const artTitle = document.getElementById("artTitle");
+    const artBody = document.getElementById("artBody");
+    document.querySelectorAll(".open-article").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        artTitle.textContent = btn.dataset.atitle;
+        artBody.textContent = btn.dataset.abody;
+        artModal.classList.add("open");
+      });
+    });
+    document.getElementById("artClose").addEventListener("click", () => artModal.classList.remove("open"));
+    artModal.addEventListener("click", (e) => { if (e.target === artModal) artModal.classList.remove("open"); });
+
+    // Confidential form
+    document.getElementById("lawForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("lName").value.trim();
+      const phone = document.getElementById("lPhone").value.trim();
+      const text = document.getElementById("lMsg").value.trim();
+      const msg = document.getElementById("lawMsg");
+      if (!name || !phone || !text) {
+        msg.textContent = "Uzupełnij proszę wymagane pola oznaczone gwiazdką (*).";
+        return;
+      }
+      msg.textContent = `Dziękujemy, ${name}. Zapytanie zostało przyjęte — skontaktujemy się telefonicznie (podgląd).`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

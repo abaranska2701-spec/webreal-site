@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMI DENTAL · Instytut Stomatologii &amp; Ortodoncji — Sopot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --mist: #f3f6f6;
+      --slate: #0e2228;
+      --slate-2: #163038;
+      --ink: #111e22;
+      --muted: #58696e;
+      --sage: #3f7a75;
+      --sage-light: #7fb3ae;
+      --sage-soft: rgba(63, 122, 117, 0.1);
+      --line: rgba(17, 30, 34, 0.11);
+      --line-dark: rgba(255, 255, 255, 0.13);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container { width: min(100% - 3rem, 1240px); margin-inline: auto; }
+
+    /* Back to Portfolio Pill (hidden inside iframe) */
+    .back-pill {
+      position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 300;
+      padding: 0.65rem 1.15rem; background: var(--slate); color: #ffffff;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 26px rgba(14, 34, 40, 0.3);
+    }
+
+    /* ===========================
+       Header (Kept Crisp & Modern)
+    =========================== */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px; gap: 1.5rem;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-family: "Outfit", sans-serif; font-size: 1.15rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink);
+    }
+    .brand-mark {
+      width: 30px; height: 30px; border: 1.5px solid var(--slate);
+      display: grid; place-items: center; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0; color: var(--slate);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 1.7rem;
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-right { display: flex; align-items: center; gap: 1.25rem; }
+    .nav-phone { font-size: 0.78rem; font-weight: 500; color: var(--ink); white-space: nowrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.88rem 1.65rem; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
+      border: 1px solid var(--slate); transition: all 0.2s ease;
+    }
+    .btn-dark { background: var(--slate); color: #ffffff; }
+    .btn-dark:hover { background: var(--slate-2); }
+    .btn-light { background: #ffffff; color: var(--slate); border-color: #ffffff; }
+    .btn-light:hover { background: var(--mist); }
+    .btn-ghost-light { background: transparent; color: #ffffff; border-color: rgba(255,255,255,0.45); }
+    .btn-ghost-light:hover { border-color: #ffffff; background: rgba(255,255,255,0.08); }
+    .btn-sage { background: var(--sage); color: #ffffff; border-color: var(--sage); }
+    .btn-sage:hover { background: #346863; border-color: #346863; }
+    .btn-sm { padding: 0.62rem 1.15rem; font-size: 0.64rem; }
+
+    /* ===========================
+       HERO (Kept the exact Hero she loved!)
+    =========================== */
+    .hero {
+      position: relative;
+      min-height: 86vh;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background:
+        linear-gradient(90deg, rgba(14, 34, 40, 0.86) 0%, rgba(14, 34, 40, 0.6) 52%, rgba(14, 34, 40, 0.28) 100%),
+        url("img/clinic-hero.jpg") center / cover no-repeat;
+      color: #ffffff;
+    }
+    .hero-body { flex: 1; display: flex; align-items: center; padding: 5.5rem 0 4rem; }
+    .hero-col { max-width: 650px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.66rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--sage-light); margin-bottom: 1.35rem;
+    }
+    .kicker::before { content: ""; width: 22px; height: 1px; background: var(--sage-light); }
+    .hero h1 {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+      font-weight: 300; line-height: 1.08; letter-spacing: -0.02em;
+      margin-bottom: 1.35rem;
+    }
+    .hero h1 strong { font-weight: 500; color: #cce3e0; }
+    .hero-lead {
+      font-size: 0.96rem; font-weight: 300; color: rgba(255,255,255,0.85);
+      max-width: 520px; margin-bottom: 2.25rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+    .hero-strip {
+      border-top: 1px solid rgba(255,255,255,0.16);
+      background: rgba(14, 34, 40, 0.62);
+    }
+    .hs-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 1.25rem 0; gap: 1rem;
+      font-size: 0.78rem; color: rgba(255,255,255,0.78);
+    }
+    .hs-grid strong {
+      display: block; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--sage-light); margin-bottom: 0.2rem;
+    }
+
+    /* ===========================
+       INNOVATIVE SECTION 1: Interactive Smile Diagnostic Studio (Bento Layout)
+    =========================== */
+    .studio-sec { padding: 5.5rem 0; background: var(--mist); border-bottom: 1px solid var(--line); }
+    .studio-head {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
+      gap: 1.5rem; margin-bottom: 2.25rem;
+    }
+    .eyebrow {
+      display: block; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--sage); margin-bottom: 0.6rem;
+    }
+    .h2-modern {
+      font-family: "Outfit", sans-serif; font-size: clamp(1.95rem, 3.4vw, 2.85rem);
+      font-weight: 400; letter-spacing: -0.02em; line-height: 1.1;
+    }
+    .h2-modern strong { font-weight: 600; color: var(--sage); }
+
+    .bento-studio {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.5rem; align-items: stretch;
+    }
+    .goal-pills {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;
+    }
+    .goal-tile {
+      background: #ffffff; border: 1.5px solid var(--line); padding: 1.45rem 1.35rem;
+      text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+      transition: all 0.22s ease; border-radius: 14px;
+    }
+    .goal-tile:hover { border-color: var(--sage); transform: translateY(-2px); }
+    .goal-tile.active {
+      background: var(--slate); border-color: var(--slate); color: #ffffff;
+      box-shadow: 0 16px 36px rgba(14, 34, 40, 0.18);
+    }
+    .gt-tag {
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--sage); margin-bottom: 0.55rem;
+    }
+    .goal-tile.active .gt-tag { color: var(--sage-light); }
+    .goal-tile h3 {
+      font-family: "Outfit", sans-serif; font-size: 1.15rem; font-weight: 500; margin-bottom: 0.35rem;
+    }
+    .goal-tile p { font-size: 0.8rem; color: var(--muted); }
+    .goal-tile.active p { color: rgba(255,255,255,0.72); }
+
+    .diag-monitor {
+      background: var(--slate); color: #ffffff; border-radius: 18px;
+      padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .diag-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 1.15rem; border-bottom: 1px solid var(--line-dark); margin-bottom: 1.5rem;
+      font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage-light);
+    }
+    .diag-live {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.25rem 0.65rem; border-radius: 99px; background: rgba(127, 179, 174, 0.16);
+    }
+    .diag-live i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; display: inline-block; }
+    .diag-monitor h3 {
+      font-family: "Outfit", sans-serif; font-size: 1.75rem; font-weight: 500; margin-bottom: 0.65rem;
+    }
+    .diag-desc { font-size: 0.9rem; color: rgba(255,255,255,0.78); margin-bottom: 1.75rem; }
+
+    .diag-metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; margin-bottom: 1.75rem;
+    }
+    .dm-box {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--line-dark);
+      border-radius: 12px; padding: 0.95rem 1rem;
+    }
+    .dm-box small { display: block; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 0.25rem; }
+    .dm-box strong { font-family: "Outfit", sans-serif; font-size: 1.05rem; font-weight: 500; color: #ffffff; }
+
+    .diag-foot {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      padding-top: 1.25rem; border-top: 1px solid var(--line-dark);
+    }
+    .diag-price small { display: block; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.55); }
+    .diag-price strong { font-family: "Outfit", sans-serif; font-size: 1.65rem; font-weight: 500; color: var(--sage-light); }
+
+    /* ===========================
+       INNOVATIVE SECTION 2: Interactive Orthodontics Lab (Live Performance Bars!)
+    =========================== */
+    .ortho-lab { padding: 5.5rem 0; background: #ffffff; border-bottom: 1px solid var(--line); }
+    .ortho-wrap {
+      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 3rem; align-items: center;
+      margin-top: 2.25rem;
+    }
+    .ortho-selector { display: flex; flex-direction: column; gap: 0.75rem; }
+    .o-btn {
+      width: 100%; text-align: left; padding: 1.25rem 1.4rem; border-radius: 14px;
+      border: 1.5px solid var(--line); background: var(--mist); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      transition: all 0.2s ease;
+    }
+    .o-btn:hover { border-color: var(--sage); }
+    .o-btn.active { background: var(--slate); border-color: var(--slate); color: #ffffff; }
+    .o-btn strong { display: block; font-family: "Outfit", sans-serif; font-size: 1.12rem; font-weight: 500; }
+    .o-btn small { font-size: 0.78rem; color: var(--muted); }
+    .o-btn.active small { color: rgba(255,255,255,0.68); }
+    .o-price-pill {
+      font-family: "Outfit", sans-serif; font-size: 0.92rem; font-weight: 600; color: var(--sage); white-space: nowrap;
+    }
+    .o-btn.active .o-price-pill { color: var(--sage-light); }
+
+    .ortho-dashboard {
+      background: var(--mist); border: 1px solid var(--line); border-radius: 18px; padding: 2.25rem;
+    }
+    .od-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
+    .od-top h3 { font-family: "Outfit", sans-serif; font-size: 1.6rem; font-weight: 500; }
+    .od-badge {
+      font-size: 0.66rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.35rem 0.8rem; border-radius: 99px; background: var(--sage-soft); color: var(--sage);
+    }
+    .od-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.65rem; }
+
+    .meter-group { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.75rem; }
+    .meter-row { display: flex; flex-direction: column; gap: 0.35rem; }
+    .meter-label { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 500; }
+    .meter-track { height: 8px; background: rgba(14, 34, 40, 0.1); border-radius: 99px; overflow: hidden; }
+    .meter-fill { height: 100%; background: linear-gradient(90deg, var(--sage), var(--slate)); border-radius: 99px; transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .od-meta {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+      padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.82rem;
+    }
+    .od-meta small { display: block; font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+    .od-meta strong { font-family: "Outfit", sans-serif; font-size: 1rem; color: var(--ink); }
+
+    /* ===========================
+       INNOVATIVE SECTION 3: Searchable 38-Treatment Explorer + Live Plan Cart!
+    =========================== */
+    .catalog-sec { padding: 5.5rem 0; background: var(--mist); border-bottom: 1px solid var(--line); }
+    .catalog-tools {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      margin: 2rem 0 1.5rem;
+    }
+    .search-box {
+      position: relative; flex: 1; min-width: 260px; max-width: 420px;
+    }
+    .search-box input {
+      width: 100%; height: 48px; padding: 0 1.1rem 0 2.6rem; border-radius: 99px;
+      border: 1.5px solid var(--line); background: #ffffff; font-size: 0.88rem; outline: none;
+    }
+    .search-box input:focus { border-color: var(--sage); }
+    .search-ic {
+      position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+      color: var(--muted); font-size: 0.9rem; pointer-events: none;
+    }
+
+    .cat-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .c-chip {
+      padding: 0.55rem 1rem; border-radius: 99px; border: 1px solid var(--line);
+      background: #ffffff; font-size: 0.74rem; font-weight: 500; color: var(--muted); cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .c-chip:hover { border-color: var(--slate); color: var(--ink); }
+    .c-chip.active { background: var(--slate); border-color: var(--slate); color: #ffffff; }
+
+    .catalog-layout {
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 1.75rem; align-items: start;
+    }
+    .treatment-list {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;
+    }
+    .t-item {
+      background: #ffffff; border: 1px solid var(--line); border-radius: 12px;
+      padding: 1.15rem 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
+      transition: border-color 0.18s ease;
+    }
+    .t-item:hover { border-color: var(--sage); }
+    .t-item.in-plan { border-color: var(--slate); background: #f8fbfb; }
+    .t-cat-lbl { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); }
+    .t-item h4 { font-family: "Outfit", sans-serif; font-size: 0.98rem; font-weight: 500; margin: 0.15rem 0; }
+    .t-item small { font-size: 0.76rem; color: var(--muted); display: block; }
+    .t-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 0.65rem; border-top: 1px solid var(--line); }
+    .t-price { font-family: "Outfit", sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+    .t-add {
+      padding: 0.36rem 0.78rem; border-radius: 99px; border: 1px solid var(--line);
+      background: var(--mist); font-size: 0.7rem; font-weight: 600; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .t-add:hover { border-color: var(--slate); }
+    .t-item.in-plan .t-add { background: var(--slate); color: #ffffff; border-color: var(--slate); }
+
+    /* Sticky Live Treatment Plan & 0% Installment Cart */
+    .plan-cart {
+      background: var(--slate); color: #ffffff; border-radius: 18px; padding: 1.85rem;
+      position: sticky; top: 96px;
+    }
+    .pc-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 1rem; border-bottom: 1px solid var(--line-dark); margin-bottom: 1rem;
+    }
+    .pc-head h3 { font-family: "Outfit", sans-serif; font-size: 1.2rem; font-weight: 500; }
+    .pc-count {
+      font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.65rem; border-radius: 99px;
+      background: rgba(127, 179, 174, 0.2); color: var(--sage-light);
+    }
+    .pc-items {
+      display: flex; flex-direction: column; gap: 0.55rem; max-height: 220px; overflow-y: auto;
+      margin-bottom: 1.25rem; font-size: 0.82rem;
+    }
+    .pc-empty { color: rgba(255,255,255,0.55); font-size: 0.82rem; padding: 0.75rem 0; }
+    .pc-line {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      padding: 0.45rem 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .pc-rm { color: rgba(255,255,255,0.45); background: none; border: none; cursor: pointer; font-size: 1rem; }
+    .pc-rm:hover { color: #f87171; }
+
+    .pc-raty-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin: 0.6rem 0 1.25rem; }
+    .pr-btn {
+      padding: 0.45rem 0.2rem; border: 1px solid var(--line-dark); border-radius: 8px;
+      background: var(--slate-2); font-size: 0.72rem; color: rgba(255,255,255,0.75); cursor: pointer;
+    }
+    .pr-btn.active { background: var(--sage); border-color: var(--sage); color: #ffffff; font-weight: 600; }
+
+    .pc-totals {
+      border-top: 1px solid var(--line-dark); padding-top: 1rem; margin-bottom: 1.25rem;
+    }
+    .pc-tot-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.45rem; }
+    .pc-tot-row span { font-size: 0.76rem; color: rgba(255,255,255,0.65); }
+    .pc-tot-row strong { font-family: "Outfit", sans-serif; font-size: 1.45rem; font-weight: 500; }
+    .pc-monthly strong { color: var(--sage-light); font-size: 1.65rem; }
+
+    /* ===========================
+       SECTION 4: Booking + Real 3D Tech Photo + Footer
+    =========================== */
+    .book-sec { padding: 5.5rem 0; background: #ffffff; }
+    .book-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3.5rem; align-items: center; }
+    .tech-card {
+      position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line);
+    }
+    .tech-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .tech-cap {
+      padding: 1.25rem 1.5rem; background: var(--mist); font-size: 0.84rem; color: var(--muted);
+    }
+    .tech-cap strong { display: block; color: var(--ink); font-family: "Outfit", sans-serif; font-size: 1rem; margin-bottom: 0.2rem; }
+
+    .book-form {
+      background: var(--mist); border: 1px solid var(--line); border-radius: 18px;
+      padding: 2.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .bf-field.full { grid-column: 1 / -1; }
+    .bf-field label {
+      display: block; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem;
+    }
+    .bf-field input, .bf-field select, .bf-field textarea {
+      width: 100%; background: #ffffff; border: 1px solid var(--line); border-radius: 10px;
+      padding: 0 0.95rem; font-size: 0.88rem; color: var(--ink); outline: none;
+      -webkit-appearance: none; appearance: none;
+    }
+    .bf-field input, .bf-field select { height: 48px; }
+    .bf-field textarea { padding: 0.8rem 0.95rem; min-height: 88px; resize: vertical; }
+    .bf-field input:focus, .bf-field select:focus, .bf-field textarea:focus { border-color: var(--sage); }
+    .bf-msg { grid-column: 1 / -1; font-size: 0.84rem; font-weight: 500; color: var(--sage); min-height: 1.2em; }
+
+    .site-footer {
+      background: var(--slate); color: rgba(255,255,255,0.62); padding: 4rem 0 0; overflow: hidden;
+    }
+    .f-grid {
+      display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 2.5rem;
+      padding-bottom: 2.5rem; border-bottom: 1px solid var(--line-dark); font-size: 0.82rem;
+    }
+    .f-grid h4 { font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-light); margin-bottom: 0.8rem; }
+    .f-grid p, .f-grid a { display: block; margin-bottom: 0.35rem; color: rgba(255,255,255,0.68); }
+    .f-bottom {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      padding: 1.5rem 0 0.75rem; font-size: 0.74rem;
+    }
+    .mega-brand {
+      font-family: "Outfit", sans-serif; font-size: clamp(3.4rem, 12vw, 10.5rem);
+      font-weight: 300; letter-spacing: 0.12em; text-align: center; line-height: 0.86;
+      color: rgba(255,255,255,0.06); user-select: none; margin-top: 1rem;
+    }
+
+    @media (max-width: 1020px) {
+      .nav-links, .nav-phone { display: none; }
+      .bento-studio, .ortho-wrap, .catalog-layout, .book-grid, .f-grid { grid-template-columns: 1fr; }
+      .hs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .goal-pills, .treatment-list, .diag-metrics, .book-form, .hs-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="../../index.html#realizacje" class="back-pill" id="backPill" style="display:none;">← Wróć do WebReal</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.5 3.5C5.2 3.5 3.5 5.4 3.5 8c0 2.5 1.1 4.2 1.8 6.4.6 2 1.1 6.1 2.7 6.1 1.3 0 1.8-2.6 2.5-4.3.3-.7.9-1.2 1.5-1.2s1.2.5 1.5 1.2c.7 1.7 1.2 4.3 2.5 4.3 1.6 0 2.1-4.1 2.7-6.1.7-2.2 1.8-3.9 1.8-6.4 0-2.6-1.7-4.5-4-4.5-1.7 0-3 .9-4.5.9s-2.8-.9-4.5-.9z"/>
+          </svg>
+        </span>
+        <span>LUMI DENTAL</span>
+      </a>
+      <nav class="nav-links" aria-label="Nawigacja">
+        <a href="#kreator">Kreator uśmiechu</a>
+        <a href="#ortodoncja">Porównywarka aparatów</a>
+        <a href="#zabiegi">38 zabiegów &amp; Plan</a>
+        <a href="#wizyta">Rezerwacja</a>
+      </nav>
+      <div class="nav-right">
+        <a href="tel:+48585512080" class="nav-phone">+48 58 551 20 80</a>
+        <a href="#wizyta" class="btn btn-dark btn-sm">Umów wizytę</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO (Exact Hero she loved!) -->
+    <section class="hero">
+      <div class="container hero-body">
+        <div class="hero-col">
+          <span class="kicker">Instytut Stomatologii &amp; Ortodoncji · Sopot</span>
+          <h1>Stomatologia cyfrowa w <strong>szwajcarskim</strong> standardzie.</h1>
+          <p class="hero-lead">
+            Bezbolesne leczenie pod mikroskopem Zeiss, ortodoncja nakładkowa Invisalign, higienizacja GBT oraz cyfrowe projektowanie uśmiechu 3D — w spokojnym, architektonicznym wnętrzu w Sopocie.
+          </p>
+          <div class="hero-actions">
+            <a href="#kreator" class="btn btn-light">Dobierz leczenie w 10 sek.</a>
+            <a href="#zabiegi" class="btn btn-ghost-light">Zbuduj swój plan leczenia</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <div class="container hs-grid">
+          <div><strong>Diagnostyka</strong>Skaner 3D iTero &amp; Tomografia CBCT</div>
+          <div><strong>Komfort</strong>Znieczulenie komputerowe The Wand</div>
+          <div><strong>Finansowanie</strong>Raty 0% (6–36 mies.) bez prowizji</div>
+          <div><strong>Lokalizacja</strong>ul. Bohaterów Monte Cassino 32, Sopot</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. INTERACTIVE SMILE DIAGNOSTIC STUDIO (BENTO) -->
+    <section class="studio-sec" id="kreator">
+      <div class="container">
+        <div class="studio-head">
+          <div>
+            <span class="eyebrow">Interaktywny doradca kliniczny</span>
+            <h2 class="h2-modern">Co chcesz poprawić w swoim <strong>uśmiechu?</strong></h2>
+          </div>
+          <p style="font-size:0.88rem;color:var(--muted);max-width:360px;">
+            Kliknij swój główny cel — nasz system od razu pokaże polecany protokół, czas leczenia i orientacyjny koszt w ratach 0%.
+          </p>
+        </div>
+
+        <div class="bento-studio">
+          <div class="goal-pills" id="goalPills">
+            <button type="button" class="goal-tile active"
+              data-title="Ortodoncja cyfrowa Invisalign 3D"
+              data-desc="Przezroczyste nakładki projektowane na podstawie skanu 3D iTero. Jeszcze na pierwszej wizycie zobaczysz cyfrową symulację swoich prostych zębów."
+              data-time="8–16 mies." data-visits="Co 6–8 tyg." data-pain="0% bólu" data-price="od 412 zł / mies." data-add="Pakiet Invisalign Express / Lite">
+              <span class="gt-tag">Ortodoncja</span>
+              <h3>Krzywe zęby / wada zgryzu</h3>
+              <p>Niewidoczne nakładki 3D lub aparaty kryształowe i Damon.</p>
+            </button>
+
+            <button type="button" class="goal-tile"
+              data-title="Protokół Hollywood Glow (GBT + Beyond)"
+              data-desc="Zaczynamy od najdelikatniejszej szwajcarskiej higienizacji ciepłą wodą (GBT), a następnie bezpiecznie rozjaśniamy szkliwo o 4–6 tonów na jednej wizycie."
+              data-time="90 minut" data-visits="1 wizyta" data-pain="Zero nadwrażliwości" data-price="1 490 zł" data-add="Wybielanie Hollywood Glow (GBT + Beyond)">
+              <span class="gt-tag">Estetyka</span>
+              <h3>Jaśniejszy, bielszy uśmiech</h3>
+              <p>Higienizacja GBT ciepłą wodą + wybielanie Beyond Polus.</p>
+            </button>
+
+            <button type="button" class="goal-tile"
+              data-title="Bonding lub Licówki Pełnoceramiczne E-max"
+              data-desc="Korygujemy kształt, ukruszenia i przerwy między zębami. Najpierw robimy cyfrową przymiarkę DSD Mock-up, abyś zobaczył efekt przed zabiegiem."
+              data-time="1–2 wizyty" data-visits="DSD Mock-up" data-pain="Bez szlifowania" data-price="od 850 zł / ząb" data-add="Bonding estetyczny (1 ząb)">
+              <span class="gt-tag">Metamorfoza</span>
+              <h3>Kształt zębów i ukruszenia</h3>
+              <p>Bonding bez szlifowania, Flow Injection lub licówki E-max.</p>
+            </button>
+
+            <button type="button" class="goal-tile"
+              data-title="Implant szwajcarski Straumann + CBCT 3D"
+              data-desc="Cyfrowo nawigowana implantacja z dożywotnią gwarancją producenta oraz indywidualną koroną cyrkonową nie do odróżnienia od naturalnego zęba."
+              data-time="45 min zabieg" data-visits="2 etapy" data-pain="The Wand 0% bólu" data-price="od 304 zł / mies." data-add="Implant szwajcarski Straumann">
+              <span class="gt-tag">Implantologia</span>
+              <h3>Brak zęba lub odbudowa</h3>
+              <p>Implanty Straumann oraz stałe zęby All-on-4 w jeden dzień.</p>
+            </button>
+
+            <button type="button" class="goal-tile"
+              data-title="Endodoncja pod mikroskopem Zeiss"
+              data-desc="Precyzyjne, bezbolesne leczenie kanałowe na jednej wizycie w 25-krotnym powiększeniu optycznym — ratujemy zęby kwalifikowane gdzie indziej do usunięcia."
+              data-time="60–90 min" data-visits="1 wizyta" data-pain="Komputerowe The Wand" data-price="od 950 zł" data-add="Leczenie kanałowe pod mikroskopem (1 kanał)">
+              <span class="gt-tag">Mikroskop</span>
+              <h3>Ból zęba lub kanałowe</h3>
+              <p>Leczenie pod mikroskopem Zeiss oraz ratowanie zębów (Re-endo).</p>
+            </button>
+
+            <button type="button" class="goal-tile"
+              data-title="Stomatologia Dziecięca &amp; Adaptacja"
+              data-desc="Ciepła, bezstresowa wizyta adaptacyjna, kolorowe wypełnienia, lakowanie bruzd oraz możliwość leczenia z bezpiecznym gazem rozweselającym."
+              data-time="30–40 min" data-visits="Bez stresu" data-pain="Gaz rozweselający" data-price="180 zł" data-add="Wizyta adaptacyjna dziecka">
+              <span class="gt-tag">Dla najmłodszych</span>
+              <h3>Opieka dla dziecka</h3>
+              <p>Wizyta adaptacyjna, lakowanie i aparaty wczesne (6–11 lat).</p>
+            </button>
+          </div>
+
+          <div class="diag-monitor" id="diagMonitor">
+            <div>
+              <div class="diag-top">
+                <span>Rekomendowany protokół LUMI</span>
+                <span class="diag-live"><i></i> Analiza na żywo</span>
+              </div>
+              <h3 id="dmTitle">Ortodoncja cyfrowa Invisalign 3D</h3>
+              <p class="diag-desc" id="dmDesc">Przezroczyste nakładki projektowane na podstawie skanu 3D iTero. Jeszcze na pierwszej wizycie zobaczysz cyfrową symulację swoich prostych zębów.</p>
+
+              <div class="diag-metrics">
+                <div class="dm-box"><small>Czas</small><strong id="dmTime">8–16 mies.</strong></div>
+                <div class="dm-box"><small>Wizyty</small><strong id="dmVisits">Co 6–8 tyg.</strong></div>
+                <div class="dm-box"><small>Komfort</small><strong id="dmPain">0% bólu</strong></div>
+              </div>
+            </div>
+
+            <div class="diag-foot">
+              <div class="diag-price">
+                <small>Szacunkowo / Raty 0%</small>
+                <strong id="dmPrice">od 412 zł / mies.</strong>
+              </div>
+              <button type="button" class="btn btn-sage" id="dmAddBtn">Dodaj do mojego planu →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE ORTHODONTICS LAB (LIVE BARS) -->
+    <section class="ortho-lab" id="ortodoncja">
+      <div class="container">
+        <span class="eyebrow">Porównywarka aparatów na żywo</span>
+        <h2 class="h2-modern">Sprawdź, który <strong>aparat</strong> pasuje do Twojego stylu życia</h2>
+
+        <div class="ortho-wrap">
+          <div class="ortho-selector" id="orthoSelector">
+            <button type="button" class="o-btn active"
+              data-name="Invisalign 3D (Nakładki)" data-badge="Najwyższa estetyka"
+              data-desc="Przezroczyste, zdejmowane nakładki cyfrowe. Możesz je zdjąć do jedzenia i mycia zębów — idealne w pracy z ludźmi."
+              data-est="98" data-hyg="100" data-spd="88" data-ctrl="Co 6–8 tyg." data-dur="8–18 mies." data-rate="od 412 zł/m">
+              <div><strong>Invisalign 3D</strong><small>Niewidoczne nakładki cyfrowe</small></div>
+              <span class="o-price-pill">od 9 900 zł</span>
+            </button>
+
+            <button type="button" class="o-btn"
+              data-name="System Damon Clear" data-badge="Bez gumek · Szybszy efekt"
+              data-desc="Nowoczesny aparat samoligaturujący z przezroczystymi zamkami — mniejsze tarcie, delikatniejsze przesuwanie zębów i rzadsze wizyty."
+              data-est="86" data-hyg="82" data-spd="95" data-ctrl="Co 6–8 tyg." data-dur="12–18 mies." data-rate="od 317 zł/m">
+              <div><strong>Damon Clear (Samoligaturujący)</strong><small>Estetyczny system bezgumkowy</small></div>
+              <span class="o-price-pill">3 800 zł / łuk</span>
+            </button>
+
+            <button type="button" class="o-btn"
+              data-name="Aparat Kryształowy Szafirowy" data-badge="Czysty monokryształ"
+              data-desc="Zamki wykonane z przezroczystego szafiru, który odbija światło jak naturalne szkliwo i nie ulega przebarwieniom od kawy czy herbaty."
+              data-est="88" data-hyg="74" data-spd="80" data-ctrl="Co 4–6 tyg." data-dur="14–22 mies." data-rate="od 283 zł/m">
+              <div><strong>Aparat Kryształowy Szafirowy</strong><small>Dyskretne zamki estetyczne</small></div>
+              <span class="o-price-pill">3 400 zł / łuk</span>
+            </button>
+
+            <button type="button" class="o-btn"
+              data-name="Aparat Metalowy Klasyczny" data-badge="Maksymalna wytrzymałość"
+              data-desc="Klasyczne, miniaturowe zamki tytanowe nowej generacji. Skuteczne przy najbardziej wymagających wadach zgryzu w najniższej cenie."
+              data-est="45" data-hyg="72" data-spd="85" data-ctrl="Co 4–5 tyg." data-dur="14–24 mies." data-rate="od 192 zł/m">
+              <div><strong>Aparat Metalowy Klasyczny</strong><small>Sprawdzona precyzja i ekonomia</small></div>
+              <span class="o-price-pill">2 300 zł / łuk</span>
+            </button>
+          </div>
+
+          <div class="ortho-dashboard">
+            <div class="od-top">
+              <h3 id="odName">Invisalign 3D (Nakładki)</h3>
+              <span class="od-badge" id="odBadge">Najwyższa estetyka</span>
+            </div>
+            <p class="od-desc" id="odDesc">Przezroczyste, zdejmowane nakładki cyfrowe. Możesz je zdjąć do jedzenia i mycia zębów — idealne w pracy z ludźmi.</p>
+
+            <div class="meter-group">
+              <div class="meter-row">
+                <div class="meter-label"><span>Dyskrecja i estetyka</span><strong id="mEstTxt">98%</strong></div>
+                <div class="meter-track"><div class="meter-fill" id="mEstBar" style="width:98%"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Łatwość utrzymania higieny</span><strong id="mHygTxt">100%</strong></div>
+                <div class="meter-track"><div class="meter-fill" id="mHygBar" style="width:100%"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Tempo leczenia</span><strong id="mSpdTxt">88%</strong></div>
+                <div class="meter-track"><div class="meter-fill" id="mSpdBar" style="width:88%"></div></div>
+              </div>
+            </div>
+
+            <div class="od-meta">
+              <div><small>Wizyty kontrolne</small><strong id="odCtrl">Co 6–8 tyg.</strong></div>
+              <div><small>Średni czas</small><strong id="odDur">8–18 mies.</strong></div>
+              <div><small>W ratach 0%</small><strong id="odRate" style="color:var(--sage);">od 412 zł/m</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SEARCHABLE 38-TREATMENT EXPLORER + LIVE TREATMENT PLAN CART -->
+    <section class="catalog-sec" id="zabiegi">
+      <div class="container">
+        <span class="eyebrow">Pełen zakres 38 zabiegów</span>
+        <h2 class="h2-modern">Wyszukaj zabieg i <strong>zbuduj swój plan leczenia</strong></h2>
+
+        <div class="catalog-tools">
+          <div class="search-box">
+            <span class="search-ic">⌕</span>
+            <input type="text" id="tSearch" placeholder="Wpisz np. wybielanie, ósemka, Invisalign, dziecko, implant..." />
+          </div>
+          <div class="cat-chips" id="catChips">
+            <button type="button" class="c-chip active" data-cat="all">Wszystkie (38)</button>
+            <button type="button" class="c-chip" data-cat="Profilaktyka">Profilaktyka</button>
+            <button type="button" class="c-chip" data-cat="Ortodoncja">Ortodoncja</button>
+            <button type="button" class="c-chip" data-cat="Zachowawcza">Kanałowe &amp; Leczenie</button>
+            <button type="button" class="c-chip" data-cat="Estetyka">Estetyka &amp; Licówki</button>
+            <button type="button" class="c-chip" data-cat="Implantologia">Implanty &amp; Chirurgia</button>
+            <button type="button" class="c-chip" data-cat="Dzieci">Dzieci &amp; Dziąsła</button>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <div class="treatment-list" id="treatmentList"></div>
+
+          <aside class="plan-cart" aria-label="Twój plan leczenia i kalkulator rat 0%">
+            <div class="pc-head">
+              <h3>Twój plan leczenia</h3>
+              <span class="pc-count" id="pcCount">0 zabiegów</span>
+            </div>
+
+            <div class="pc-items" id="pcItems">
+              <p class="pc-empty">Kliknij <strong>+ Dodaj</strong> przy dowolnym zabiegu po lewej, aby od razu obliczyć łączny koszt i ratę 0%.</p>
+            </div>
+
+            <span style="display:block;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.55);">Rozłóż na raty 0% bez prowizji:</span>
+            <div class="pc-raty-row" id="pcRatyRow">
+              <button type="button" class="pr-btn" data-m="6">6 rat</button>
+              <button type="button" class="pr-btn active" data-m="12">12 rat</button>
+              <button type="button" class="pr-btn" data-m="24">24 raty</button>
+              <button type="button" class="pr-btn" data-m="36">36 rat</button>
+            </div>
+
+            <div class="pc-totals">
+              <div class="pc-tot-row"><span>Łączny koszt zabiegów</span><strong id="pcTotal">0 zł</strong></div>
+              <div class="pc-tot-row pc-monthly"><span>Rata miesięczna 0%</span><strong id="pcMonthly">0 zł / m</strong></div>
+            </div>
+
+            <button type="button" class="btn btn-sage" style="width:100%;" id="pcTransferBtn">Przenieś plan do rezerwacji ↓</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BOOKING + REAL 3D DIAGNOSTICS PHOTO -->
+    <section class="book-sec" id="wizyta">
+      <div class="container book-grid">
+        <div class="tech-card">
+          <img src="img/dental-care.jpg" alt="Cyfrowa diagnostyka 3D CBCT w LUMI DENTAL Sopot" />
+          <div class="tech-cap">
+            <strong>Diagnostyka 3D CBCT na pierwszej wizycie</strong>
+            Nie odsyłamy pacjentów do zewnętrznych pracowni — zdjęcia panoramiczne, tomografię 3D oraz skan iTero wykonujemy od ręki na miejscu w Sopocie.
+          </div>
+        </div>
+
+        <form class="book-form" id="dentalForm" novalidate>
+          <div class="bf-field full">
+            <span class="eyebrow" style="margin-bottom:0.2rem;">Szybka rezerwacja online</span>
+            <h2 class="h2-modern" style="font-size:1.85rem;margin-bottom:0.25rem;">Umów wizytę w <strong>LUMI DENTAL</strong></h2>
+          </div>
+
+          <div class="bf-field">
+            <label for="dName">Imię i nazwisko *</label>
+            <input type="text" id="dName" placeholder="np. Marta Lewandowska" required />
+          </div>
+          <div class="bf-field">
+            <label for="dPhone">Telefon *</label>
+            <input type="tel" id="dPhone" placeholder="+48 500 000 000" required />
+          </div>
+          <div class="bf-field full">
+            <label for="dPlan">Wybrane zabiegi / cel wizyty</label>
+            <textarea id="dPlan" placeholder="Możesz wybrać zabiegi z listy powyżej albo wpisać krótko, czego potrzebujesz..."></textarea>
+          </div>
+          <div class="bf-field full">
+            <button type="submit" class="btn btn-dark" style="width:100%;border-radius:10px;">Zarezerwuj termin konsultacji</button>
+          </div>
+          <p class="bf-msg" id="dentalMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="f-grid">
+        <div>
+          <h4>LUMI DENTAL · SOPOT</h4>
+          <p>Instytut Stomatologii Cyfrowej i Ortodoncji. 38 procedur klinicznych w standardzie szwajcarskim.</p>
+        </div>
+        <div>
+          <h4>Kontakt</h4>
+          <p>ul. Bohaterów Monte Cassino 32, Sopot</p>
+          <a href="tel:+48585512080">+48 58 551 20 80</a>
+          <a href="mailto:recepcja@lumidental.pl">recepcja@lumidental.pl</a>
+        </div>
+        <div>
+          <h4>Godziny otwarcia</h4>
+          <p>Poniedziałek – Piątek: 08:00 – 20:00</p>
+          <p>Sobota: 09:00 – 15:00</p>
+          <p>Bezpłatny parking podziemny</p>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <span>© 2026 LUMI DENTAL · Projekt pokazowy WebReal</span>
+        <a href="#top" style="letter-spacing:0.14em;text-transform:uppercase;font-size:0.64rem;">Wróć na górę ↑</a>
+      </div>
+    </div>
+    <div class="mega-brand" aria-hidden="true">LUMI DENTAL</div>
+  </footer>
+
+  <script>
+    if (window.self === window.top) {
+      document.getElementById("backPill").style.display = "inline-flex";
+    }
+
+    // Complete 38-treatment database
+    const treatments = [
+      // Profilaktyka (6)
+      { cat: "Profilaktyka", name: "Higienizacja GBT (EMS)", desc: "AirFlow ciepłą wodą + skaling + fluoryzacja", price: 420 },
+      { cat: "Profilaktyka", name: "Pakiet Świeży Start 360°", desc: "Konsultacja + RTG panoramiczne + pełne GBT", price: 590 },
+      { cat: "Profilaktyka", name: "Konsultacja + plan leczenia", desc: "Badanie kamerą wewnątrzustną i kosztorys", price: 220 },
+      { cat: "Profilaktyka", name: "Tomografia 3D CBCT", desc: "Cyfrowe badanie 3D obu łuków na miejscu", price: 290 },
+      { cat: "Profilaktyka", name: "ICON — usuwanie białych plam", desc: "Infiltracja próchnicy bez borowania (1 ząb)", price: 350 },
+      { cat: "Profilaktyka", name: "Szyna relaksacyjna 3D (bruksizm)", desc: "Projektowana cyfrowo ze skanu iTero", price: 950 },
+      // Ortodoncja (8)
+      { cat: "Ortodoncja", name: "Pakiet Ortodoncja Start 3D", desc: "Konsultacja + skan iTero + symulacja efektu", price: 490 },
+      { cat: "Ortodoncja", name: "Pakiet Invisalign Express / Lite", desc: "Przezroczyste nakładki 3D na łagodne wady", price: 9900 },
+      { cat: "Ortodoncja", name: "Pakiet Invisalign Comprehensive", desc: "Pełne leczenie złożonych wad (nielimitowane)", price: 16500 },
+      { cat: "Ortodoncja", name: "Aparat Damon Q2 (1 łuk)", desc: "Samoligaturujący bez gumek — szybsze efekty", price: 3200 },
+      { cat: "Ortodoncja", name: "Aparat Damon Clear (1 łuk)", desc: "Estetyczny samoligaturujący, przezroczysty", price: 3800 },
+      { cat: "Ortodoncja", name: "Aparat Kryształowy Szafirowy", desc: "Zamki z czystego monokryształu (1 łuk)", price: 3400 },
+      { cat: "Ortodoncja", name: "Aparat Metalowy Klasyczny", desc: "Wytrzymałe zamki nowej generacji (1 łuk)", price: 2300 },
+      { cat: "Ortodoncja", name: "Aparat ruchomy / ekspander", desc: "Wczesna ortodoncja dla dzieci (6–11 lat)", price: 1200 },
+      // Zachowawcza (6)
+      { cat: "Zachowawcza", name: "Wypełnienie estetyczne", desc: "Kompozyt nanohybrydowy + znieczulenie The Wand", price: 420 },
+      { cat: "Zachowawcza", name: "Leczenie kanałowe pod mikroskopem (1 kanał)", desc: "Mikroskop Zeiss Extaro 300 + RTG", price: 950 },
+      { cat: "Zachowawcza", name: "Kanałowe zęba trzonowego (3–4 kanały)", desc: "Pełna endodoncja na jednej wizycie", price: 1650 },
+      { cat: "Zachowawcza", name: "Powtórne leczenie kanałowe (Re-endo)", desc: "Ratowanie zębów po trudnych leczeniach", price: 1450 },
+      { cat: "Zachowawcza", name: "Odbudowa zęba na włóknie szklanym", desc: "Wzmocnienie po leczeniu endodontycznym", price: 650 },
+      { cat: "Zachowawcza", name: "Nakład ceramiczny Onlay / Overlay", desc: "Trwała odbudowa zęba zamiast korony", price: 1550 },
+      // Estetyka (6)
+      { cat: "Estetyka", name: "Wybielanie Hollywood Glow (GBT + Beyond)", desc: "Pełna higienizacja + wybielanie na 1 wizycie", price: 1490 },
+      { cat: "Estetyka", name: "Wybielanie gabinetowe Beyond Polus", desc: "3 sesje rozjaśniające bez nadwrażliwości", price: 1190 },
+      { cat: "Estetyka", name: "Bonding estetyczny (1 ząb)", desc: "Korekta kształtu bez szlifowania szkliwa", price: 850 },
+      { cat: "Estetyka", name: "Flow Injection (6 zębów)", desc: "Cyfrowa metamorfoza uśmiechu w 1 dzień", price: 4800 },
+      { cat: "Estetyka", name: "Licówka pełnoceramiczna E-max", desc: "Ultracieńka ceramika projektowana cyfrowo", price: 2600 },
+      { cat: "Estetyka", name: "Cyfrowy projekt uśmiechu DSD Mock-up", desc: "Przymiarka nowego kształtu przed zabiegiem", price: 900 },
+      // Implantologia (6)
+      { cat: "Implantologia", name: "Implant szwajcarski Straumann", desc: "Dożywotnia gwarancja producenta", price: 4200 },
+      { cat: "Implantologia", name: "Korona cyrkonowa na implancie", desc: "Indywidualny łącznik CAD/CAM", price: 3100 },
+      { cat: "Implantologia", name: "Odbudowa pełnego łuku All-on-4", desc: "Stałe zęby na implantach w 1 dzień", price: 32000 },
+      { cat: "Implantologia", name: "Podniesienie dna zatoki / Augmentacja", desc: "Regeneracja kości przed implantacją", price: 2400 },
+      { cat: "Implantologia", name: "Usunięcie zatrzymanej ósemki (PRF)", desc: "Atraumatycznie z fibryną przyspieszającą gojenie", price: 750 },
+      { cat: "Implantologia", name: "Konsultacja implantologiczna + szablon 3D", desc: "Analiza CBCT i plan chirurgiczny", price: 350 },
+      // Dzieci & Periodontologia (6)
+      { cat: "Dzieci", name: "Wizyta adaptacyjna dziecka", desc: "Bezstresowe poznanie gabinetu i przegląd", price: 180 },
+      { cat: "Dzieci", name: "Leczenie zęba mlecznego", desc: "Opcjonalnie z bezpiecznym gazem rozweselającym", price: 260 },
+      { cat: "Dzieci", name: "Lakowanie i lakierowanie zębów", desc: "Ochrona przed próchnicą bruzd", price: 200 },
+      { cat: "Dzieci", name: "Kiretaż zamknięty (paradontoza)", desc: "Głębokie oczyszczanie kieszonek dziąsłowych", price: 550 },
+      { cat: "Dzieci", name: "Pokrycie recesji dziąsłowych", desc: "Mikrochirurgiczna odbudowa linii dziąseł", price: 1600 },
+      { cat: "Dzieci", name: "Laserowe podcięcie wędzidełka", desc: "Bezkrwawy, bezszwowy zabieg laserem", price: 480 }
+    ];
+
+    let activeCat = "all";
+    let searchTerm = "";
+    let selectedPlan = [];
+    let planMonths = 12;
+
+    const listEl = document.getElementById("treatmentList");
+    const pcItems = document.getElementById("pcItems");
+    const pcCount = document.getElementById("pcCount");
+    const pcTotal = document.getElementById("pcTotal");
+    const pcMonthly = document.getElementById("pcMonthly");
+
+    function renderCatalog() {
+      const filtered = treatments.filter((t) => {
+        const matchCat = activeCat === "all" || t.cat === activeCat;
+        const q = searchTerm.toLowerCase();
+        const matchQ = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<p style="grid-column:1/-1;color:var(--muted);padding:1.5rem 0;">Brak zabiegów pasujących do hasła „${searchTerm}”. Spróbuj innego słowa.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((t) => {
+        const inPlan = selectedPlan.some((p) => p.name === t.name);
+        return `
+          <div class="t-item ${inPlan ? "in-plan" : ""}">
+            <div>
+              <span class="t-cat-lbl">${t.cat}</span>
+              <h4>${t.name}</h4>
+              <small>${t.desc}</small>
+            </div>
+            <div class="t-foot">
+              <span class="t-price">${t.price.toLocaleString("pl-PL")} zł</span>
+              <button type="button" class="t-add" data-name="${t.name}">${inPlan ? "✓ W planie" : "+ Dodaj"}</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      listEl.querySelectorAll(".t-add").forEach((btn) => {
+        btn.addEventListener("click", () => toggleInPlan(btn.dataset.name));
+      });
+    }
+
+    function toggleInPlan(name) {
+      const idx = selectedPlan.findIndex((p) => p.name === name);
+      if (idx >= 0) {
+        selectedPlan.splice(idx, 1);
+      } else {
+        const found = treatments.find((t) => t.name === name);
+        if (found) selectedPlan.push(found);
+      }
+      renderPlan();
+      renderCatalog();
+    }
+
+    function renderPlan() {
+      const total = selectedPlan.reduce((s, p) => s + p.price, 0);
+      pcCount.textContent = selectedPlan.length === 1 ? "1 zabieg" : `${selectedPlan.length} zabiegów`;
+      pcTotal.textContent = total.toLocaleString("pl-PL") + " zł";
+      pcMonthly.textContent = (total ? Math.round(total / planMonths).toLocaleString("pl-PL") : "0") + " zł / m";
+
+      if (!selectedPlan.length) {
+        pcItems.innerHTML = `<p class="pc-empty">Kliknij <strong>+ Dodaj</strong> przy dowolnym zabiegu po lewej, aby od razu obliczyć łączny koszt i ratę 0%.</p>`;
+        return;
+      }
+      pcItems.innerHTML = selectedPlan.map((p) => `
+        <div class="pc-line">
+          <span>${p.name}</span>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <strong>${p.price.toLocaleString("pl-PL")} zł</strong>
+            <button type="button" class="pc-rm" data-rm="${p.name}" aria-label="Usuń">×</button>
+          </div>
+        </div>`).join("");
+
+      pcItems.querySelectorAll(".pc-rm").forEach((b) => {
+        b.addEventListener("click", () => toggleInPlan(b.dataset.rm));
+      });
+    }
+
+    document.getElementById("tSearch").addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim();
+      renderCatalog();
+    });
+    document.querySelectorAll(".c-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".c-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeCat = chip.dataset.cat;
+        renderCatalog();
+      });
+    });
+    document.querySelectorAll(".pr-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pr-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        planMonths = Number(btn.dataset.m);
+        renderPlan();
+      });
+    });
+
+    document.getElementById("pcTransferBtn").addEventListener("click", () => {
+      const box = document.getElementById("dPlan");
+      if (selectedPlan.length) {
+        const names = selectedPlan.map((p) => `${p.name} (${p.price} zł)`).join(", ");
+        box.value = `Wybrany plan leczenia: ${names}. Razem: ${pcTotal.textContent} (opcja ${planMonths} rat 0% = ${pcMonthly.textContent}).`;
+      }
+      document.getElementById("wizyta").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // 1. Smile Diagnostic Studio interactivity
+    let currentDiagAdd = "Pakiet Invisalign Express / Lite";
+    document.querySelectorAll(".goal-tile").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        document.querySelectorAll(".goal-tile").forEach((t) => t.classList.remove("active"));
+        tile.classList.add("active");
+        document.getElementById("dmTitle").textContent = tile.dataset.title;
+        document.getElementById("dmDesc").textContent = tile.dataset.desc;
+        document.getElementById("dmTime").textContent = tile.dataset.time;
+        document.getElementById("dmVisits").textContent = tile.dataset.visits;
+        document.getElementById("dmPain").textContent = tile.dataset.pain;
+        document.getElementById("dmPrice").textContent = tile.dataset.price;
+        currentDiagAdd = tile.dataset.add;
+      });
+    });
+    document.getElementById("dmAddBtn").addEventListener("click", () => {
+      if (!selectedPlan.some((p) => p.name === currentDiagAdd)) {
+        toggleInPlan(currentDiagAdd);
+      }
+      document.getElementById("zabiegi").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // 2. Orthodontics Live Bars interactivity
+    document.querySelectorAll(".o-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".o-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("odName").textContent = btn.dataset.name;
+        document.getElementById("odBadge").textContent = btn.dataset.badge;
+        document.getElementById("odDesc").textContent = btn.dataset.desc;
+        document.getElementById("mEstTxt").textContent = btn.dataset.est + "%";
+        document.getElementById("mEstBar").style.width = btn.dataset.est + "%";
+        document.getElementById("mHygTxt").textContent = btn.dataset.hyg + "%";
+        document.getElementById("mHygBar").style.width = btn.dataset.hyg + "%";
+        document.getElementById("mSpdTxt").textContent = btn.dataset.spd + "%";
+        document.getElementById("mSpdBar").style.width = btn.dataset.spd + "%";
+        document.getElementById("odCtrl").textContent = btn.dataset.ctrl;
+        document.getElementById("odDur").textContent = btn.dataset.dur;
+        document.getElementById("odRate").textContent = btn.dataset.rate;
+      });
+    });
+
+    // Booking form
+    document.getElementById("dentalForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("dName").value.trim();
+      const phone = document.getElementById("dPhone").value.trim();
+      const msg = document.getElementById("dentalMsg");
+      if (!name || !phone) {
+        msg.textContent = "Podaj proszę imię oraz numer telefonu (*).";
+        return;
+      }
+      msg.textContent = `Dziękujemy, ${name}. Twój plan wizyty został przekazany do recepcji w Sopocie (podgląd).`;
+      e.target.reset();
+    });
+
+    renderCatalog();
+    renderPlan();
+  </script>
+</body>
+</html>
