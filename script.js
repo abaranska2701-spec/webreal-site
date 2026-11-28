@@ -262,7 +262,8 @@ document.querySelectorAll(".faq-trigger").forEach((trigger) => {
   });
 });
 
-// Quote form validation & live Netlify Forms submission
+// Quote form validation & live FormSubmit submission (works on GitHub Pages)
+const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/webreal.kontakt@gmail.com";
 const quoteForm = document.getElementById("quoteForm");
 const formFeedback = document.getElementById("formFeedback");
 
@@ -270,7 +271,10 @@ quoteForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = quoteForm.name.value.trim();
   const email = quoteForm.email.value.trim();
+  const phone = quoteForm.phone ? quoteForm.phone.value.trim() : "";
+  const plan = quoteForm.plan ? quoteForm.plan.value : "";
   const msg = quoteForm.message.value.trim();
+  const honey = quoteForm._honey ? quoteForm._honey.value : "";
 
   if (!name || !email || !msg) {
     formFeedback.textContent = "Uzupełnij proszę wymagane pola oznaczone gwiazdką (*).";
@@ -290,12 +294,29 @@ quoteForm.addEventListener("submit", async (e) => {
   formFeedback.className = "form-feedback";
 
   try {
-    const res = await fetch("/", {
+    const res = await fetch(FORMSUBMIT_ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(new FormData(quoteForm)).toString()
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        "Imię i nazwisko": name,
+        "E-mail": email,
+        "Telefon": phone || "nie podano",
+        "Pakiet": plan,
+        "Opis firmy / strony": msg,
+        _replyto: email,
+        _subject: `Nowe zapytanie o wycenę — ${name} (webreal.pl)`,
+        _template: "table",
+        _captcha: "false",
+        _honey: honey
+      })
     });
-    if (!res.ok) throw new Error("Błąd sieci");
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === "false" || data.success === false) {
+      throw new Error("Błąd sieci");
+    }
     formFeedback.textContent = `Dziękuję, ${name}! Twoje zapytanie zostało wysłane. Odpowiem w ciągu 24h.`;
     formFeedback.className = "form-feedback ok";
     quoteForm.reset();
@@ -307,7 +328,7 @@ quoteForm.addEventListener("submit", async (e) => {
   }
 });
 
-// Moderated Client Review Form (Star picker + Netlify Forms submission)
+// Moderated Client Review Form (Star picker + FormSubmit submission)
 const starBtns = document.querySelectorAll(".star-btn");
 const rRatingInput = document.getElementById("rRating");
 const starLabel = document.getElementById("starLabel");
@@ -328,7 +349,10 @@ if (reviewForm && reviewFeedback) {
   reviewForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = reviewForm.name.value.trim();
+    const company = reviewForm.company ? reviewForm.company.value.trim() : "";
+    const rating = rRatingInput ? rRatingInput.value : "5";
     const text = reviewForm.text.value.trim();
+    const honey = reviewForm._honey ? reviewForm._honey.value : "";
 
     if (!name || !text) {
       reviewFeedback.textContent = "Uzupełnij proszę swoje imię oraz treść opinii (*).";
@@ -338,14 +362,31 @@ if (reviewForm && reviewFeedback) {
 
     const submitBtn = reviewForm.querySelector('button[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
+    reviewFeedback.textContent = "Wysyłanie opinii...";
+    reviewFeedback.className = "form-feedback";
 
     try {
-      const res = await fetch("/", {
+      const res = await fetch(FORMSUBMIT_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(new FormData(reviewForm)).toString()
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          "Ocena": `${rating} / 5`,
+          "Imię i nazwisko": name,
+          "Firma / strona": company || "nie podano",
+          "Treść opinii": text,
+          _subject: `Nowa opinia klienta (${rating}/5) — ${name} (webreal.pl)`,
+          _template: "table",
+          _captcha: "false",
+          _honey: honey
+        })
       });
-      if (!res.ok) throw new Error("Błąd sieci");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === "false" || data.success === false) {
+        throw new Error("Błąd sieci");
+      }
       reviewFeedback.textContent = `Dziękuję, ${name}! Twoja opinia została przesłana i pojawi się na stronie po weryfikacji.`;
       reviewFeedback.className = "form-feedback ok";
       reviewForm.reset();

@@ -968,10 +968,11 @@
           <p>Jeśli tworzyliśmy razem Twoją stronę, będzie mi bardzo miło, jeśli zostawisz kilka słów.</p>
         </div>
 
-        <form class="review-form review-form-centered" id="reviewForm" name="opinia" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-          <input type="hidden" name="form-name" value="opinia" />
-          <input type="hidden" name="subject" value="Nowa opinia klienta — webreal.pl" />
-          <p hidden><label>Nie wypełniaj tego pola: <input name="bot-field" /></label></p>
+        <form class="review-form review-form-centered" id="reviewForm" name="opinia" action="https://formsubmit.co/webreal.kontakt@gmail.com" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Nowa opinia klienta — webreal.pl" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <p hidden><label>Nie wypełniaj tego pola: <input name="_honey" tabindex="-1" autocomplete="off" /></label></p>
           <div class="review-form-top">
             <div class="field">
               <label>Ocena *</label>
@@ -1096,10 +1097,11 @@
           </div>
         </div>
 
-        <form class="quote-form" id="quoteForm" name="wycena" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-          <input type="hidden" name="form-name" value="wycena" />
-          <input type="hidden" name="subject" value="Nowe zapytanie o wycenę — webreal.pl" />
-          <p hidden><label>Nie wypełniaj tego pola: <input name="bot-field" /></label></p>
+        <form class="quote-form" id="quoteForm" name="wycena" action="https://formsubmit.co/webreal.kontakt@gmail.com" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Nowe zapytanie o wycenę — webreal.pl" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <p hidden><label>Nie wypełniaj tego pola: <input name="_honey" tabindex="-1" autocomplete="off" /></label></p>
           <h3>Poproś o bezpłatną wycenę</h3>
           <div class="form-row">
             <div class="field">
