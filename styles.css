@@ -13,11 +13,11 @@
   --text: #f3f7f6;           /* Jasny tekst główny */
   --text-soft: #dce8e6;      /* Miękki tekst w listach/etykietach */
   --muted: #98b0ae;          /* Stonowany tekst pomocniczy */
-  --accent: #e0b063;         /* Świetliste ciepłe złoto */
-  --accent-hover: #f0c57c;
-  --accent-ink: #071314;     /* Ciemny tekst na złotym przycisku */
-  --accent-soft: rgba(224, 176, 99, 0.13);
-  --orb-1: rgba(224, 176, 99, 0.22);
+  --accent: #cbb182;         /* Szampan Średni — biznesowy, spójny z logo i FB */
+  --accent-hover: #dcc59b;
+  --accent-ink: #071314;     /* Ciemny tekst na szampańskim przycisku */
+  --accent-soft: rgba(203, 177, 130, 0.15);
+  --orb-1: rgba(203, 177, 130, 0.22);
   --orb-2: rgba(20, 184, 166, 0.16);
   --orb-3: rgba(16, 185, 129, 0.12);
   --success: #34d399;
@@ -54,32 +54,36 @@ html[data-theme="navy-champagne"] {
   --success: #34d399;
 }
 
-/* 2. Jasny Editorial: Kość Słoniowa & Butelkowa Zieleń */
+/* 2. Jasny Editorial: Kość Słoniowa, Szmaragd & Złoto (Default Signature Light) */
 html[data-theme="light-ivory-forest"] {
   color-scheme: light;
-  --bg: #f6f4ef;
-  --bg-alt: #eeebe3;
+  --bg: #f7f4ee;
+  --bg-alt: #efeae0;
   --surface: #ffffff;
-  --surface-2: #f3f0e8;
-  --header-bg: rgba(246, 244, 239, 0.96);
-  --border: rgba(20, 32, 26, 0.1);
-  --border-strong: rgba(20, 32, 26, 0.2);
-  --text: #141f1a;
-  --text-soft: #273830;
-  --muted: #5b6b63;
+  --surface-2: #f4efe6;
+  --header-bg: rgba(247, 244, 238, 0.96);
+  --border: rgba(15, 42, 36, 0.10);
+  --border-strong: rgba(15, 42, 36, 0.22);
+  --text: #0f2420;
+  --text-soft: #263d38;
+  --muted: #586c67;
   --accent: #0f4c3a;
-  --accent-hover: #0b3a2c;
+  --accent-hover: #0a382b;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(15, 76, 58, 0.1);
-  --orb-1: rgba(15, 76, 58, 0.1);
-  --orb-2: rgba(180, 145, 92, 0.12);
-  --orb-3: rgba(15, 76, 58, 0.06);
+  --accent-soft: rgba(15, 76, 58, 0.09);
+  --orb-1: rgba(206, 156, 72, 0.16);
+  --orb-2: rgba(15, 76, 58, 0.10);
+  --orb-3: rgba(206, 156, 72, 0.08);
   --success: #0f766e;
-  --mega-from: rgba(20, 31, 26, 0.11);
-  --mega-to: rgba(20, 31, 26, 0.02);
-  --shadow-sm: 0 4px 16px rgba(20, 31, 26, 0.06);
-  --shadow-md: 0 14px 34px rgba(20, 31, 26, 0.09);
-  --shadow-lg: 0 24px 56px rgba(20, 31, 26, 0.12);
+  --mega-from: rgba(15, 36, 32, 0.11);
+  --mega-to: rgba(15, 36, 32, 0.02);
+  --shadow-sm: 0 4px 16px rgba(15, 36, 32, 0.06);
+  --shadow-md: 0 14px 34px rgba(15, 36, 32, 0.09);
+  --shadow-lg: 0 24px 56px rgba(15, 36, 32, 0.12);
+}
+html[data-theme="light-ivory-forest"] .brand-dot,
+html[data-theme="light-ivory-forest"] .eyebrow {
+  color: #b47d28;
 }
 
 /* 3. Jasny Minimalizm: Alabaster & Kobalt */
@@ -597,7 +601,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .morph-word-wrap { display: inline-block; position: relative; }
 .morph-word {
   display: inline-block;
-  background: linear-gradient(90deg, var(--accent), #f8e3ba, var(--accent));
+  background: linear-gradient(90deg, #d8bf92, #cbb182, #b89d6d);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   transition: opacity 0.36s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
