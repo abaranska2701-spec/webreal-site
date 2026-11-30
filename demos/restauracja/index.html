@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="pl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="pl"><head>
+  <meta charset="UTF-8"><script>(function(){var _t=Number.prototype.toLocaleString;Number.prototype.toLocaleString=function(l,o){var s=_t.call(this,l,o);if(typeof l==="string"&&/^pl/i.test(l))s=s.replace(/^(-?\d)(\d{3})(?=[,\s]|$)/,"$1\u00a0$2");return s};var d=document.documentElement;d.classList.add("fx-js");try{if(sessionStorage.getItem("fxp:"+location.pathname))d.classList.add("fx-nopre")}catch(e){}var p=location.protocol;if(p!=="http:"&&p!=="https:"){document.write('<base href="https://webreal.pl/demos/restauracja/">');document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute("href");e.preventDefault();var t=h.length>1&&document.querySelector(h);if(t)t.scrollIntoView({behavior:"smooth"});else scrollTo({top:0,behavior:"smooth"})},true)}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOLVAY · Kuchnia Autorska &amp; Winiarnia — Gdańsk</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       --dark: #11110f;
@@ -335,8 +334,179 @@
       .res-form { grid-template-columns: 1fr; }
     }
   </style>
-</head>
-<body>
+<style id="fx-css">
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.fx-pre{display:none;position:fixed;inset:0;z-index:100000;background:var(--fx-dark);place-items:center;transition:transform 1s cubic-bezier(.76,0,.24,1)}
+.fx-js .fx-pre{display:grid}.fx-nopre .fx-pre{display:none!important}
+.fx-pre.out{transform:translateY(-101%)}
+.fx-pre b{display:flex;font-family:var(--fx-serif);font-weight:400;font-size:clamp(1.6rem,5vw,3.1rem);letter-spacing:.3em;color:var(--fx-light);overflow:hidden;padding:.12em 0 .12em .3em}
+.fx-pre b span{display:inline-block;transform:translateY(118%);animation:fxUp .8s cubic-bezier(.2,.7,.1,1) forwards}
+.fx-pre i{position:absolute;left:50%;top:calc(50% + 2.7rem);width:140px;height:1px;background:var(--fx-a);transform:translateX(-50%) scaleX(0);animation:fxLine 1.1s cubic-bezier(.2,.7,.1,1) .35s forwards}
+.fx-pre small{position:absolute;left:0;right:0;top:calc(50% + 3.7rem);text-align:center;font:500 .64rem/1 system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--fx-a);opacity:0;animation:fxFade .8s ease .65s forwards}
+@keyframes fxUp{to{transform:none}}@keyframes fxLine{to{transform:translateX(-50%) scaleX(1)}}@keyframes fxFade{to{opacity:1}}
+.fx-progress{position:fixed;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--fx-a),var(--fx-a2,var(--fx-a)));transform:scaleX(0);transform-origin:0 50%;z-index:99999;pointer-events:none}
+header{transition:box-shadow .45s}header.fx-scrolled{box-shadow:0 14px 34px -24px rgba(0,0,0,.5)}
+.fx-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em}
+.fx-w>span{display:inline-block}
+.fx-js .fx-split .fx-w>span{transform:translateY(110%);transition:transform 1.15s cubic-bezier(.2,.7,.1,1);transition-delay:var(--fx-d,0s)}
+.fx-h-in .fx-split .fx-w>span{transform:none}
+.fx-js .fx-hs{opacity:0;transform:translateY(18px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1);transition-delay:var(--fx-d,0s)}
+.fx-h-in .fx-hs{opacity:1;transform:none}
+.fx-js [data-fx]{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1);transition-delay:var(--fx-d,0s)}
+.fx-js [data-fx].fx-in{opacity:1;transform:none}
+.fx-js [data-fx=n]{opacity:1;transform:none}
+.fx-js [data-fx=img]{opacity:1;transform:none;clip-path:inset(9% 9% 9% 9%);transition:clip-path 1.4s cubic-bezier(.2,.7,.1,1);transition-delay:var(--fx-d,0s)}
+.fx-js [data-fx=img]>img{transform:scale(1.2);transition:transform 1.9s cubic-bezier(.2,.7,.1,1)}
+.fx-js [data-fx=img].fx-in{clip-path:inset(0 0 0 0)}
+.fx-js [data-fx=img].fx-in>img{transform:scale(1)}
+.fx-hz{overflow:hidden}.fx-js .fx-hz.fx-done>img{transition:transform 1.4s cubic-bezier(.2,.7,.1,1)}.fx-js .fx-hz.fx-done:hover>img{transform:scale(1.05)}
+.fx-tilt.fx-done,.fx-tilt:not([data-fx]){transition:transform .35s ease-out,box-shadow .35s ease-out!important;will-change:transform}
+.fx-tilt.fx-done:hover{box-shadow:0 34px 60px -38px rgba(0,0,0,.45)}
+.fx-sec{padding:clamp(4.5rem,9vw,7.5rem) 0;background:var(--fx-light);color:var(--fx-ink);position:relative;overflow:hidden}
+.fx-sec.dk{background:var(--fx-dark);color:var(--fx-light)}
+.fx-sec.alt{background:var(--fx-alt)}
+.fx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2.2rem,4vw,3.4rem)}
+.fx-head.c{justify-content:center;text-align:center}.fx-head.c .fx-sub{margin-inline:auto}
+.fx-kick{display:inline-flex;align-items:center;gap:.8rem;font-size:.68rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--fx-a);margin-bottom:1rem}
+.fx-kick::before{content:"";width:28px;height:1px;background:currentColor}
+.fx-h2{font-family:var(--fx-serif);font-weight:var(--fx-hw,400);font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.15;letter-spacing:-.012em;margin:0;color:inherit}
+.fx-h2 em{font-style:italic;color:var(--fx-a)}.fx-h2 strong{font-weight:500;color:var(--fx-a)}
+.fx-sub{max-width:540px;font-size:.95rem;line-height:1.75;opacity:.78;margin:1.1rem 0 0}
+.fx-btn{display:inline-flex;align-items:center;gap:.7rem;padding:1.05rem 1.7rem;background:var(--fx-a);color:#fff!important;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-radius:var(--fx-r,0);border:0;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.fx-btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px -14px var(--fx-a)}
+.fx-note{font-size:.72rem;opacity:.6;margin-top:1.4rem;line-height:1.6}
+.fx-marq{overflow:hidden;background:var(--fx-mq,var(--fx-dark));color:var(--fx-mqc,var(--fx-light));padding:1.25rem 0;border-block:1px solid rgba(127,127,127,.15);position:relative;z-index:1}
+.fx-marq-t{display:flex;width:max-content;animation:fxMq 46s linear infinite}
+.fx-marq:hover .fx-marq-t{animation-play-state:paused}
+.fx-marq span{display:flex;align-items:center;gap:2.6rem;padding-right:2.6rem;font-family:var(--fx-serif);font-weight:var(--fx-hw,400);font-size:clamp(1.25rem,2.3vw,1.9rem);white-space:nowrap;font-style:var(--fx-mqs,normal)}
+.fx-marq span::after{content:"✦";color:var(--fx-a);font-size:.6em;font-style:normal}
+@keyframes fxMq{to{transform:translateX(-50%)}}
+.fx-gal-nav{display:flex;gap:.6rem}
+.fx-gal-nav button{width:52px;height:52px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-size:1rem;transition:background .3s,border-color .3s,color .3s,transform .3s;opacity:.85}
+.fx-gal-nav button:hover{background:var(--fx-a);border-color:var(--fx-a);color:#fff;transform:scale(1.06);opacity:1}
+.fx-gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 6px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.fx-gal::-webkit-scrollbar{display:none}
+.fx-gal.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.fx-gal figure{flex:0 0 auto;width:clamp(250px,27vw,400px);height:clamp(330px,34vw,520px);margin:0;position:relative;overflow:hidden;border-radius:var(--fx-r,0);scroll-snap-align:start;cursor:zoom-in;background:rgba(127,127,127,.12)}
+.fx-gal figure:nth-child(3n+2){height:clamp(260px,26vw,400px);align-self:flex-end}
+.fx-gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.3s cubic-bezier(.2,.7,.1,1);-webkit-user-drag:none;user-select:none;pointer-events:none}
+.fx-gal figure:hover img{transform:scale(1.07)}
+.fx-gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:3rem 1.2rem 1.1rem;background:linear-gradient(transparent,rgba(0,0,0,.68));color:#fff;font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transform:translateY(101%);transition:transform .55s cubic-bezier(.2,.7,.1,1)}
+.fx-gal figure:hover figcaption{transform:none}
+.fx-gal-bar{height:2px;background:rgba(127,127,127,.25);margin-top:1.8rem;position:relative;overflow:hidden}
+.fx-gal-bar i{position:absolute;top:0;bottom:0;left:0;width:20%;background:var(--fx-a);transition:left .15s linear}
+.fx-lb{position:fixed;inset:0;z-index:100001;background:rgba(8,8,8,.93);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s;backdrop-filter:blur(6px)}
+.fx-lb.on{opacity:1;pointer-events:auto}
+.fx-lb img{max-width:88vw;max-height:82vh;object-fit:contain;box-shadow:0 40px 90px rgba(0,0,0,.6);transform:scale(.95);transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+.fx-lb.on img{transform:none}
+.fx-lb button{position:absolute;background:none;border:0;color:#fff;font-size:1.9rem;cursor:pointer;padding:1rem 1.2rem;opacity:.75;transition:opacity .3s}
+.fx-lb button:hover{opacity:1}
+.fx-lb .x{top:.6rem;right:.8rem;font-size:2.4rem}.fx-lb .p{left:.6rem;top:50%;transform:translateY(-50%)}.fx-lb .n{right:.6rem;top:50%;transform:translateY(-50%)}
+.fx-lb p{position:absolute;bottom:1.3rem;left:0;right:0;text-align:center;color:#ddd;font:500 .72rem/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:0}
+.fx-split2{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2.2rem,5vw,5rem);align-items:center}
+.fx-ba{position:relative;aspect-ratio:4/3.4;overflow:hidden;border-radius:var(--fx-r,0);user-select:none;touch-action:pan-y;cursor:ew-resize;--p:50%;box-shadow:0 40px 80px -50px rgba(0,0,0,.55)}
+.fx-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.fx-ba .b{clip-path:inset(0 calc(100% - var(--p)) 0 0);filter:var(--fx-before)}
+.fx-ba .h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.fx-ba .h::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#fff;color:var(--fx-dark);display:grid;place-items:center;font:600 1.1rem/1 system-ui,sans-serif;letter-spacing:.2em;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+.fx-ba .t{position:absolute;top:1rem;padding:.45rem .9rem;background:rgba(0,0,0,.5);color:#fff;font:600 .64rem/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;border-radius:99px;backdrop-filter:blur(8px);pointer-events:none}
+.fx-ba .t.l{left:1rem}.fx-ba .t.r{right:1rem;background:var(--fx-a)}
+.fx-ba input{position:absolute;inset:0;opacity:0;pointer-events:none}
+.fx-ba:focus-within{outline:2px solid var(--fx-a);outline-offset:4px}
+.fx-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1.8rem 2rem;margin-top:2.2rem;padding-top:2rem;border-top:1px solid var(--fx-line)}
+.fx-stat strong{display:block;font-family:var(--fx-serif);font-size:clamp(2.1rem,3.4vw,2.9rem);font-weight:var(--fx-hw,400);color:var(--fx-a);line-height:1;margin-bottom:.45rem}
+.fx-stat span{font-size:.8rem;opacity:.72;line-height:1.5}
+.fx-ts{max-width:880px;margin:0 auto;text-align:center}
+.fx-ts-stars{color:var(--fx-a);letter-spacing:.35em;font-size:1rem;margin-bottom:.5rem}
+.fx-ts-rate{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.65;margin-bottom:2.4rem}
+.fx-ts-track{display:grid}
+.fx-ts-item{grid-area:1/1;opacity:0;transform:translateY(-10px);transition:opacity .35s,transform .35s;pointer-events:none}
+.fx-ts-item.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .9s .35s,transform .9s cubic-bezier(.2,.7,.1,1) .35s}
+.fx-ts-item blockquote{font-family:var(--fx-serif);font-weight:var(--fx-hw,400);font-size:clamp(1.3rem,2.5vw,2rem);line-height:1.5;margin:0 0 1.8rem;quotes:"„" "”"}
+.fx-ts-item blockquote::before{content:open-quote;color:var(--fx-a)}.fx-ts-item blockquote::after{content:close-quote;color:var(--fx-a)}
+.fx-ts-item cite{font-style:normal;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.fx-ts-dots{display:flex;justify-content:center;gap:.6rem;margin-top:2.6rem}
+.fx-ts-dots button{width:42px;height:3px;border:0;background:rgba(127,127,127,.35);cursor:pointer;position:relative;overflow:hidden;padding:0}
+.fx-ts-dots button.on::after{content:"";position:absolute;inset:0;background:var(--fx-a);transform-origin:0 50%;animation:fxBar 6.5s linear forwards}
+@keyframes fxBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fx-float{position:fixed;right:1.2rem;bottom:1.2rem;z-index:900;display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.45rem;background:var(--fx-a);color:#fff!important;border-radius:99px;font:600 .7rem/1 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;box-shadow:0 20px 44px -16px rgba(0,0,0,.55);transform:translateY(160%);transition:transform .7s cubic-bezier(.2,.7,.1,1)}
+.fx-float.on{transform:none}.fx-float:hover{filter:brightness(1.08)}
+.fx-float i{width:8px;height:8px;border-radius:50%;background:#fff;animation:fxPulse 1.9s infinite}
+@keyframes fxPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}100%{box-shadow:0 0 0 13px rgba(255,255,255,0)}}
+.fx-par{position:relative;min-height:74vh;display:grid;place-items:center;overflow:hidden;color:#fff;text-align:center;background:var(--fx-dark)}
+.fx-par>img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover;will-change:transform}
+.fx-par::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,0,0,.35),transparent 80%),linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.7))}.fx-par .in{text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.fx-par .in{position:relative;z-index:1;max-width:860px;padding:0 1.5rem}
+.fx-par blockquote{font-family:var(--fx-serif);font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.3;margin:0 0 1.6rem;font-weight:400}
+.fx-par cite{font-style:normal;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--fx-a2,var(--fx-a))}
+.fx-tl{position:relative;max-width:920px;margin:0 auto}
+.fx-tl::before,.fx-tl-fill{content:"";position:absolute;left:28px;top:8px;bottom:8px;width:1px;background:rgba(127,127,127,.3)}
+.fx-tl-fill{bottom:auto;height:0;background:var(--fx-a);z-index:1}
+.fx-tl-step{position:relative;padding:0 0 3.2rem 96px}
+.fx-tl-step:last-child{padding-bottom:0}
+.fx-tl-step b{position:absolute;left:0;top:0;width:57px;height:57px;border-radius:50%;border:1px solid rgba(127,127,127,.4);background:var(--fx-dark);display:grid;place-items:center;font-family:var(--fx-serif);font-weight:400;font-size:1rem;z-index:2;transition:background .6s,border-color .6s,color .6s}
+.fx-tl-step.fx-in b{background:var(--fx-a);border-color:var(--fx-a);color:#fff}
+.fx-tl-step h3{font-family:var(--fx-serif);font-weight:400;font-size:clamp(1.2rem,2vw,1.55rem);margin:.7rem 0 .6rem}
+.fx-tl-step p{margin:0;font-size:.93rem;line-height:1.75;opacity:.72;max-width:620px}
+.fx-chk{display:grid;grid-template-columns:1fr 300px;gap:clamp(2rem,6vw,5rem);align-items:center}
+.fx-chk label{display:flex;gap:1.1rem;align-items:flex-start;padding:1.15rem 0;border-bottom:1px solid var(--fx-line);cursor:pointer;font-size:.98rem;line-height:1.55;transition:opacity .3s}
+.fx-chk label:has(input:checked){opacity:.55}
+.fx-chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:1px solid var(--fx-a);flex:0 0 24px;display:grid;place-items:center;margin:1px 0 0;cursor:pointer;transition:background .3s;border-radius:var(--fx-r,0)}
+.fx-chk input:checked{background:var(--fx-a)}
+.fx-chk input:checked::after{content:"✓";color:#fff;font-size:.8rem}
+.fx-ring{text-align:center}
+.fx-ring .rw{position:relative;width:220px;height:220px;margin:0 auto 1.4rem}
+.fx-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.fx-ring circle{fill:none;stroke-width:3}.fx-ring circle.bg{stroke:var(--fx-line)}.fx-ring circle.v{stroke:var(--fx-a);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.1,1)}
+.fx-ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fx-serif);font-weight:400;font-size:3rem}
+.fx-ring p{font-size:.85rem;opacity:.75;margin:0 0 1.2rem;min-height:2.6em}
+.fx-ring .fx-btn{opacity:.35;pointer-events:none;transition:opacity .4s}.fx-chk.done .fx-ring .fx-btn{opacity:1;pointer-events:auto}
+.fx-team{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.fx-team article{position:relative;border-radius:var(--fx-r,0);overflow:hidden;background:#fff;box-shadow:0 30px 60px -45px rgba(0,0,0,.4)}
+.fx-team .ph{aspect-ratio:4/4.4;overflow:hidden}
+.fx-team img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s cubic-bezier(.2,.7,.1,1)}
+.fx-team article:hover img{transform:scale(1.06)}
+.fx-team .tx{padding:1.4rem 1.5rem 1.6rem}
+.fx-team h3{font-family:var(--fx-serif);font-weight:500;font-size:1.2rem;margin:0 0 .3rem;color:var(--fx-ink)}
+.fx-team small{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--fx-a);font-weight:600;margin-bottom:.8rem}
+.fx-team p{font-size:.86rem;line-height:1.65;color:var(--fx-muted);margin:0}
+.fx-team .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}.fx-team .tags span{font-size:.68rem;padding:.35rem .7rem;border-radius:99px;background:var(--fx-soft);color:var(--fx-a);font-weight:600}
+.fx-chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.fx-chips button{padding:.7rem 1.2rem;border-radius:99px;border:1px solid var(--fx-line);background:transparent;font:inherit;font-size:.78rem;font-weight:500;cursor:pointer;color:inherit;transition:background .3s,color .3s,border-color .3s}
+.fx-chips button:hover{border-color:var(--fx-a)}
+.fx-chips button.on{background:var(--fx-dark);color:#fff;border-color:var(--fx-dark)}
+.fx-ig{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,21vw,290px);grid-auto-flow:dense;gap:12px}
+.fx-ig figure{margin:0;position:relative;overflow:hidden;border-radius:var(--fx-r,0);cursor:zoom-in;animation:fxPop .7s cubic-bezier(.2,.7,.1,1) both}
+.fx-ig figure.tall{grid-row:span 2}.fx-ig figure.hide{display:none}
+@keyframes fxPop{from{opacity:0;transform:scale(.94)}}
+.fx-ig img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.fx-ig figure:hover img{transform:scale(1.07)}
+.fx-ig figcaption{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:.5rem;padding:1.1rem;background:linear-gradient(transparent 45%,rgba(0,0,0,.66));color:#fff;font-size:.8rem;font-weight:500;opacity:0;transition:opacity .45s}
+.fx-ig figure:hover figcaption{opacity:1}
+.fx-np{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.fx-np-stage{--nail:#e8c4b8;position:relative;aspect-ratio:5/4.2;border-radius:var(--fx-r,0);overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#fff 0%,var(--fx-alt) 70%);display:grid;place-items:end center;box-shadow:0 40px 80px -55px rgba(0,0,0,.5)}
+.fx-np-stage svg{width:78%;display:block}
+.fx-np-stage .nail{fill:var(--nail);transition:fill .7s cubic-bezier(.2,.7,.1,1)}
+.fx-np-stage .gl{fill:#fff;opacity:.42;transition:opacity .5s}
+.fx-np-stage .chr{opacity:0;transition:opacity .6s}
+.fx-np-stage[data-f=mat] .gl{opacity:0}.fx-np-stage[data-f=chrom] .chr{opacity:.8}.fx-np-stage[data-f=chrom] .gl{opacity:.6}
+.fx-np-label{position:absolute;left:1.3rem;top:1.2rem;padding:.6rem 1rem;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-radius:99px;font-size:.75rem;font-weight:600;color:var(--fx-ink)}
+.fx-np-label span{color:var(--fx-a);font-weight:500;margin-left:.4rem}
+.fx-np-sw{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin:2rem 0 1.4rem;max-width:330px}
+.fx-np-sw button{aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--fx-line),0 10px 20px -12px rgba(0,0,0,.4);cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.1,1),box-shadow .35s}
+.fx-np-sw button:hover{transform:scale(1.08)}
+.fx-np-sw button.on{box-shadow:0 0 0 2px var(--fx-a),0 12px 24px -12px rgba(0,0,0,.5);transform:scale(1.1)}
+.fx-np-f{display:flex;gap:.5rem;margin-bottom:2rem}
+.fx-np-name{font-family:var(--fx-serif);font-size:1.6rem;margin:0}.fx-np-code{font-size:.78rem;opacity:.65;margin:.2rem 0 0}
+@media (max-width:900px){.fx-split2,.fx-np,.fx-chk{grid-template-columns:1fr}.fx-team{grid-template-columns:1fr 1fr}.fx-ig{grid-template-columns:repeat(2,1fr);grid-auto-rows:46vw}.fx-tl-step{padding-left:80px}.fx-par{min-height:60vh}}
+@media (max-width:600px){.fx-team{grid-template-columns:1fr}.fx-float{right:.8rem;bottom:.8rem;padding:.9rem 1.15rem}.fx-gal figure{width:78vw;height:96vw}.fx-gal figure:nth-child(3n+2){height:78vw}.fx-stats{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.fx-js [data-fx],.fx-js .fx-hs,.fx-js .fx-split .fx-w>span{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}.fx-js [data-fx=img]>img{transform:none!important}.fx-pre{display:none!important}.fx-marq-t{animation:none!important}html{scroll-behavior:auto}}
+
+/* fx-telfix */@media (max-width:640px){header a[href^="tel:"]:not([class*="btn"]){display:none!important}}
+.fx-ba .bw{position:absolute;inset:0;filter:none}
+:root{--fx-a:#b8956a;--fx-a2:#e2c79f;--fx-dark:#11110f;--fx-light:#f3efe6;--fx-alt:#eae4d8;--fx-ink:#191714;--fx-muted:#635c52;--fx-line:rgba(25,23,20,.14);--fx-soft:rgba(184,149,106,.14);--fx-serif:"Cormorant Garamond",Georgia,serif;--fx-hw:500;--fx-r:0px;--fx-mq:#181715;--fx-mqs:italic}
+.hero{background:radial-gradient(ellipse 65% 55% at 50% 48%,rgba(17,17,15,.62),rgba(17,17,15,0) 78%),linear-gradient(180deg,rgba(17,17,15,.6) 0%,rgba(17,17,15,.4) 45%,rgba(17,17,15,.92) 100%),url("img/bistro-interior-hero.jpg") center/cover no-repeat}.hero h1{text-shadow:0 4px 40px rgba(0,0,0,.5)}.hero-center p{text-shadow:0 2px 16px rgba(0,0,0,.7)}.hero-loc{color:#e2c79f!important;text-shadow:0 2px 12px rgba(0,0,0,.8)}.fx-sec.dk{border-top:1px solid rgba(255,255,255,.08)}</style><meta name="description" content="SOLVAY — kuchnia autorska i winiarnia przy Mariackiej w Gdańsku. Projekt pokazowy strony od WebReal: karta sezonowa, galeria dań i rezerwacja stolika."><link rel="canonical" href="https://webreal.pl/demos/restauracja/"><meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:url" content="https://webreal.pl/demos/restauracja/"><meta property="og:title" content="SOLVAY · Kuchnia Autorska &amp; Winiarnia — Gdańsk"><meta property="og:description" content="SOLVAY — kuchnia autorska i winiarnia przy Mariackiej w Gdańsku. Projekt pokazowy strony od WebReal: karta sezonowa, galeria dań i rezerwacja stolika."><meta name="theme-color" content="#11110f"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%2311110f'%2F%3E%3Ctext%20x%3D'32'%20y%3D'44'%20font-family%3D'Georgia%2Cserif'%20font-size%3D'34'%20text-anchor%3D'middle'%20fill%3D'%23b8956a'%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"></head>
+<body><div class="fx-pre" aria-hidden="true"><b><span style="animation-delay:0.00s">S</span><span style="animation-delay:0.05s">O</span><span style="animation-delay:0.10s">L</span><span style="animation-delay:0.15s">V</span><span style="animation-delay:0.20s">A</span><span style="animation-delay:0.25s">Y</span></b><i></i><small>Kuchnia autorska &amp; winiarnia · Gdańsk</small></div><div class="fx-progress" aria-hidden="true"></div>
   <a href="../../index.html#realizacje" class="back-pill" id="backPill" style="display:none;">← Wróć do WebReal</a>
 
   <!-- Centered Editorial Navigation -->
@@ -361,12 +531,12 @@
     <!-- Centered Atmospheric Hero -->
     <section class="hero">
       <div class="hero-center">
-        <span class="hero-loc">ul. Mariacka 14 · Gdańsk</span>
-        <h1>Sezonowa kuchnia <em>północnego</em> wybrzeża</h1>
-        <p class="hero-lead">
+        <span class="hero-loc fx-hs" style="--fx-d: 0.40s;">ul. Mariacka 14 · Gdańsk</span>
+        <h1 class="fx-split"><span class="fx-w"><span style="--fx-d:0.100s">Sezonowa</span></span> <span class="fx-w"><span style="--fx-d:0.175s">kuchnia</span></span> <em><span class="fx-w"><span style="--fx-d:0.250s">północnego</span></span></em> <span class="fx-w"><span style="--fx-d:0.325s">wybrzeża</span></span></h1>
+        <p class="hero-lead fx-hs" style="--fx-d: 0.51s;">
           Kameralna restauracja i winiarnia na gdańskiej Mariackiej. Ryby z bałtyckich kutrów, otwarty ogień i wina od niezależnych europejskich winiarzy.
         </p>
-        <div class="hero-btns">
+        <div class="hero-btns fx-hs" style="--fx-d: 0.62s;">
           <a href="#stoliki" class="btn btn-brass">Zarezerwuj stolik</a>
           <a href="#karta" class="btn btn-ghost">Przeglądaj kartę</a>
         </div>
@@ -384,34 +554,34 @@
     <!-- 01. Story & Culinary Manifesto -->
     <section class="section-dark" id="o-miejscu">
       <div class="container story-grid">
-        <div class="story-photo">
-          <img src="img/bistro-chef.jpg" alt="Kuchnia restauracji SOLVAY w Gdańsku" />
+        <div class="story-photo fx-hz" data-fx="img">
+          <img src="img/bistro-chef.jpg" alt="Kuchnia restauracji SOLVAY w Gdańsku">
         </div>
 
         <div>
-          <span class="sec-num">01 · O miejscu</span>
-          <h2 class="serif-h2">Krótka karta, pełna <em>uważność</em></h2>
+          <span class="sec-num" data-fx="">01 · O miejscu</span>
+          <h2 class="serif-h2" data-fx="" style="--fx-d: 0.085s;">Krótka karta, pełna <em>uważność</em></h2>
           <p class="story-body">
             W SOLVAY nie gonimy za trendami. Gotujemy wokół tego, co w danym tygodniu trafia do naszej kuchni z kaszubskich gospodarstw i małych łodzi z Półwyspu Helskiego. Każde danie budujemy na trzech, maksymalnie czterech czystych smakach.
           </p>
 
           <div class="spec-list">
-            <div class="spec-row"><span>Szef Kuchni</span><strong>Marek Kowalczyk</strong></div>
-            <div class="spec-row"><span>Karta sezonowa</span><strong>Zmieniana co 6 tygodni</strong></div>
-            <div class="spec-row"><span>Piwnica win</span><strong>140 etykiet z Francji, Austrii i Włoch</strong></div>
-            <div class="spec-row"><span>Stół Szefa Kuchni</span><strong>Prywatne kolacje degustacyjne (6–8 os.)</strong></div>
+            <div class="spec-row" data-fx=""><span>Szef Kuchni</span><strong>Marek Kowalczyk</strong></div>
+            <div class="spec-row" data-fx="" style="--fx-d: 0.085s;"><span>Karta sezonowa</span><strong>Zmieniana co 6 tygodni</strong></div>
+            <div class="spec-row" data-fx="" style="--fx-d: 0.170s;"><span>Piwnica win</span><strong>140 etykiet z Francji, Austrii i Włoch</strong></div>
+            <div class="spec-row" data-fx="" style="--fx-d: 0.255s;"><span>Stół Szefa Kuchni</span><strong>Prywatne kolacje degustacyjne (6–8 os.)</strong></div>
           </div>
         </div>
       </div>
-    </section>
+    </section><div class="fx-marq " aria-hidden="true"><div class="fx-marq-t"><span>Ryby prosto z kutrów</span><span>Ferment z własnej kuchni</span><span>140 etykiet win</span><span>Ogień z drewna bukowego</span><span>Masło z Kaszub</span><span>Karta zmieniana co 6 tygodni</span><span>Ryby prosto z kutrów</span><span>Ferment z własnej kuchni</span><span>140 etykiet win</span><span>Ogień z drewna bukowego</span><span>Masło z Kaszub</span><span>Karta zmieniana co 6 tygodni</span><span>Ryby prosto z kutrów</span><span>Ferment z własnej kuchni</span><span>140 etykiet win</span><span>Ogień z drewna bukowego</span><span>Masło z Kaszub</span><span>Karta zmieniana co 6 tygodni</span><span>Ryby prosto z kutrów</span><span>Ferment z własnej kuchni</span><span>140 etykiet win</span><span>Ogień z drewna bukowego</span><span>Masło z Kaszub</span><span>Karta zmieniana co 6 tygodni</span></div></div>
 
     <!-- 02. Warm Printed-Paper Menu Card -->
     <section class="section-paper" id="karta">
       <div class="container">
         <div class="paper-head">
-          <span class="sec-num">02 · Karta Sezonowa</span>
-          <h2 class="serif-h2">Jesień &amp; Zima na Mariackiej</h2>
-          <p>Dania przygotowujemy na bieżąco przed serwisem. Wszystkie pieczywa, masła oraz fermenty powstają w naszej kuchni.</p>
+          <span class="sec-num" data-fx="">02 · Karta Sezonowa</span>
+          <h2 class="serif-h2" data-fx="" style="--fx-d: 0.085s;">Jesień &amp; Zima na Mariackiej</h2>
+          <p data-fx="" style="--fx-d: 0.170s;">Dania przygotowujemy na bieżąco przed serwisem. Wszystkie pieczywa, masła oraz fermenty powstają w naszej kuchni.</p>
         </div>
 
         <div class="menu-tabs" role="tablist">
@@ -423,38 +593,38 @@
         <div class="paper-card">
           <!-- Tab 1: Kolacja -->
           <div class="menu-panel active" id="tab-kolacja">
-            <div class="menu-group-title">Na początek</div>
-            <div class="dish">
+            <div class="menu-group-title" data-fx="">Na początek</div>
+            <div class="dish" data-fx="" style="--fx-d: 0.085s;">
               <div><h3>Tatar z dojrzewającej wołowiny</h3><p>Wędzony szpik, piklowana gorczyca, chleb na zakwasie żytnim</p></div>
               <span class="dish-price">62 zł</span>
             </div>
-            <div class="dish">
+            <div class="dish" data-fx="" style="--fx-d: 0.170s;">
               <div><h3>Przegrzebki z masłem orzechowym</h3><p>Krem z pieczonego selera, jabłko antonówka, olej koperkowy</p></div>
               <span class="dish-price">74 zł</span>
             </div>
-            <div class="dish">
+            <div class="dish" data-fx="" style="--fx-d: 0.255s;">
               <div><h3>Bulion z pieczonych grzybów leśnych</h3><p>Pierożek z karmelizowaną cebulą, świeży tymianek</p></div>
               <span class="dish-price">44 zł</span>
             </div>
-            <div class="dish">
+            <div class="dish" data-fx="" style="--fx-d: 0.340s;">
               <div><h3>Pieczony burak z serem kozim</h3><p>Orzech włoski z Kaszub, miód wrzosowy, ocet z czarnego bzu</p></div>
               <span class="dish-price">48 zł</span>
             </div>
 
-            <div class="menu-group-title" style="margin-top:0.75rem;">Dania główne</div>
-            <div class="dish">
+            <div class="menu-group-title" style="margin-top: 0.75rem; --fx-d: 0.425s;" data-fx="">Dania główne</div>
+            <div class="dish" data-fx="" style="--fx-d: 0.510s;">
               <div><h3>Turbot bałtycki z patelni</h3><p>Szpinak, sos szampański, palony por, ziemniak z rozmarynem</p></div>
               <span class="dish-price">136 zł</span>
             </div>
-            <div class="dish">
+            <div class="dish" data-fx="" style="--fx-d: 0.510s;">
               <div><h3>Antrykot sezonowany 40 dni</h3><p>Sos z zielonego pieprzu, gratin ziemniaczany, szalotka</p></div>
               <span class="dish-price">154 zł</span>
             </div>
-            <div class="dish">
+            <div class="dish" data-fx="" style="--fx-d: 0.510s;">
               <div><h3>Kaczka zagrodowa</h3><p>Czarna porzeczka, purée z pasternaku, sos własny</p></div>
               <span class="dish-price">108 zł</span>
             </div>
-            <div class="dish">
+            <div class="dish" data-fx="" style="--fx-d: 0.510s;">
               <div><h3>Ręczne agnolotti z dynią</h3><p>Szałwia smażona na maśle, dojrzewający ser bursztyn</p></div>
               <span class="dish-price">78 zł</span>
             </div>
@@ -462,20 +632,20 @@
 
           <!-- Tab 2: Degustacja -->
           <div class="menu-panel" id="tab-degustacja">
-            <div class="menu-group-title">Autorskie zestawy Szefa Kuchni</div>
-            <div class="dish">
+            <div class="menu-group-title" data-fx="">Autorskie zestawy Szefa Kuchni</div>
+            <div class="dish" data-fx="" style="--fx-d: 0.085s;">
               <div><h3>Degustacja Północy · 5 dań</h3><p>Amuse-bouche, przystawka zimna, ryba dnia, danie mięsne oraz deser</p></div>
               <span class="dish-price">310 zł</span>
             </div>
-            <div class="dish">
+            <div class="dish" data-fx="" style="--fx-d: 0.170s;">
               <div><h3>Pełna Degustacja · 7 dań</h3><p>Rozszerzona kolacja z selekcją serów zagrodowych i petit fours</p></div>
               <span class="dish-price">410 zł</span>
             </div>
-            <div class="dish">
+            <div class="dish" data-fx="" style="--fx-d: 0.255s;">
               <div><h3>Dobór win sommeliera</h3><p>5 kieliszków win z małych winnic Europy dobranych do menu</p></div>
               <span class="dish-price">185 zł</span>
             </div>
-            <div class="dish">
+            <div class="dish" data-fx="" style="--fx-d: 0.340s;">
               <div><h3>Dobór bezalkoholowy</h3><p>Domowe fermenty owocowe, napary z ziół i kombuchy</p></div>
               <span class="dish-price">125 zł</span>
             </div>
@@ -483,20 +653,20 @@
 
           <!-- Tab 3: Wina -->
           <div class="menu-panel" id="tab-wina">
-            <div class="menu-group-title">Wybrane pozycje z piwnicy</div>
-            <div class="dish">
+            <div class="menu-group-title" data-fx="">Wybrane pozycje z piwnicy</div>
+            <div class="dish" data-fx="" style="--fx-d: 0.085s;">
               <div><h3>Champagne Brut Réserve</h3><p>Szampania, Francja · świeże cytrusy, brioszka, mineralny finisz</p></div>
               <span class="dish-price">66 / 390 zł</span>
             </div>
-            <div class="dish">
+            <div class="dish" data-fx="" style="--fx-d: 0.170s;">
               <div><h3>Riesling Trocken, Mosel</h3><p>Niemcy · rześka kwasowość, biała brzoskwinia, łupek</p></div>
               <span class="dish-price">42 / 210 zł</span>
             </div>
-            <div class="dish">
+            <div class="dish" data-fx="" style="--fx-d: 0.255s;">
               <div><h3>Pinot Noir, Burgundia</h3><p>Francja · wiśnia, leśna ściółka, jedwabiste taniny</p></div>
               <span class="dish-price">54 / 270 zł</span>
             </div>
-            <div class="dish">
+            <div class="dish" data-fx="" style="--fx-d: 0.340s;">
               <div><h3>Barolo DOCG, Piemont</h3><p>Włochy · suszona róża, przyprawy korzenne, długi finisz</p></div>
               <span class="dish-price">380 zł</span>
             </div>
@@ -508,48 +678,48 @@
     <!-- 03. Asymmetric Editorial Diptych -->
     <section class="section-dark" id="piwnica">
       <div class="container">
-        <span class="sec-num">03 · Atmosfera &amp; Piwnica</span>
-        <h2 class="serif-h2">Wieczór bez pośpiechu</h2>
+        <span class="sec-num" data-fx="">03 · Atmosfera &amp; Piwnica</span>
+        <h2 class="serif-h2" data-fx="" style="--fx-d: 0.085s;">Wieczór bez pośpiechu</h2>
 
         <div class="diptych-grid">
           <article class="dip-card wide">
-            <figure>
-              <img src="img/bistro-plating.jpg" alt="Podanie dań w restauracji SOLVAY" />
+            <figure data-fx="img" class="fx-hz">
+              <img src="img/bistro-plating.jpg" alt="Podanie dań w restauracji SOLVAY">
             </figure>
-            <h3>Stół Szefa Kuchni</h3>
-            <p>Osobna, cicha sala na kameralne kolacje rodzinne i spotkania biznesowe dla 6 do 8 gości z indywidualną obsługą sommeliera.</p>
+            <h3 data-fx="" style="--fx-d: 0.085s;">Stół Szefa Kuchni</h3>
+            <p data-fx="" style="--fx-d: 0.170s;">Osobna, cicha sala na kameralne kolacje rodzinne i spotkania biznesowe dla 6 do 8 gości z indywidualną obsługą sommeliera.</p>
           </article>
 
           <article class="dip-card narrow">
-            <figure>
-              <img src="img/bistro-product.jpg" alt="Sezonowane mięso z otwartego ognia" />
+            <figure data-fx="img" class="fx-hz">
+              <img src="https://images.unsplash.com/photo-1558030137-d464dd688b00?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Stek z otwartego ognia w restauracji SOLVAY" srcset="https://images.unsplash.com/photo-1558030137-d464dd688b00?auto=format&amp;fit=crop&amp;w=640&amp;q=80 640w, https://images.unsplash.com/photo-1558030137-d464dd688b00?auto=format&amp;fit=crop&amp;w=1000&amp;q=80 1000w, https://images.unsplash.com/photo-1558030137-d464dd688b00?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w" sizes="(max-width:900px) 100vw, 40vw" loading="lazy">
             </figure>
-            <h3>Otwarty ogień i dojrzewalnia</h3>
-            <p>Mięso sezonujemy na sucho przez 40 dni, a sosy redukujemy powoli na kościach i winie.</p>
+            <h3 data-fx="" style="--fx-d: 0.085s;">Otwarty ogień i dojrzewalnia</h3>
+            <p data-fx="" style="--fx-d: 0.170s;">Mięso sezonujemy na sucho przez 40 dni, a sosy redukujemy powoli na kościach i winie.</p>
           </article>
         </div>
       </div>
-    </section>
+    </section><section class="fx-sec " id="galeria"><div class="fx-gal-wrap" data-lb=""><div class="container"><div class="fx-head "><div data-fx=""><span class="fx-kick">Z naszej kuchni</span><h2 class="fx-h2">Talerze, które <em>opowiadają sezon</em></h2><p class="fx-sub">Każde danie budujemy wokół 3–4 smaków. Kliknij zdjęcie, aby zobaczyć je w pełnej rozdzielczości.</p></div><div class="fx-gal-nav" data-fx="" style="--fx-d: 0.085s;"><button type="button" data-g="p" aria-label="Poprzednie zdjęcia">←</button><button type="button" data-g="n" aria-label="Następne zdjęcia">→</button></div></div></div><div class="fx-gal"><figure data-full="https://images.unsplash.com/photo-1663530761401-15eefb544889?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img src="https://images.unsplash.com/photo-1663530761401-15eefb544889?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Przegrzebki z masłem orzechowym" loading="lazy" draggable="false"><figcaption>Przegrzebki z masłem orzechowym</figcaption></figure><figure data-full="https://images.unsplash.com/photo-1616671276441-2f2c277b8bf9?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img src="https://images.unsplash.com/photo-1616671276441-2f2c277b8bf9?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Pieczony burak z serem kozim" loading="lazy" draggable="false"><figcaption>Pieczony burak z serem kozim</figcaption></figure><figure data-full="https://images.unsplash.com/photo-1535850452425-140ee4a8dbae?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img src="https://images.unsplash.com/photo-1535850452425-140ee4a8dbae?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Kuchnia otwarta na salę" loading="lazy" draggable="false"><figcaption>Kuchnia otwarta na salę</figcaption></figure><figure data-full="https://images.unsplash.com/photo-1689672235271-727de51355e6?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img src="https://images.unsplash.com/photo-1689672235271-727de51355e6?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Turbot bałtycki" loading="lazy" draggable="false"><figcaption>Turbot bałtycki</figcaption></figure><figure data-full="https://images.unsplash.com/photo-1676471912422-defa79bd178c?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img src="https://images.unsplash.com/photo-1676471912422-defa79bd178c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Antrykot sezonowany 40 dni" loading="lazy" draggable="false"><figcaption>Antrykot sezonowany 40 dni</figcaption></figure><figure data-full="https://images.unsplash.com/photo-1627898292764-6733087b55ac?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img src="https://images.unsplash.com/photo-1627898292764-6733087b55ac?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Ostrygi · bar sezonowy" loading="lazy" draggable="false"><figcaption>Ostrygi · bar sezonowy</figcaption></figure><figure data-full="https://images.unsplash.com/photo-1762454812151-526cfc5b6246?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img src="https://images.unsplash.com/photo-1762454812151-526cfc5b6246?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Sommelier przy stole" loading="lazy" draggable="false"><figcaption>Sommelier przy stole</figcaption></figure><figure data-full="https://images.unsplash.com/photo-1663342795038-e73fead14b3b?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img src="https://images.unsplash.com/photo-1663342795038-e73fead14b3b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Deser cytrynowy" loading="lazy" draggable="false"><figcaption>Deser cytrynowy</figcaption></figure><figure data-full="https://images.unsplash.com/photo-1724882207681-9e7e8c3dd45c?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img src="https://images.unsplash.com/photo-1724882207681-9e7e8c3dd45c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Piwnica win" loading="lazy" draggable="false"><figcaption>Piwnica win</figcaption></figure><figure data-full="https://images.unsplash.com/photo-1452968011964-24f8831c43c3?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img src="https://images.unsplash.com/photo-1452968011964-24f8831c43c3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Tarta z owocami sezonu" loading="lazy" draggable="false"><figcaption>Tarta z owocami sezonu</figcaption></figure><figure data-full="https://images.unsplash.com/photo-1772479020020-9bd8d2f577d0?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img src="https://images.unsplash.com/photo-1772479020020-9bd8d2f577d0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Kolacja przy świecach" loading="lazy" draggable="false"><figcaption>Kolacja przy świecach</figcaption></figure><figure data-full="https://images.unsplash.com/photo-1621494268492-d01b98eba7e4?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img src="https://images.unsplash.com/photo-1621494268492-d01b98eba7e4?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Ostatni szlif przed podaniem" loading="lazy" draggable="false"><figcaption>Ostatni szlif przed podaniem</figcaption></figure></div><div class="container"><div class="fx-gal-bar"><i></i></div></div></div></section>
 
     <!-- 04. Clean Horizontal Table Reservation -->
-    <section class="res-section" id="stoliki">
+    <section class="fx-sec dk" id="opinie-gosci"><div class="container"><div class="fx-ts" data-fx=""><span class="fx-kick">Goście o SOLVAY</span><div class="fx-ts-stars">★★★★★</div><div class="fx-ts-rate">4,9 / 5 · 870 opinii gości</div><div class="fx-ts-track"><figure class="fx-ts-item" style="margin:0"><blockquote>Najlepszy turbot, jaki jadłem nad Bałtykiem. Sommelier dobrał wino, o którym wcześniej nawet nie słyszałem — i trafił idealnie.</blockquote><cite>Jakub · Menu degustacyjne</cite></figure><figure class="fx-ts-item" style="margin:0"><blockquote>Stół szefa na urodziny mamy: osiem dań, historia każdego produktu i atmosfera jak u przyjaciół.</blockquote><cite>Natalia · Stół Szefa Kuchni</cite></figure><figure class="fx-ts-item" style="margin:0"><blockquote>Kameralnie, przy świecach, bez pośpiechu. Takie miejsce, do którego wraca się na każdą rocznicę.</blockquote><cite>Ewa i Marcin · Karta wieczorna</cite></figure></div><div class="fx-ts-dots"></div></div></div></section><section class="res-section" id="stoliki">
       <div class="container res-wrap">
         <div class="res-top">
           <div>
-            <span class="sec-num">04 · Rezerwacja stolika</span>
-            <h2 class="serif-h2" style="margin-bottom:0;">Zaplanuj swoją wizytę</h2>
+            <span class="sec-num" data-fx="">04 · Rezerwacja stolika</span>
+            <h2 class="serif-h2" style="margin-bottom: 0px; --fx-d: 0.085s;" data-fx="">Zaplanuj swoją wizytę</h2>
           </div>
           <p style="font-size:0.84rem;color:var(--muted-light);max-width:340px;">
             Dla grup powyżej 6 osób prosimy o bezpośredni kontakt telefoniczny: <strong style="color:var(--ink-light);">+48 58 302 19 40</strong>.
           </p>
         </div>
 
-        <form class="res-form" id="resForm" novalidate>
-          <div class="rf-field">
+        <form class="res-form" id="resForm" novalidate="">
+          <div class="rf-field" data-fx="">
             <label for="rfDate">Data</label>
-            <input type="date" id="rfDate" value="2026-11-28" required />
+            <input type="date" id="rfDate" value="2026-11-28" required="">
           </div>
-          <div class="rf-field">
+          <div class="rf-field" data-fx="" style="--fx-d: 0.085s;">
             <label for="rfGuests">Liczba gości</label>
             <select id="rfGuests">
               <option>2 osoby</option>
@@ -559,13 +729,13 @@
               <option>6 osób</option>
             </select>
           </div>
-          <div class="rf-field">
+          <div class="rf-field" data-fx="" style="--fx-d: 0.170s;">
             <label for="rfName">Imię i nazwisko</label>
-            <input type="text" id="rfName" placeholder="np. Katarzyna Nowak" required />
+            <input type="text" id="rfName" placeholder="np. Katarzyna Nowak" required="">
           </div>
-          <div class="rf-field">
+          <div class="rf-field" data-fx="" style="--fx-d: 0.255s;">
             <label for="rfPhone">Telefon</label>
-            <input type="tel" id="rfPhone" placeholder="+48 500 000 000" required />
+            <input type="tel" id="rfPhone" placeholder="+48 500 000 000" required="">
           </div>
 
           <div class="rf-times" role="group" aria-label="Wybierz godzinę">
@@ -596,20 +766,20 @@
   <footer class="site-footer">
     <div class="container">
       <div class="f-grid">
-        <div>
+        <div data-fx="">
           <div class="f-brand">SOLVAY</div>
           <p style="font-size:0.84rem;color:var(--muted-light);max-width:290px;">
             Kuchnia autorska i winiarnia przy ulicy Mariackiej w Gdańsku.
           </p>
         </div>
-        <div class="f-col">
+        <div class="f-col" data-fx="" style="--fx-d: 0.085s;">
           <h4>Godziny otwarcia</h4>
           <p>Wtorek – Czwartek: 16:00 – 22:00</p>
           <p>Piątek – Sobota: 15:00 – 23:00</p>
           <p>Niedziela: 14:00 – 21:00</p>
           <p>Poniedziałek: nieczynne</p>
         </div>
-        <div class="f-col">
+        <div class="f-col" data-fx="" style="--fx-d: 0.170s;">
           <h4>Kontakt</h4>
           <p>ul. Mariacka 14, 80-833 Gdańsk</p>
           <a href="tel:+48583021940">+48 58 302 19 40</a>
@@ -664,5 +834,54 @@
       e.target.reset();
     });
   </script>
-</body>
-</html>
+
+
+<a class="fx-float" href="#stoliki"><i></i>Zarezerwuj stolik</a><div class="fx-lb" role="dialog" aria-label="Podgląd zdjęcia"><button type="button" class="x" aria-label="Zamknij">×</button><button type="button" class="p" aria-label="Poprzednie">←</button><img alt=""><button type="button" class="n" aria-label="Następne">→</button><p></p></div><script>window.FXC={"tilt":[],"floatHide":"#stoliki, footer"};</script><script>(function FX(){
+var d=document,de=d.documentElement,C=window.FXC||{},rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function $$(s,r){try{return [].slice.call((r||d).querySelectorAll(s))}catch(e){return []}}
+var started=false,q=[];
+function fmtN(el,v){var m=el.__m,s=v.toFixed(m.dec);if(m.dec)s=s.replace('.',m.sep);if(m.grp){var p=s.split(m.sep);p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');s=p.join(m.sep)}return m.pre+s+m.suf}
+$$('[data-count]').forEach(function(el){if(rm)return;var t=el.textContent,m=t.match(/^(\s*\D*?)(\d[\d\s ]*(?:[.,]\d+)?)([\s\S]*)$/);if(!m)return;var raw=m[2].replace(/[\s ]/g,''),tr=m[2].match(/[\s ]+$/);el.__m={pre:m[1],suf:(tr?tr[0]:'')+m[3],dec:(raw.split(/[.,]/)[1]||'').length,sep:raw.indexOf(',')>-1?',':'.',grp:/\d[\s ]\d/.test(m[2]),val:parseFloat(raw.replace(',','.')),t:t};if(!isFinite(el.__m.val))return;el.textContent=fmtN(el,0);el.__fxin=function(){var t0=0;function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1800),e=1-Math.pow(1-k,4);el.textContent=k<1?fmtN(el,el.__m.val*e):el.__m.t;if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)}});
+function inview(el){el.classList.add('fx-in');var dl=parseFloat(getComputedStyle(el).transitionDelay)||0;setTimeout(function(){el.classList.add('fx-done')},1500+dl*1000);if(el.__fxin){var f=el.__fxin;el.__fxin=null;f()}}
+function addIn(el){if(started)inview(el);else q.push(el)}
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);addIn(e.target)}})},{rootMargin:'0px 0px -3% 0px',threshold:0.06}):null;
+$$('.fx-ba').forEach(function(b){var dn=false;function set(x){var r=b.getBoundingClientRect();b.style.setProperty('--p',Math.max(2,Math.min(98,(x-r.left)/r.width*100))+'%')}
+b.addEventListener('pointerdown',function(e){dn=true;b.__u=true;set(e.clientX);try{b.setPointerCapture(e.pointerId)}catch(_){}});
+b.addEventListener('pointermove',function(e){if(dn)set(e.clientX)});
+['pointerup','pointercancel','lostpointercapture'].forEach(function(t){b.addEventListener(t,function(){dn=false})});
+var rg=b.querySelector('input');if(rg)rg.addEventListener('input',function(){b.__u=true;b.style.setProperty('--p',rg.value+'%')});
+if(!b.hasAttribute('data-fx'))b.setAttribute('data-fx','n');b.__fxin=function(){if(rm)return;var t0=0;function an(ts){if(b.__u)return;if(!t0)t0=ts;var k=(ts-t0)/3400;if(k>=1){b.style.setProperty('--p','50%');return}b.style.setProperty('--p',(50-Math.sin(k*Math.PI*2)*32)+'%');requestAnimationFrame(an)}setTimeout(function(){requestAnimationFrame(an)},500)}});
+$$('.fx-gal-wrap').forEach(function(w){var g=w.querySelector('.fx-gal'),bar=w.querySelector('.fx-gal-bar i'),c=w.querySelector('.container');
+function pad(){if(!c)return;var cs=getComputedStyle(c),l=c.getBoundingClientRect().left+parseFloat(cs.paddingLeft);g.style.paddingLeft=g.style.paddingRight=Math.max(16,l)+'px';g.style.scrollPaddingLeft=Math.max(16,l)+'px'}
+function upd(){var m=g.scrollWidth-g.clientWidth,vis=g.clientWidth/g.scrollWidth;if(bar){bar.style.width=(vis*100)+'%';bar.style.left=((m>0?g.scrollLeft/m:0)*(100-vis*100))+'%'}}
+pad();upd();addEventListener('resize',function(){pad();upd()});g.addEventListener('scroll',upd,{passive:true});
+function step(dir){var f=g.querySelector('figure');g.scrollBy({left:dir*((f?f.offsetWidth:320)+18)*2,behavior:'smooth'})}
+$$('[data-g]',w).forEach(function(b){b.addEventListener('click',function(){step(b.getAttribute('data-g')==='n'?1:-1)})});
+if(fine){var dn=false,sx=0,sl=0;w.__mv=false;g.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;dn=true;w.__mv=false;sx=e.clientX;sl=g.scrollLeft});addEventListener('pointermove',function(e){if(!dn)return;var dx=e.clientX-sx;if(Math.abs(dx)>6){w.__mv=true;g.classList.add('drag')}if(w.__mv)g.scrollLeft=sl-dx});addEventListener('pointerup',function(){if(!dn)return;dn=false;g.classList.remove('drag');setTimeout(function(){w.__mv=false},30)})}});
+var lb=d.querySelector('.fx-lb');if(lb){var li=lb.querySelector('img'),lc=lb.querySelector('p'),list=[],idx=0;
+function show(i){if(!list.length)return;idx=(i+list.length)%list.length;var f=list[idx],im=f.querySelector('img');li.src=f.getAttribute('data-full')||im.currentSrc||im.src;li.alt=im.alt;lc.textContent=((f.querySelector('figcaption')||{}).textContent||'').replace(/♡.*$/,'').trim()+'  ·  '+(idx+1)+' / '+list.length}
+function close(){lb.classList.remove('on');de.style.overflow=''}
+d.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('[data-lb] figure');if(!f)return;var w=f.closest('[data-lb]');if(w.__mv)return;list=$$('figure',w).filter(function(x){return x.offsetParent!==null});show(list.indexOf(f));lb.classList.add('on');de.style.overflow='hidden'});
+lb.addEventListener('click',function(e){if(e.target===li)return;var b=e.target.closest('button');if(b&&b.classList.contains('p'))show(idx-1);else if(b&&b.classList.contains('n'))show(idx+1);else close()});
+d.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)})}
+$$('.fx-ts').forEach(function(t){var it=$$('.fx-ts-item',t),dots=t.querySelector('.fx-ts-dots'),i=0,tm;if(!it.length||!dots)return;it.forEach(function(_,k){var b=d.createElement('button');b.type='button';b.setAttribute('aria-label','Opinia '+(k+1));b.addEventListener('click',function(){go(k)});dots.appendChild(b)});var db=$$('button',dots);
+function go(k){i=(k+it.length)%it.length;it.forEach(function(x,j){x.classList.toggle('on',j===i)});db.forEach(function(x,j){x.classList.remove('on');if(j===i){void x.offsetWidth;x.classList.add('on')}});clearTimeout(tm);if(!rm)tm=setTimeout(function(){go(i+1)},6500)}go(0)});
+$$('.fx-chk').forEach(function(c){var ins=$$('input',c),ring=c.querySelector('circle.v'),lab=c.querySelector('.fx-ring b'),msg=c.querySelector('.fx-ring p'),L=2*Math.PI*54,m0=msg?msg.textContent:'';if(ring){ring.style.strokeDasharray=L;ring.style.strokeDashoffset=L}
+function u(){var n=ins.filter(function(x){return x.checked}).length,k=ins.length?n/ins.length:0;if(ring)ring.style.strokeDashoffset=L*(1-k);if(lab)lab.textContent=Math.round(k*100)+'%';c.classList.toggle('done',k===1);if(msg)msg.textContent=k===1?(msg.getAttribute('data-done')||m0):m0}ins.forEach(function(x){x.addEventListener('change',u)});u()});
+$$('.fx-np').forEach(function(n){var st=n.querySelector('.fx-np-stage'),nm=$$('.fx-np-name, .fx-np-label b',n),cd=n.querySelector('.fx-np-code'),lc=n.querySelector('.fx-np-label span'),bs=$$('.fx-np-sw button',n),fs=$$('.fx-np-f button',n);
+bs.forEach(function(b){b.style.background=b.getAttribute('data-c');b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x===b)});st.style.setProperty('--nail',b.getAttribute('data-c'));nm.forEach(function(x){x.textContent=b.getAttribute('data-n')});if(cd)cd.textContent=b.getAttribute('data-d')||'';if(lc)lc.textContent=b.getAttribute('data-k')||''})});
+fs.forEach(function(b){b.addEventListener('click',function(){fs.forEach(function(x){x.classList.toggle('on',x===b)});st.setAttribute('data-f',b.getAttribute('data-f'))})});if(bs[0])bs[0].click()});
+$$('.fx-ig-wrap').forEach(function(w){var bs=$$('.fx-chips button',w),fs=$$('.fx-ig figure',w);bs.forEach(function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-c');bs.forEach(function(x){x.classList.toggle('on',x===b)});fs.forEach(function(f){f.classList.toggle('hide',!(c==='all'||(' '+f.getAttribute('data-c')+' ').indexOf(' '+c+' ')>-1))})})})});
+if(fine&&!rm)(C.tilt||[]).forEach(function(s){$$(s).forEach(function(el){el.classList.add('fx-tilt');el.addEventListener('mousemove',function(e){if(el.hasAttribute('data-fx')&&!el.classList.contains('fx-done'))return;var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(1000px) rotateX('+(-y*5).toFixed(2)+'deg) rotateY('+(x*6).toFixed(2)+'deg) translateY(-5px)'});el.addEventListener('mouseleave',function(){el.style.transform=''})})});
+var bar=d.querySelector('.fx-progress'),hdr=d.querySelector('header'),pars=$$('.fx-par'),flt=d.querySelector('.fx-float'),fh=C.floatHide?$$(C.floatHide):[],tls=$$('.fx-tl'),tk=false;
+function onS(){tk=false;var y=scrollY||de.scrollTop,H=de.scrollHeight-innerHeight;if(bar)bar.style.transform='scaleX('+(H>0?Math.min(1,y/H):0)+')';if(hdr)hdr.classList.toggle('fx-scrolled',y>24);
+if(!rm)pars.forEach(function(p){var r=p.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;var k=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight)),im=p.querySelector(':scope>img');if(im)im.style.transform='translate3d(0,'+(k*-9).toFixed(2)+'%,0)'});
+if(flt){var hide=fh.some(function(t){var tr=t.getBoundingClientRect();return tr.top<innerHeight*.9&&tr.bottom>80});flt.classList.toggle('on',y>innerHeight*.85&&!hide&&(H-y)>260)}
+tls.forEach(function(t){var r=t.getBoundingClientRect(),f=t.querySelector('.fx-tl-fill');if(f)f.style.height=(Math.max(0,Math.min(1,(innerHeight*.62-r.top)/r.height))*100)+'%'})}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});addEventListener('resize',onS);onS();
+var ft=d.querySelector('footer');if(ft&&d.querySelector('.back-pill')){ft.style.paddingBottom=((parseFloat(getComputedStyle(ft).paddingBottom)||0)+70)+'px'}
+function heroGo(){if(started)return;started=true;de.classList.add('fx-h-in');q.forEach(inview);q=[]}
+var pre=d.querySelector('.fx-pre');
+if(pre&&!rm&&!de.classList.contains('fx-nopre')){try{sessionStorage.setItem('fxp:'+location.pathname,'1')}catch(e){}var out=function(){if(pre.__o)return;pre.__o=1;pre.classList.add('out');setTimeout(heroGo,260);setTimeout(function(){if(pre.parentNode)pre.parentNode.removeChild(pre)},1200)};var wait=function(){setTimeout(out,Math.max(300,1750-(performance.now?performance.now():0)))};if(d.readyState==='complete')wait();else addEventListener('load',wait);setTimeout(out,3000)}else{if(pre&&pre.parentNode)pre.parentNode.removeChild(pre);setTimeout(heroGo,40)}
+$$('[data-fx], [data-count]').forEach(function(el){if(io)io.observe(el);else inview(el)});
+})();</script></body></html>

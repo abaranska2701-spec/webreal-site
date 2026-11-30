@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="pl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="pl"><head>
+  <meta charset="UTF-8"><script>(function(){var _t=Number.prototype.toLocaleString;Number.prototype.toLocaleString=function(l,o){var s=_t.call(this,l,o);if(typeof l==="string"&&/^pl/i.test(l))s=s.replace(/^(-?\d)(\d{3})(?=[,\s]|$)/,"$1\u00a0$2");return s};var d=document.documentElement;d.classList.add("fx-js");try{if(sessionStorage.getItem("fxp:"+location.pathname))d.classList.add("fx-nopre")}catch(e){}var p=location.protocol;if(p!=="http:"&&p!=="https:"){document.write('<base href="https://webreal.pl/demos/paznokcie/">');document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute("href");e.preventDefault();var t=h.length>1&&document.querySelector(h);if(t)t.scrollIntoView({behavior:"smooth"});else scrollTo({top:0,behavior:"smooth"})},true)}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VELVET ATELIER · Manicure, Rzęsy &amp; Akademia — Poznań</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       --cream: #faf6f2;
@@ -433,8 +432,179 @@
       .nav-inner { height: auto; padding: 0.85rem 0; flex-wrap: wrap; }
     }
   </style>
-</head>
-<body>
+<style id="fx-css">
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.fx-pre{display:none;position:fixed;inset:0;z-index:100000;background:var(--fx-dark);place-items:center;transition:transform 1s cubic-bezier(.76,0,.24,1)}
+.fx-js .fx-pre{display:grid}.fx-nopre .fx-pre{display:none!important}
+.fx-pre.out{transform:translateY(-101%)}
+.fx-pre b{display:flex;font-family:var(--fx-serif);font-weight:400;font-size:clamp(1.6rem,5vw,3.1rem);letter-spacing:.3em;color:var(--fx-light);overflow:hidden;padding:.12em 0 .12em .3em}
+.fx-pre b span{display:inline-block;transform:translateY(118%);animation:fxUp .8s cubic-bezier(.2,.7,.1,1) forwards}
+.fx-pre i{position:absolute;left:50%;top:calc(50% + 2.7rem);width:140px;height:1px;background:var(--fx-a);transform:translateX(-50%) scaleX(0);animation:fxLine 1.1s cubic-bezier(.2,.7,.1,1) .35s forwards}
+.fx-pre small{position:absolute;left:0;right:0;top:calc(50% + 3.7rem);text-align:center;font:500 .64rem/1 system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--fx-a);opacity:0;animation:fxFade .8s ease .65s forwards}
+@keyframes fxUp{to{transform:none}}@keyframes fxLine{to{transform:translateX(-50%) scaleX(1)}}@keyframes fxFade{to{opacity:1}}
+.fx-progress{position:fixed;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--fx-a),var(--fx-a2,var(--fx-a)));transform:scaleX(0);transform-origin:0 50%;z-index:99999;pointer-events:none}
+header{transition:box-shadow .45s}header.fx-scrolled{box-shadow:0 14px 34px -24px rgba(0,0,0,.5)}
+.fx-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em}
+.fx-w>span{display:inline-block}
+.fx-js .fx-split .fx-w>span{transform:translateY(110%);transition:transform 1.15s cubic-bezier(.2,.7,.1,1);transition-delay:var(--fx-d,0s)}
+.fx-h-in .fx-split .fx-w>span{transform:none}
+.fx-js .fx-hs{opacity:0;transform:translateY(18px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1);transition-delay:var(--fx-d,0s)}
+.fx-h-in .fx-hs{opacity:1;transform:none}
+.fx-js [data-fx]{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1);transition-delay:var(--fx-d,0s)}
+.fx-js [data-fx].fx-in{opacity:1;transform:none}
+.fx-js [data-fx=n]{opacity:1;transform:none}
+.fx-js [data-fx=img]{opacity:1;transform:none;clip-path:inset(9% 9% 9% 9%);transition:clip-path 1.4s cubic-bezier(.2,.7,.1,1);transition-delay:var(--fx-d,0s)}
+.fx-js [data-fx=img]>img{transform:scale(1.2);transition:transform 1.9s cubic-bezier(.2,.7,.1,1)}
+.fx-js [data-fx=img].fx-in{clip-path:inset(0 0 0 0)}
+.fx-js [data-fx=img].fx-in>img{transform:scale(1)}
+.fx-hz{overflow:hidden}.fx-js .fx-hz.fx-done>img{transition:transform 1.4s cubic-bezier(.2,.7,.1,1)}.fx-js .fx-hz.fx-done:hover>img{transform:scale(1.05)}
+.fx-tilt.fx-done,.fx-tilt:not([data-fx]){transition:transform .35s ease-out,box-shadow .35s ease-out!important;will-change:transform}
+.fx-tilt.fx-done:hover{box-shadow:0 34px 60px -38px rgba(0,0,0,.45)}
+.fx-sec{padding:clamp(4.5rem,9vw,7.5rem) 0;background:var(--fx-light);color:var(--fx-ink);position:relative;overflow:hidden}
+.fx-sec.dk{background:var(--fx-dark);color:var(--fx-light)}
+.fx-sec.alt{background:var(--fx-alt)}
+.fx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2.2rem,4vw,3.4rem)}
+.fx-head.c{justify-content:center;text-align:center}.fx-head.c .fx-sub{margin-inline:auto}
+.fx-kick{display:inline-flex;align-items:center;gap:.8rem;font-size:.68rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--fx-a);margin-bottom:1rem}
+.fx-kick::before{content:"";width:28px;height:1px;background:currentColor}
+.fx-h2{font-family:var(--fx-serif);font-weight:var(--fx-hw,400);font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.15;letter-spacing:-.012em;margin:0;color:inherit}
+.fx-h2 em{font-style:italic;color:var(--fx-a)}.fx-h2 strong{font-weight:500;color:var(--fx-a)}
+.fx-sub{max-width:540px;font-size:.95rem;line-height:1.75;opacity:.78;margin:1.1rem 0 0}
+.fx-btn{display:inline-flex;align-items:center;gap:.7rem;padding:1.05rem 1.7rem;background:var(--fx-a);color:#fff!important;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-radius:var(--fx-r,0);border:0;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.fx-btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px -14px var(--fx-a)}
+.fx-note{font-size:.72rem;opacity:.6;margin-top:1.4rem;line-height:1.6}
+.fx-marq{overflow:hidden;background:var(--fx-mq,var(--fx-dark));color:var(--fx-mqc,var(--fx-light));padding:1.25rem 0;border-block:1px solid rgba(127,127,127,.15);position:relative;z-index:1}
+.fx-marq-t{display:flex;width:max-content;animation:fxMq 46s linear infinite}
+.fx-marq:hover .fx-marq-t{animation-play-state:paused}
+.fx-marq span{display:flex;align-items:center;gap:2.6rem;padding-right:2.6rem;font-family:var(--fx-serif);font-weight:var(--fx-hw,400);font-size:clamp(1.25rem,2.3vw,1.9rem);white-space:nowrap;font-style:var(--fx-mqs,normal)}
+.fx-marq span::after{content:"✦";color:var(--fx-a);font-size:.6em;font-style:normal}
+@keyframes fxMq{to{transform:translateX(-50%)}}
+.fx-gal-nav{display:flex;gap:.6rem}
+.fx-gal-nav button{width:52px;height:52px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-size:1rem;transition:background .3s,border-color .3s,color .3s,transform .3s;opacity:.85}
+.fx-gal-nav button:hover{background:var(--fx-a);border-color:var(--fx-a);color:#fff;transform:scale(1.06);opacity:1}
+.fx-gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 6px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.fx-gal::-webkit-scrollbar{display:none}
+.fx-gal.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.fx-gal figure{flex:0 0 auto;width:clamp(250px,27vw,400px);height:clamp(330px,34vw,520px);margin:0;position:relative;overflow:hidden;border-radius:var(--fx-r,0);scroll-snap-align:start;cursor:zoom-in;background:rgba(127,127,127,.12)}
+.fx-gal figure:nth-child(3n+2){height:clamp(260px,26vw,400px);align-self:flex-end}
+.fx-gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.3s cubic-bezier(.2,.7,.1,1);-webkit-user-drag:none;user-select:none;pointer-events:none}
+.fx-gal figure:hover img{transform:scale(1.07)}
+.fx-gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:3rem 1.2rem 1.1rem;background:linear-gradient(transparent,rgba(0,0,0,.68));color:#fff;font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transform:translateY(101%);transition:transform .55s cubic-bezier(.2,.7,.1,1)}
+.fx-gal figure:hover figcaption{transform:none}
+.fx-gal-bar{height:2px;background:rgba(127,127,127,.25);margin-top:1.8rem;position:relative;overflow:hidden}
+.fx-gal-bar i{position:absolute;top:0;bottom:0;left:0;width:20%;background:var(--fx-a);transition:left .15s linear}
+.fx-lb{position:fixed;inset:0;z-index:100001;background:rgba(8,8,8,.93);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s;backdrop-filter:blur(6px)}
+.fx-lb.on{opacity:1;pointer-events:auto}
+.fx-lb img{max-width:88vw;max-height:82vh;object-fit:contain;box-shadow:0 40px 90px rgba(0,0,0,.6);transform:scale(.95);transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+.fx-lb.on img{transform:none}
+.fx-lb button{position:absolute;background:none;border:0;color:#fff;font-size:1.9rem;cursor:pointer;padding:1rem 1.2rem;opacity:.75;transition:opacity .3s}
+.fx-lb button:hover{opacity:1}
+.fx-lb .x{top:.6rem;right:.8rem;font-size:2.4rem}.fx-lb .p{left:.6rem;top:50%;transform:translateY(-50%)}.fx-lb .n{right:.6rem;top:50%;transform:translateY(-50%)}
+.fx-lb p{position:absolute;bottom:1.3rem;left:0;right:0;text-align:center;color:#ddd;font:500 .72rem/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:0}
+.fx-split2{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2.2rem,5vw,5rem);align-items:center}
+.fx-ba{position:relative;aspect-ratio:4/3.4;overflow:hidden;border-radius:var(--fx-r,0);user-select:none;touch-action:pan-y;cursor:ew-resize;--p:50%;box-shadow:0 40px 80px -50px rgba(0,0,0,.55)}
+.fx-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.fx-ba .b{clip-path:inset(0 calc(100% - var(--p)) 0 0);filter:var(--fx-before)}
+.fx-ba .h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.fx-ba .h::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#fff;color:var(--fx-dark);display:grid;place-items:center;font:600 1.1rem/1 system-ui,sans-serif;letter-spacing:.2em;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+.fx-ba .t{position:absolute;top:1rem;padding:.45rem .9rem;background:rgba(0,0,0,.5);color:#fff;font:600 .64rem/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;border-radius:99px;backdrop-filter:blur(8px);pointer-events:none}
+.fx-ba .t.l{left:1rem}.fx-ba .t.r{right:1rem;background:var(--fx-a)}
+.fx-ba input{position:absolute;inset:0;opacity:0;pointer-events:none}
+.fx-ba:focus-within{outline:2px solid var(--fx-a);outline-offset:4px}
+.fx-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1.8rem 2rem;margin-top:2.2rem;padding-top:2rem;border-top:1px solid var(--fx-line)}
+.fx-stat strong{display:block;font-family:var(--fx-serif);font-size:clamp(2.1rem,3.4vw,2.9rem);font-weight:var(--fx-hw,400);color:var(--fx-a);line-height:1;margin-bottom:.45rem}
+.fx-stat span{font-size:.8rem;opacity:.72;line-height:1.5}
+.fx-ts{max-width:880px;margin:0 auto;text-align:center}
+.fx-ts-stars{color:var(--fx-a);letter-spacing:.35em;font-size:1rem;margin-bottom:.5rem}
+.fx-ts-rate{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.65;margin-bottom:2.4rem}
+.fx-ts-track{display:grid}
+.fx-ts-item{grid-area:1/1;opacity:0;transform:translateY(-10px);transition:opacity .35s,transform .35s;pointer-events:none}
+.fx-ts-item.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .9s .35s,transform .9s cubic-bezier(.2,.7,.1,1) .35s}
+.fx-ts-item blockquote{font-family:var(--fx-serif);font-weight:var(--fx-hw,400);font-size:clamp(1.3rem,2.5vw,2rem);line-height:1.5;margin:0 0 1.8rem;quotes:"„" "”"}
+.fx-ts-item blockquote::before{content:open-quote;color:var(--fx-a)}.fx-ts-item blockquote::after{content:close-quote;color:var(--fx-a)}
+.fx-ts-item cite{font-style:normal;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.fx-ts-dots{display:flex;justify-content:center;gap:.6rem;margin-top:2.6rem}
+.fx-ts-dots button{width:42px;height:3px;border:0;background:rgba(127,127,127,.35);cursor:pointer;position:relative;overflow:hidden;padding:0}
+.fx-ts-dots button.on::after{content:"";position:absolute;inset:0;background:var(--fx-a);transform-origin:0 50%;animation:fxBar 6.5s linear forwards}
+@keyframes fxBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fx-float{position:fixed;right:1.2rem;bottom:1.2rem;z-index:900;display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.45rem;background:var(--fx-a);color:#fff!important;border-radius:99px;font:600 .7rem/1 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;box-shadow:0 20px 44px -16px rgba(0,0,0,.55);transform:translateY(160%);transition:transform .7s cubic-bezier(.2,.7,.1,1)}
+.fx-float.on{transform:none}.fx-float:hover{filter:brightness(1.08)}
+.fx-float i{width:8px;height:8px;border-radius:50%;background:#fff;animation:fxPulse 1.9s infinite}
+@keyframes fxPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}100%{box-shadow:0 0 0 13px rgba(255,255,255,0)}}
+.fx-par{position:relative;min-height:74vh;display:grid;place-items:center;overflow:hidden;color:#fff;text-align:center;background:var(--fx-dark)}
+.fx-par>img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover;will-change:transform}
+.fx-par::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,0,0,.35),transparent 80%),linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.7))}.fx-par .in{text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.fx-par .in{position:relative;z-index:1;max-width:860px;padding:0 1.5rem}
+.fx-par blockquote{font-family:var(--fx-serif);font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.3;margin:0 0 1.6rem;font-weight:400}
+.fx-par cite{font-style:normal;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--fx-a2,var(--fx-a))}
+.fx-tl{position:relative;max-width:920px;margin:0 auto}
+.fx-tl::before,.fx-tl-fill{content:"";position:absolute;left:28px;top:8px;bottom:8px;width:1px;background:rgba(127,127,127,.3)}
+.fx-tl-fill{bottom:auto;height:0;background:var(--fx-a);z-index:1}
+.fx-tl-step{position:relative;padding:0 0 3.2rem 96px}
+.fx-tl-step:last-child{padding-bottom:0}
+.fx-tl-step b{position:absolute;left:0;top:0;width:57px;height:57px;border-radius:50%;border:1px solid rgba(127,127,127,.4);background:var(--fx-dark);display:grid;place-items:center;font-family:var(--fx-serif);font-weight:400;font-size:1rem;z-index:2;transition:background .6s,border-color .6s,color .6s}
+.fx-tl-step.fx-in b{background:var(--fx-a);border-color:var(--fx-a);color:#fff}
+.fx-tl-step h3{font-family:var(--fx-serif);font-weight:400;font-size:clamp(1.2rem,2vw,1.55rem);margin:.7rem 0 .6rem}
+.fx-tl-step p{margin:0;font-size:.93rem;line-height:1.75;opacity:.72;max-width:620px}
+.fx-chk{display:grid;grid-template-columns:1fr 300px;gap:clamp(2rem,6vw,5rem);align-items:center}
+.fx-chk label{display:flex;gap:1.1rem;align-items:flex-start;padding:1.15rem 0;border-bottom:1px solid var(--fx-line);cursor:pointer;font-size:.98rem;line-height:1.55;transition:opacity .3s}
+.fx-chk label:has(input:checked){opacity:.55}
+.fx-chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:1px solid var(--fx-a);flex:0 0 24px;display:grid;place-items:center;margin:1px 0 0;cursor:pointer;transition:background .3s;border-radius:var(--fx-r,0)}
+.fx-chk input:checked{background:var(--fx-a)}
+.fx-chk input:checked::after{content:"✓";color:#fff;font-size:.8rem}
+.fx-ring{text-align:center}
+.fx-ring .rw{position:relative;width:220px;height:220px;margin:0 auto 1.4rem}
+.fx-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.fx-ring circle{fill:none;stroke-width:3}.fx-ring circle.bg{stroke:var(--fx-line)}.fx-ring circle.v{stroke:var(--fx-a);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.1,1)}
+.fx-ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fx-serif);font-weight:400;font-size:3rem}
+.fx-ring p{font-size:.85rem;opacity:.75;margin:0 0 1.2rem;min-height:2.6em}
+.fx-ring .fx-btn{opacity:.35;pointer-events:none;transition:opacity .4s}.fx-chk.done .fx-ring .fx-btn{opacity:1;pointer-events:auto}
+.fx-team{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.fx-team article{position:relative;border-radius:var(--fx-r,0);overflow:hidden;background:#fff;box-shadow:0 30px 60px -45px rgba(0,0,0,.4)}
+.fx-team .ph{aspect-ratio:4/4.4;overflow:hidden}
+.fx-team img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s cubic-bezier(.2,.7,.1,1)}
+.fx-team article:hover img{transform:scale(1.06)}
+.fx-team .tx{padding:1.4rem 1.5rem 1.6rem}
+.fx-team h3{font-family:var(--fx-serif);font-weight:500;font-size:1.2rem;margin:0 0 .3rem;color:var(--fx-ink)}
+.fx-team small{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--fx-a);font-weight:600;margin-bottom:.8rem}
+.fx-team p{font-size:.86rem;line-height:1.65;color:var(--fx-muted);margin:0}
+.fx-team .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}.fx-team .tags span{font-size:.68rem;padding:.35rem .7rem;border-radius:99px;background:var(--fx-soft);color:var(--fx-a);font-weight:600}
+.fx-chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.fx-chips button{padding:.7rem 1.2rem;border-radius:99px;border:1px solid var(--fx-line);background:transparent;font:inherit;font-size:.78rem;font-weight:500;cursor:pointer;color:inherit;transition:background .3s,color .3s,border-color .3s}
+.fx-chips button:hover{border-color:var(--fx-a)}
+.fx-chips button.on{background:var(--fx-dark);color:#fff;border-color:var(--fx-dark)}
+.fx-ig{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,21vw,290px);grid-auto-flow:dense;gap:12px}
+.fx-ig figure{margin:0;position:relative;overflow:hidden;border-radius:var(--fx-r,0);cursor:zoom-in;animation:fxPop .7s cubic-bezier(.2,.7,.1,1) both}
+.fx-ig figure.tall{grid-row:span 2}.fx-ig figure.hide{display:none}
+@keyframes fxPop{from{opacity:0;transform:scale(.94)}}
+.fx-ig img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.fx-ig figure:hover img{transform:scale(1.07)}
+.fx-ig figcaption{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:.5rem;padding:1.1rem;background:linear-gradient(transparent 45%,rgba(0,0,0,.66));color:#fff;font-size:.8rem;font-weight:500;opacity:0;transition:opacity .45s}
+.fx-ig figure:hover figcaption{opacity:1}
+.fx-np{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.fx-np-stage{--nail:#e8c4b8;position:relative;aspect-ratio:5/4.2;border-radius:var(--fx-r,0);overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#fff 0%,var(--fx-alt) 70%);display:grid;place-items:end center;box-shadow:0 40px 80px -55px rgba(0,0,0,.5)}
+.fx-np-stage svg{width:78%;display:block}
+.fx-np-stage .nail{fill:var(--nail);transition:fill .7s cubic-bezier(.2,.7,.1,1)}
+.fx-np-stage .gl{fill:#fff;opacity:.42;transition:opacity .5s}
+.fx-np-stage .chr{opacity:0;transition:opacity .6s}
+.fx-np-stage[data-f=mat] .gl{opacity:0}.fx-np-stage[data-f=chrom] .chr{opacity:.8}.fx-np-stage[data-f=chrom] .gl{opacity:.6}
+.fx-np-label{position:absolute;left:1.3rem;top:1.2rem;padding:.6rem 1rem;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-radius:99px;font-size:.75rem;font-weight:600;color:var(--fx-ink)}
+.fx-np-label span{color:var(--fx-a);font-weight:500;margin-left:.4rem}
+.fx-np-sw{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin:2rem 0 1.4rem;max-width:330px}
+.fx-np-sw button{aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--fx-line),0 10px 20px -12px rgba(0,0,0,.4);cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.1,1),box-shadow .35s}
+.fx-np-sw button:hover{transform:scale(1.08)}
+.fx-np-sw button.on{box-shadow:0 0 0 2px var(--fx-a),0 12px 24px -12px rgba(0,0,0,.5);transform:scale(1.1)}
+.fx-np-f{display:flex;gap:.5rem;margin-bottom:2rem}
+.fx-np-name{font-family:var(--fx-serif);font-size:1.6rem;margin:0}.fx-np-code{font-size:.78rem;opacity:.65;margin:.2rem 0 0}
+@media (max-width:900px){.fx-split2,.fx-np,.fx-chk{grid-template-columns:1fr}.fx-team{grid-template-columns:1fr 1fr}.fx-ig{grid-template-columns:repeat(2,1fr);grid-auto-rows:46vw}.fx-tl-step{padding-left:80px}.fx-par{min-height:60vh}}
+@media (max-width:600px){.fx-team{grid-template-columns:1fr}.fx-float{right:.8rem;bottom:.8rem;padding:.9rem 1.15rem}.fx-gal figure{width:78vw;height:96vw}.fx-gal figure:nth-child(3n+2){height:78vw}.fx-stats{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.fx-js [data-fx],.fx-js .fx-hs,.fx-js .fx-split .fx-w>span{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}.fx-js [data-fx=img]>img{transform:none!important}.fx-pre{display:none!important}.fx-marq-t{animation:none!important}html{scroll-behavior:auto}}
+
+/* fx-telfix */@media (max-width:640px){header a[href^="tel:"]:not([class*="btn"]){display:none!important}}
+.fx-ba .bw{position:absolute;inset:0;filter:none}
+:root{--fx-a:#9b646d;--fx-a2:#d6a7ae;--fx-dark:#23191b;--fx-light:#faf6f2;--fx-alt:#f2e8e0;--fx-ink:#23191b;--fx-muted:#6e5f61;--fx-line:rgba(35,25,27,.12);--fx-soft:rgba(155,100,109,.12);--fx-serif:"Cormorant Garamond",Georgia,serif;--fx-hw:500;--fx-r:20px;--fx-mq:#23191b;--fx-mqs:italic}
+.fx-h2{font-size:clamp(2.3rem,4.2vw,3.5rem)}.fx-ig{grid-auto-rows:auto}.fx-ig figure{border-radius:16px;aspect-ratio:1/1}.fx-sec.dk .fx-kick{color:#d6a7ae}.fx-steril{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.3rem;border:1px solid rgba(255,255,255,.16);border-radius:16px;font-size:.8rem}.fx-steril b{color:#d6a7ae;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}.fx-steril span{opacity:.75}.fx-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}.fx-steps article{position:relative;padding:2rem 1.6rem 1.8rem;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.03);overflow:hidden;transition:background .5s,border-color .5s,transform .5s}.fx-steps article:hover{background:rgba(155,100,109,.16);border-color:rgba(214,167,174,.45)}.fx-steps .n{display:block;font-family:"Cormorant Garamond",serif;font-size:3.4rem;line-height:1;color:#d6a7ae;font-style:italic;margin-bottom:1.4rem}.fx-steps h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.55rem;margin:0 0 .7rem}.fx-steps p{font-size:.86rem;line-height:1.7;opacity:.72;margin:0 0 1.4rem}.fx-steps small{display:inline-block;padding:.4rem .8rem;border-radius:99px;background:rgba(255,255,255,.08);font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}.fx-steps i{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#9b646d,#d6a7ae);transition:width 1.2s cubic-bezier(.2,.7,.1,1) .3s}.fx-steps article.fx-in i{width:100%}@media(max-width:900px){.fx-steps{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fx-steps{grid-template-columns:1fr}}</style><meta name="description" content="VELVET ATELIER — manicure, stylizacja rzęs i akademia szkoleń w Poznaniu. Projekt pokazowy strony od WebReal: kalkulator wizyty, portfolio stylizacji i rezerwacja."><link rel="canonical" href="https://webreal.pl/demos/paznokcie/"><meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:url" content="https://webreal.pl/demos/paznokcie/"><meta property="og:title" content="VELVET ATELIER · Manicure, Rzęsy &amp; Akademia — Poznań"><meta property="og:description" content="VELVET ATELIER — manicure, stylizacja rzęs i akademia szkoleń w Poznaniu. Projekt pokazowy strony od WebReal: kalkulator wizyty, portfolio stylizacji i rezerwacja."><meta name="theme-color" content="#23191b"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%2323191b'%2F%3E%3Ctext%20x%3D'32'%20y%3D'44'%20font-family%3D'Georgia%2Cserif'%20font-size%3D'34'%20text-anchor%3D'middle'%20fill%3D'%239b646d'%3EV%3C%2Ftext%3E%3C%2Fsvg%3E"></head>
+<body><div class="fx-pre" aria-hidden="true"><b><span style="animation-delay:0.00s">V</span><span style="animation-delay:0.05s">E</span><span style="animation-delay:0.10s">L</span><span style="animation-delay:0.15s">V</span><span style="animation-delay:0.20s">E</span><span style="animation-delay:0.25s">T</span></b><i></i><small>Atelier · Poznań Jeżyce</small></div><div class="fx-progress" aria-hidden="true"></div>
   <a href="../../index.html#realizacje" class="back-pill" id="backPill" style="display:none;">← Wróć do WebReal</a>
 
   <!-- Top Parisian Header with Salon / Academy Switcher -->
@@ -472,14 +642,14 @@
 
         <div class="mag-collage">
           <div class="mag-photo-main">
-            <img src="img/nails-almond-hero.jpg" alt="Przedłużane paznokcie migdałowe z babyboomerem i złotkiem — VELVET ATELIER Poznań" />
+            <img src="img/nails-almond-hero.jpg" alt="Przedłużane paznokcie migdałowe z babyboomerem i złotkiem — VELVET ATELIER Poznań">
             <span class="mag-photo-tag">French &amp; Migdał M</span>
           </div>
 
           <div class="mag-center-card">
             <div>
               <span class="kicker" style="color:#e6c2c8;">Nails &amp; Lashes · Poznań</span>
-              <h1>Perfekcyjny manicure i <em>spojrzenie</em> z charakterem.</h1>
+              <h1 class="fx-split"><span class="fx-w"><span style="--fx-d:0.100s">Perfekcyjny</span></span> <span class="fx-w"><span style="--fx-d:0.175s">manicure</span></span> <span class="fx-w"><span style="--fx-d:0.250s">i</span></span> <em><span class="fx-w"><span style="--fx-d:0.325s">spojrzenie</span></span></em> <span class="fx-w"><span style="--fx-d:0.400s">z</span></span> <span class="fx-w"><span style="--fx-d:0.475s">charakterem.</span></span></h1>
               <p>
                 Kameralne atelier na Jeżycach. Sterylizacja medyczna (autoklaw klasy B), precyzyjne przedłużanie w 3 długościach oraz lekkie, trwałe stylizacje rzęs.
               </p>
@@ -498,8 +668,8 @@
           </div>
 
           <div class="mag-right-col">
-            <div class="mag-photo-side">
-              <img src="img/beauty-atelier.jpg" alt="Wnętrze Velvet Atelier Poznań" />
+            <div class="mag-photo-side fx-hz" data-fx="img">
+              <img src="https://images.pexels.com/photos/21412169/pexels-photo-21412169.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Przedłużone rzęsy po stylizacji w Velvet Atelier Poznań" srcset="https://images.pexels.com/photos/21412169/pexels-photo-21412169.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w, https://images.pexels.com/photos/21412169/pexels-photo-21412169.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000 1000w, https://images.pexels.com/photos/21412169/pexels-photo-21412169.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600 1600w" sizes="(max-width:900px) 100vw, 30vw">
             </div>
             <div class="mag-duo-card">
               <span>Wizyta DUO · Oszczędzasz czas</span>
@@ -516,14 +686,14 @@
     <section class="section section-blush" id="kalkulator">
       <div class="container">
         <div class="sec-head">
-          <span class="kicker">Kreator wizyty</span>
-          <h2 class="sec-title">Dobierz stylizację paznokci i <em>rzęs</em></h2>
-          <p class="sec-sub">Zaznacz wybrane usługi — od razu zobaczysz łączną cenę oraz dokładny czas, jaki zarezerwować w kalendarzu.</p>
+          <span class="kicker" data-fx="">Kreator wizyty</span>
+          <h2 class="sec-title" data-fx="" style="--fx-d: 0.085s;">Dobierz stylizację paznokci i <em>rzęs</em></h2>
+          <p class="sec-sub" data-fx="" style="--fx-d: 0.170s;">Zaznacz wybrane usługi — od razu zobaczysz łączną cenę oraz dokładny czas, jaki zarezerwować w kalendarzu.</p>
         </div>
 
         <div class="calc-grid">
           <div class="calc-panel">
-            <div class="cp-block">
+            <div class="cp-block" data-fx="">
               <h4>1. Manicure i przedłużanie paznokci (3 długości · kliknij ponownie, aby odznaczyć)</h4>
               <div class="opt-grid" id="nailOpts">
                 <button type="button" class="opt-pill active" data-price="120" data-min="60" data-name="Manicure Hybrydowy">
@@ -553,7 +723,7 @@
               </div>
             </div>
 
-            <div class="cp-block">
+            <div class="cp-block" data-fx="" style="--fx-d: 0.085s;">
               <h4>2. Stylizacja rzęs i brwi (opcjonalnie · kliknij ponownie, aby odznaczyć)</h4>
               <div class="opt-grid" id="lashOpts">
                 <button type="button" class="opt-pill active" data-price="180" data-min="60" data-name="Lifting i laminacja rzęs">
@@ -577,14 +747,14 @@
               </div>
             </div>
 
-            <div class="cp-block">
+            <div class="cp-block" data-fx="" style="--fx-d: 0.170s;">
               <h4>3. Zdobienia paznokci i dodatki</h4>
               <div class="addon-chips">
-                <label class="a-chip"><input type="checkbox" class="v-add" value="10" data-min="10" data-label="Babyboomer" /> Babyboomer (+10 zł)</label>
-                <label class="a-chip"><input type="checkbox" class="v-add" value="20" data-min="15" data-label="French klasyczny" /> French (+20 zł)</label>
-                <label class="a-chip"><input type="checkbox" class="v-add" value="15" data-min="10" data-label="Pyłek Chrom / Glazed" /> Chrom / Glazed (+15 zł)</label>
-                <label class="a-chip"><input type="checkbox" class="v-add" value="25" data-min="15" data-label="Zdobienie ręczne" /> Zdobienie ręczne (+25 zł)</label>
-                <label class="a-chip"><input type="checkbox" class="v-add" value="20" data-min="15" data-label="Ściągnięcie po innym salonie" /> Ściągnięcie po innym salonie (+20 zł)</label>
+                <label class="a-chip"><input type="checkbox" class="v-add" value="10" data-min="10" data-label="Babyboomer"> Babyboomer (+10 zł)</label>
+                <label class="a-chip"><input type="checkbox" class="v-add" value="20" data-min="15" data-label="French klasyczny"> French (+20 zł)</label>
+                <label class="a-chip"><input type="checkbox" class="v-add" value="15" data-min="10" data-label="Pyłek Chrom / Glazed"> Chrom / Glazed (+15 zł)</label>
+                <label class="a-chip"><input type="checkbox" class="v-add" value="25" data-min="15" data-label="Zdobienie ręczne"> Zdobienie ręczne (+25 zł)</label>
+                <label class="a-chip"><input type="checkbox" class="v-add" value="20" data-min="15" data-label="Ściągnięcie po innym salonie"> Ściągnięcie po innym salonie (+20 zł)</label>
               </div>
             </div>
           </div>
@@ -603,7 +773,7 @@
           </aside>
         </div>
       </div>
-    </section>
+    </section><section class="fx-sec dk" id="rytual"><div class="container"><div class="fx-head "><div data-fx=""><span class="fx-kick">Rytuał wizyty</span><h2 class="fx-h2">Jak wygląda wizyta <em>w Velvet Atelier</em></h2><p class="fx-sub">Każda stylizacja przechodzi te same cztery kroki — dlatego trzyma się nawet 4 tygodnie.</p></div><div class="fx-steril" data-fx="" style="--fx-d: 0.085s;"><b>Autoklaw klasy B</b><span>Pakiet narzędzi otwieramy przy Tobie</span></div></div><div class="fx-steps"><article data-fx=""><span class="n">01</span><h3>Konsultacja i dobór</h3><p>Omawiamy kształt, długość i kolor. Pokazujemy próbki na żywo — bez zgadywania z katalogu.</p><small>5 min</small><i></i></article><article data-fx="" style="--fx-d: 0.085s;"><span class="n">02</span><h3>Przygotowanie płytki</h3><p>Pielęgnacja skórek frezarką i manualnie, matowienie i odtłuszczenie płytki pod idealną przyczepność.</p><small>20 min</small><i></i></article><article data-fx="" style="--fx-d: 0.170s;"><span class="n">03</span><h3>Stylizacja</h3><p>Hybryda, żel lub przedłużanie — budujemy strukturę, która nie łamie się i nie odpryskuje po tygodniu.</p><small>40–90 min</small><i></i></article><article data-fx="" style="--fx-d: 0.255s;"><span class="n">04</span><h3>Finał i pielęgnacja</h3><p>Olejek do skórek, krem do dłoni i zalecenia domowe. Termin uzupełnienia rezerwujesz od razu.</p><small>5 min</small><i></i></article></div></div></section><section class="fx-sec alt" id="portfolio-stylizacji"><div class="container fx-ig-wrap"><div class="fx-head "><div data-fx=""><span class="fx-kick">Portfolio atelier</span><h2 class="fx-h2">Efekty naszej pracy, <em>bez filtrów</em></h2><p class="fx-sub">Paznokcie i rzęsy wykonane w atelier. Wybierz kategorię i kliknij zdjęcie, by zobaczyć je w pełnej rozdzielczości.</p></div><div class="fx-chips" data-fx="" style="--fx-d: 0.085s;"><button type="button" class="on" data-c="all">Wszystkie</button><button type="button" data-c="nude">Nude &amp; French</button><button type="button" data-c="art">Nail art</button><button type="button" data-c="lash">Rzęsy</button></div></div><div class="fx-ig" data-lb=""><figure data-c="nude" data-full="https://images.unsplash.com/photo-1610992015762-45dca7fa3a85?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"><img src="https://images.unsplash.com/photo-1610992015762-45dca7fa3a85?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Mleczny nude" loading="lazy"><figcaption><span>Mleczny nude</span><span>♡ 412</span></figcaption></figure><figure data-c="art" data-full="https://images.unsplash.com/photo-1777287216954-2b4b22bb6bf2?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"><img src="https://images.unsplash.com/photo-1777287216954-2b4b22bb6bf2?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Srebrne zdobienia 3D" loading="lazy"><figcaption><span>Srebrne zdobienia 3D</span><span>♡ 386</span></figcaption></figure><figure data-c="lash" data-full="https://images.unsplash.com/photo-1683719312734-e31de63957ab?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"><img src="https://images.unsplash.com/photo-1683719312734-e31de63957ab?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Mega Volume" loading="lazy"><figcaption><span>Mega Volume</span><span>♡ 528</span></figcaption></figure><figure data-c="nude" data-full="https://images.unsplash.com/photo-1517837317028-6ce34fd27c34?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"><img src="https://images.unsplash.com/photo-1517837317028-6ce34fd27c34?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Ślubny French" loading="lazy"><figcaption><span>Ślubny French</span><span>♡ 344</span></figcaption></figure><figure data-c="art" data-full="https://images.unsplash.com/photo-1735236007245-9dc6e28bbe56?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"><img src="https://images.unsplash.com/photo-1735236007245-9dc6e28bbe56?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Zimowy nail art" loading="lazy"><figcaption><span>Zimowy nail art</span><span>♡ 301</span></figcaption></figure><figure data-c="lash" data-full="https://images.pexels.com/photos/21412169/pexels-photo-21412169.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600"><img src="https://images.pexels.com/photos/21412169/pexels-photo-21412169.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Volume 3D" loading="lazy"><figcaption><span>Volume 3D</span><span>♡ 433</span></figcaption></figure><figure data-c="nude" data-full="https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"><img src="https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="French w migdale" loading="lazy"><figcaption><span>French w migdale</span><span>♡ 291</span></figcaption></figure><figure data-c="art" data-full="https://images.unsplash.com/photo-1777288390469-828f8816231c?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"><img src="https://images.unsplash.com/photo-1777288390469-828f8816231c?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Panterka w nude" loading="lazy"><figcaption><span>Panterka w nude</span><span>♡ 356</span></figcaption></figure><figure data-c="lash" data-full="https://images.pexels.com/photos/20765765/pexels-photo-20765765.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600"><img src="https://images.pexels.com/photos/20765765/pexels-photo-20765765.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Efekt Kim" loading="lazy"><figcaption><span>Efekt Kim</span><span>♡ 367</span></figcaption></figure><figure data-c="nude" data-full="https://images.unsplash.com/photo-1610992015836-7c249d75782d?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"><img src="https://images.unsplash.com/photo-1610992015836-7c249d75782d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Nude na naturalnej płytce" loading="lazy"><figcaption><span>Nude na naturalnej płytce</span><span>♡ 275</span></figcaption></figure><figure data-c="art" data-full="https://images.unsplash.com/photo-1772322586702-73125782bd99?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"><img src="https://images.unsplash.com/photo-1772322586702-73125782bd99?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Ombre w błękicie" loading="lazy"><figcaption><span>Ombre w błękicie</span><span>♡ 318</span></figcaption></figure><figure data-c="lash" data-full="https://images.pexels.com/photos/9882541/pexels-photo-9882541.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600"><img src="https://images.pexels.com/photos/9882541/pexels-photo-9882541.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Efekt Wet Look" loading="lazy"><figcaption><span>Efekt Wet Look</span><span>♡ 402</span></figcaption></figure></div></div></section>
 
     <!-- Moving Boutique Strip -->
     <div class="v-ticker" aria-hidden="true">
@@ -629,13 +799,13 @@
     <section class="section" id="ciekawostki">
       <div class="container">
         <div class="sec-head">
-          <span class="kicker">Wiedza z naszego atelier</span>
-          <h2 class="sec-title">Ciekawostki i mity o <em>paznokciach i rzęsach</em></h2>
-          <p class="sec-sub">Kliknij wybraną kartę, żeby zobaczyć odpowiedź naszych stylistek — krótko, konkretnie i bez ściemy.</p>
+          <span class="kicker" data-fx="">Wiedza z naszego atelier</span>
+          <h2 class="sec-title" data-fx="" style="--fx-d: 0.085s;">Ciekawostki i mity o <em>paznokciach i rzęsach</em></h2>
+          <p class="sec-sub" data-fx="" style="--fx-d: 0.170s;">Kliknij wybraną kartę, żeby zobaczyć odpowiedź naszych stylistek — krótko, konkretnie i bez ściemy.</p>
         </div>
 
         <div class="facts-grid">
-          <button type="button" class="fact-card open">
+          <button type="button" class="fact-card open" data-fx="">
             <div>
               <div class="fc-top"><span class="fc-badge">Mit czy fakt?</span><span class="fc-toggle">Kliknij ↻</span></div>
               <h3>Czy paznokcie muszą „oddychać” między hybrydami?</h3>
@@ -643,7 +813,7 @@
             <p class="fc-ans"><strong>MIT!</strong> Płytka paznokcia składa się z martwej keratyny i nie ma płuc — tlen dociera do macierzy z krwiobiegu. Jeśli hybryda jest dobrze położona i bezpiecznie zdejmowana frezarką, nie trzeba robić przerw.</p>
           </button>
 
-          <button type="button" class="fact-card">
+          <button type="button" class="fact-card" data-fx="" style="--fx-d: 0.085s;">
             <div>
               <div class="fc-top"><span class="fc-badge">Pielęgnacja</span><span class="fc-toggle">Kliknij ↻</span></div>
               <h3>Żel na naturalnej płytce czy zwykła hybryda — co wybrać?</h3>
@@ -651,7 +821,7 @@
             <p class="fc-ans">Jeśli Twoje paznokcie są cienkie, giętkie lub rozdwajają się przy brzegach, <strong>żel budujący</strong> da im sztywność i trwałość nawet na 4 tygodnie bez zapowietrzeń. Hybryda najlepiej sprawdza się na twardej, krótkiej płytce.</p>
           </button>
 
-          <button type="button" class="fact-card">
+          <button type="button" class="fact-card" data-fx="" style="--fx-d: 0.170s;">
             <div>
               <div class="fc-top"><span class="fc-badge">Stylizacja rzęs</span><span class="fc-toggle">Kliknij ↻</span></div>
               <h3>Czy przedłużanie rzęs niszczy naturalne włoski?</h3>
@@ -659,7 +829,7 @@
             <p class="fc-ans"><strong>NIE</strong> — pod warunkiem idealnej separacji każdej rzęsy i dobrania lekkiej grubości (0.05–0.07 mm). Naturalna rzęsa i tak wymienia się cyklicznie co 60–90 dni, więc dobrze wykonana aplikacja jest całkowicie bezpieczna.</p>
           </button>
 
-          <button type="button" class="fact-card">
+          <button type="button" class="fact-card" data-fx="" style="--fx-d: 0.255s;">
             <div>
               <div class="fc-top"><span class="fc-badge">Zdobienia</span><span class="fc-toggle">Kliknij ↻</span></div>
               <h3>Dlaczego Babyboomer wygląda dobrze nawet przy odroście?</h3>
@@ -667,7 +837,7 @@
             <p class="fc-ans">Bo zaczyna się od mlecznego, półtransparentnego różu przy skórkach, który miękko wtapia się w kolor naturalnej płytki — dzięki temu nawet po 3 tygodniach odrost jest prawie niewidoczny.</p>
           </button>
 
-          <button type="button" class="fact-card">
+          <button type="button" class="fact-card" data-fx="" style="--fx-d: 0.340s;">
             <div>
               <div class="fc-top"><span class="fc-badge">Trwałość rzęs</span><span class="fc-toggle">Kliknij ↻</span></div>
               <h3>Jak sprawić, żeby rzęsy trzymały się nawet 5 tygodni?</h3>
@@ -675,7 +845,7 @@
             <p class="fc-ans">Myj rzęsy codziennie delikatną pianką i pędzelkiem (sebum rozpuszcza klej!), unikaj tłustych płynów dwufazowych w okolicy oczu i rozczesuj je szczoteczką po osuszeniu.</p>
           </button>
 
-          <button type="button" class="fact-card">
+          <button type="button" class="fact-card" data-fx="" style="--fx-d: 0.425s;">
             <div>
               <div class="fc-top"><span class="fc-badge">Ważne!</span><span class="fc-toggle">Kliknij ↻</span></div>
               <h3>Czemu nie wolno samodzielnie zrywać hybrydy?</h3>
@@ -690,31 +860,31 @@
     <section class="section section-blush" id="opinie">
       <div class="container">
         <div class="sec-head">
-          <span class="kicker">Społeczność z Poznania</span>
-          <h2 class="sec-title">Komentarze i <em>opinie</em> klientek</h2>
-          <p class="sec-sub">Byłaś u nas na paznokciach lub rzęsach? Zostaw kilka słów — Twój komentarz od razu pojawi się poniżej.</p>
+          <span class="kicker" data-fx="">Społeczność z Poznania</span>
+          <h2 class="sec-title" data-fx="" style="--fx-d: 0.085s;">Komentarze i <em>opinie</em> klientek</h2>
+          <p class="sec-sub" data-fx="" style="--fx-d: 0.170s;">Byłaś u nas na paznokciach lub rzęsach? Zostaw kilka słów — Twój komentarz od razu pojawi się poniżej.</p>
         </div>
 
         <div class="rev-layout">
           <div class="rev-list" id="revList">
-            <article class="rev-card">
+            <article class="rev-card" data-fx="">
               <div class="rev-top"><span class="rev-stars">★★★★★</span><span class="rev-srv">Przedłużanie M + Babyboomer</span></div>
               <p>„Najrówniejszy migdał, jaki kiedykolwiek miałam w Poznaniu! Chodzę już 4. tydzień i nie ma ani jednego zapowietrzenia. Do tego pyszna kawa i mega spokojna atmosfera na Jeżycach.”</p>
               <span class="rev-author">Weronika K. · Poznań</span>
             </article>
-            <article class="rev-card">
+            <article class="rev-card" data-fx="" style="--fx-d: 0.085s;">
               <div class="rev-top"><span class="rev-stars">★★★★★</span><span class="rev-srv">Light Volume 2–3D + Hybryda</span></div>
               <p>„Uwielbiam to, że mogę zrobić paznokcie i rzęsy na jednej wizycie! Rzęsy są leciutkie jak piórko, w ogóle ich nie czuć na oku, a French wyszedł jak od linijki.”</p>
               <span class="rev-author">Natalia M. · Jeżyce</span>
             </article>
-            <article class="rev-card">
+            <article class="rev-card" data-fx="" style="--fx-d: 0.170s;">
               <div class="rev-top"><span class="rev-stars">★★★★★</span><span class="rev-srv">Lifting rzęs + Laminacja brwi</span></div>
               <p>„Bardzo naturalny efekt bez przerysowania — dokładnie o taki mi chodziło. Dziewczyny dokładnie tłumaczą jak dbać o rzęsy w domu, na pewno wrócę!”</p>
               <span class="rev-author">Aleksandra S. · Poznań</span>
             </article>
           </div>
 
-          <form class="rev-form-box" id="commentForm" novalidate>
+          <form class="rev-form-box" id="commentForm" novalidate="">
             <h3>Dodaj swój komentarz</h3>
             <div>
               <div class="v-stars" id="vStars" role="radiogroup" aria-label="Ocena">
@@ -725,17 +895,17 @@
                 <button type="button" class="v-star active" data-v="5">★</button>
               </div>
             </div>
-            <div class="bf-field">
+            <div class="bf-field" data-fx="">
               <label for="cmName">Twoje imię *</label>
-              <input type="text" id="cmName" placeholder="np. Karolina" required />
+              <input type="text" id="cmName" placeholder="np. Karolina" required="">
             </div>
-            <div class="bf-field">
+            <div class="bf-field" data-fx="" style="--fx-d: 0.085s;">
               <label for="cmSrv">Usługa (opcjonalnie)</label>
-              <input type="text" id="cmSrv" placeholder="np. Hybryda + French" />
+              <input type="text" id="cmSrv" placeholder="np. Hybryda + French">
             </div>
-            <div class="bf-field">
+            <div class="bf-field" data-fx="" style="--fx-d: 0.170s;">
               <label for="cmText">Twój komentarz *</label>
-              <textarea id="cmText" placeholder="Podziel się wrażeniami z wizyty..." required></textarea>
+              <textarea id="cmText" placeholder="Podziel się wrażeniami z wizyty..." required=""></textarea>
             </div>
             <button type="submit" class="btn btn-dark" style="width:100%;">Dodaj komentarz</button>
             <p class="bf-msg" id="cmMsg" role="status"></p>
@@ -747,28 +917,28 @@
     <!-- Booking & Atelier Photo -->
     <section class="section section-blush" id="rezerwacja-salon">
       <div class="container atelier-grid">
-        <div class="atelier-img">
-          <img src="img/beauty-atelier.jpg" alt="Atelier Manicure i Rzęs Poznań Jeżyce" />
+        <div class="atelier-img fx-hz" data-fx="img">
+          <img src="https://images.unsplash.com/photo-1777287852750-53eb2ca506e9?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Długie migdałowe paznokcie z ombre i zdobieniem — Velvet Atelier Poznań" srcset="https://images.unsplash.com/photo-1777287852750-53eb2ca506e9?auto=format&amp;fit=crop&amp;w=640&amp;q=80 640w, https://images.unsplash.com/photo-1777287852750-53eb2ca506e9?auto=format&amp;fit=crop&amp;w=1000&amp;q=80 1000w, https://images.unsplash.com/photo-1777287852750-53eb2ca506e9?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w" sizes="(max-width:900px) 100vw, 45vw" loading="lazy">
         </div>
 
-        <form class="book-form" id="salonForm" novalidate>
-          <div class="bf-field full">
+        <form class="book-form" id="salonForm" novalidate="">
+          <div class="bf-field full" data-fx="">
             <span class="kicker" style="margin-bottom:0.35rem;">Poznań · ul. Dąbrowskiego 34</span>
             <h2 class="sec-title" style="font-size:2rem;margin-bottom:0.2rem;">Zarezerwuj termin wizyty</h2>
           </div>
-          <div class="bf-field">
+          <div class="bf-field" data-fx="" style="--fx-d: 0.085s;">
             <label for="sName">Imię i nazwisko *</label>
-            <input type="text" id="sName" placeholder="np. Paulina Nowak" required />
+            <input type="text" id="sName" placeholder="np. Paulina Nowak" required="">
           </div>
-          <div class="bf-field">
+          <div class="bf-field" data-fx="" style="--fx-d: 0.170s;">
             <label for="sPhone">Telefon *</label>
-            <input type="tel" id="sPhone" placeholder="+48 500 000 000" required />
+            <input type="tel" id="sPhone" placeholder="+48 500 000 000" required="">
           </div>
-          <div class="bf-field full">
+          <div class="bf-field full" data-fx="" style="--fx-d: 0.255s;">
             <label for="sSet">Wybrany zestaw usług</label>
-            <input type="text" id="sSet" value="Manicure Hybrydowy + Lifting i laminacja rzęs (310 zł · 2h 00 min)" />
+            <input type="text" id="sSet" value="Manicure Hybrydowy + Lifting i laminacja rzęs (310 zł · 2h 00 min)">
           </div>
-          <div class="bf-field full">
+          <div class="bf-field full" data-fx="" style="--fx-d: 0.340s;">
             <button type="submit" class="btn btn-dark" style="width:100%;">Wyślij rezerwację</button>
           </div>
           <p class="bf-msg" id="salonMsg" role="status"></p>
@@ -789,8 +959,8 @@
           </p>
           <a href="#zapis-szkolenie" class="btn btn-mauve">Zapisz się na szkolenie ↓</a>
         </div>
-        <div class="acad-photo">
-          <img src="img/nails-nude.jpg" alt="Szkolenie z przedłużania paznokci w Poznaniu" />
+        <div class="acad-photo fx-hz" data-fx="img">
+          <img src="img/nails-nude.jpg" alt="Szkolenie z przedłużania paznokci w Poznaniu">
         </div>
       </div>
     </div>
@@ -798,12 +968,12 @@
     <div class="section">
       <div class="container">
         <div class="sec-head">
-          <span class="kicker">Oferta szkoleniowa 2026</span>
-          <h2 class="sec-title">Kursy z certyfikatem <em>PL / EN</em></h2>
+          <span class="kicker" data-fx="">Oferta szkoleniowa 2026</span>
+          <h2 class="sec-title" data-fx="" style="--fx-d: 0.085s;">Kursy z certyfikatem <em>PL / EN</em></h2>
         </div>
 
         <div class="courses-grid">
-          <article class="course-card">
+          <article class="course-card" data-fx="">
             <div class="c-badges"><span>1 dzień · 8h</span><span>Poziom: Podstawowy</span></div>
             <h3>Manicure Hybrydowy od Podstaw + Idealne Skórki</h3>
             <p>Kompletne wprowadzenie do pracy stylistki: dezynfekcja, bezpieczna praca frezarką, idealna linia światła i malowanie pod skórki.</p>
@@ -819,7 +989,7 @@
             </div>
           </article>
 
-          <article class="course-card">
+          <article class="course-card" data-fx="" style="--fx-d: 0.085s;">
             <div class="c-badges"><span>2 dni · 16h</span><span>Bestseller</span></div>
             <h3>Przedłużanie Paznokci Żelem na Formie</h3>
             <p>Podkładanie szablonów bez tajemnic, budowa idealnego migdała i kwadratu salonowego oraz szybkie piłowanie w 5 krokach.</p>
@@ -835,7 +1005,7 @@
             </div>
           </article>
 
-          <article class="course-card">
+          <article class="course-card" data-fx="" style="--fx-d: 0.170s;">
             <div class="c-badges"><span>1 dzień · 7h</span><span>Zdobienia</span></div>
             <h3>Zdobienia Salonowe: French, Babyboomer &amp; Princess</h3>
             <p>Szybkie, najlepiej sprzedające się zdobienia salonowe, które podnoszą wartość każdej wizyty i zachwycają klientki.</p>
@@ -847,11 +1017,11 @@
             </ul>
             <div class="course-foot">
               <span class="course-price">850 zł</span>
-              <button type="button" class="btn btn-dark btn-sm pick-course" data-course="Zdobienia: French & Babyboomer (850 zł)">Wybierz kurs</button>
+              <button type="button" class="btn btn-dark btn-sm pick-course" data-course="Zdobienia: French &amp; Babyboomer (850 zł)">Wybierz kurs</button>
             </div>
           </article>
 
-          <article class="course-card">
+          <article class="course-card" data-fx="" style="--fx-d: 0.255s;">
             <div class="c-badges"><span>2 dni · 16h</span><span>Stylizacja Rzęs</span></div>
             <h3>Stylizacja Rzęs 1:1 + Light Volume 2–3D</h3>
             <p>Kompleksowy kurs startowy dla przyszłych stylistek rzęs — modelowanie oka, idealna kępka i praca z klejem bez podrażnień.</p>
@@ -872,24 +1042,24 @@
 
     <div class="section section-blush" id="zapis-szkolenie">
       <div class="container" style="max-width:740px;">
-        <form class="book-form" id="courseForm" novalidate>
-          <div class="bf-field full">
+        <form class="book-form" id="courseForm" novalidate="">
+          <div class="bf-field full" data-fx="">
             <span class="kicker" style="margin-bottom:0.35rem;">Zapisy · Poznań Jeżyce</span>
             <h2 class="sec-title" style="font-size:2rem;margin-bottom:0.2rem;">Zarezerwuj miejsce na szkoleniu</h2>
           </div>
-          <div class="bf-field">
+          <div class="bf-field" data-fx="" style="--fx-d: 0.085s;">
             <label for="cName">Imię i nazwisko *</label>
-            <input type="text" id="cName" placeholder="np. Klaudia Wójcik" required />
+            <input type="text" id="cName" placeholder="np. Klaudia Wójcik" required="">
           </div>
-          <div class="bf-field">
+          <div class="bf-field" data-fx="" style="--fx-d: 0.170s;">
             <label for="cPhone">Telefon *</label>
-            <input type="tel" id="cPhone" placeholder="+48 500 000 000" required />
+            <input type="tel" id="cPhone" placeholder="+48 500 000 000" required="">
           </div>
-          <div class="bf-field full">
+          <div class="bf-field full" data-fx="" style="--fx-d: 0.255s;">
             <label for="cSelected">Wybrany kurs</label>
-            <input type="text" id="cSelected" value="Przedłużanie Paznokci Żelem (1 900 zł)" />
+            <input type="text" id="cSelected" value="Przedłużanie Paznokci Żelem (1 900 zł)">
           </div>
-          <div class="bf-field full">
+          <div class="bf-field full" data-fx="" style="--fx-d: 0.340s;">
             <button type="submit" class="btn btn-mauve" style="width:100%;">Wyślij zgłoszenie na kurs</button>
           </div>
           <p class="bf-msg" id="courseMsg" role="status"></p>
@@ -1063,5 +1233,54 @@
       e.target.reset();
     });
   </script>
-</body>
-</html>
+
+
+<a class="fx-float" href="#rezerwacja-salon"><i></i>Umów wizytę</a><div class="fx-lb" role="dialog" aria-label="Podgląd zdjęcia"><button type="button" class="x" aria-label="Zamknij">×</button><button type="button" class="p" aria-label="Poprzednie">←</button><img alt=""><button type="button" class="n" aria-label="Następne">→</button><p></p></div><script>window.FXC={"tilt":[".rev-card",".course-card",".fact-card",".fx-steps article"],"floatHide":"#rezerwacja-salon, #kalkulator, footer"};</script><script>(function FX(){
+var d=document,de=d.documentElement,C=window.FXC||{},rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function $$(s,r){try{return [].slice.call((r||d).querySelectorAll(s))}catch(e){return []}}
+var started=false,q=[];
+function fmtN(el,v){var m=el.__m,s=v.toFixed(m.dec);if(m.dec)s=s.replace('.',m.sep);if(m.grp){var p=s.split(m.sep);p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');s=p.join(m.sep)}return m.pre+s+m.suf}
+$$('[data-count]').forEach(function(el){if(rm)return;var t=el.textContent,m=t.match(/^(\s*\D*?)(\d[\d\s ]*(?:[.,]\d+)?)([\s\S]*)$/);if(!m)return;var raw=m[2].replace(/[\s ]/g,''),tr=m[2].match(/[\s ]+$/);el.__m={pre:m[1],suf:(tr?tr[0]:'')+m[3],dec:(raw.split(/[.,]/)[1]||'').length,sep:raw.indexOf(',')>-1?',':'.',grp:/\d[\s ]\d/.test(m[2]),val:parseFloat(raw.replace(',','.')),t:t};if(!isFinite(el.__m.val))return;el.textContent=fmtN(el,0);el.__fxin=function(){var t0=0;function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1800),e=1-Math.pow(1-k,4);el.textContent=k<1?fmtN(el,el.__m.val*e):el.__m.t;if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)}});
+function inview(el){el.classList.add('fx-in');var dl=parseFloat(getComputedStyle(el).transitionDelay)||0;setTimeout(function(){el.classList.add('fx-done')},1500+dl*1000);if(el.__fxin){var f=el.__fxin;el.__fxin=null;f()}}
+function addIn(el){if(started)inview(el);else q.push(el)}
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);addIn(e.target)}})},{rootMargin:'0px 0px -3% 0px',threshold:0.06}):null;
+$$('.fx-ba').forEach(function(b){var dn=false;function set(x){var r=b.getBoundingClientRect();b.style.setProperty('--p',Math.max(2,Math.min(98,(x-r.left)/r.width*100))+'%')}
+b.addEventListener('pointerdown',function(e){dn=true;b.__u=true;set(e.clientX);try{b.setPointerCapture(e.pointerId)}catch(_){}});
+b.addEventListener('pointermove',function(e){if(dn)set(e.clientX)});
+['pointerup','pointercancel','lostpointercapture'].forEach(function(t){b.addEventListener(t,function(){dn=false})});
+var rg=b.querySelector('input');if(rg)rg.addEventListener('input',function(){b.__u=true;b.style.setProperty('--p',rg.value+'%')});
+if(!b.hasAttribute('data-fx'))b.setAttribute('data-fx','n');b.__fxin=function(){if(rm)return;var t0=0;function an(ts){if(b.__u)return;if(!t0)t0=ts;var k=(ts-t0)/3400;if(k>=1){b.style.setProperty('--p','50%');return}b.style.setProperty('--p',(50-Math.sin(k*Math.PI*2)*32)+'%');requestAnimationFrame(an)}setTimeout(function(){requestAnimationFrame(an)},500)}});
+$$('.fx-gal-wrap').forEach(function(w){var g=w.querySelector('.fx-gal'),bar=w.querySelector('.fx-gal-bar i'),c=w.querySelector('.container');
+function pad(){if(!c)return;var cs=getComputedStyle(c),l=c.getBoundingClientRect().left+parseFloat(cs.paddingLeft);g.style.paddingLeft=g.style.paddingRight=Math.max(16,l)+'px';g.style.scrollPaddingLeft=Math.max(16,l)+'px'}
+function upd(){var m=g.scrollWidth-g.clientWidth,vis=g.clientWidth/g.scrollWidth;if(bar){bar.style.width=(vis*100)+'%';bar.style.left=((m>0?g.scrollLeft/m:0)*(100-vis*100))+'%'}}
+pad();upd();addEventListener('resize',function(){pad();upd()});g.addEventListener('scroll',upd,{passive:true});
+function step(dir){var f=g.querySelector('figure');g.scrollBy({left:dir*((f?f.offsetWidth:320)+18)*2,behavior:'smooth'})}
+$$('[data-g]',w).forEach(function(b){b.addEventListener('click',function(){step(b.getAttribute('data-g')==='n'?1:-1)})});
+if(fine){var dn=false,sx=0,sl=0;w.__mv=false;g.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;dn=true;w.__mv=false;sx=e.clientX;sl=g.scrollLeft});addEventListener('pointermove',function(e){if(!dn)return;var dx=e.clientX-sx;if(Math.abs(dx)>6){w.__mv=true;g.classList.add('drag')}if(w.__mv)g.scrollLeft=sl-dx});addEventListener('pointerup',function(){if(!dn)return;dn=false;g.classList.remove('drag');setTimeout(function(){w.__mv=false},30)})}});
+var lb=d.querySelector('.fx-lb');if(lb){var li=lb.querySelector('img'),lc=lb.querySelector('p'),list=[],idx=0;
+function show(i){if(!list.length)return;idx=(i+list.length)%list.length;var f=list[idx],im=f.querySelector('img');li.src=f.getAttribute('data-full')||im.currentSrc||im.src;li.alt=im.alt;lc.textContent=((f.querySelector('figcaption')||{}).textContent||'').replace(/♡.*$/,'').trim()+'  ·  '+(idx+1)+' / '+list.length}
+function close(){lb.classList.remove('on');de.style.overflow=''}
+d.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('[data-lb] figure');if(!f)return;var w=f.closest('[data-lb]');if(w.__mv)return;list=$$('figure',w).filter(function(x){return x.offsetParent!==null});show(list.indexOf(f));lb.classList.add('on');de.style.overflow='hidden'});
+lb.addEventListener('click',function(e){if(e.target===li)return;var b=e.target.closest('button');if(b&&b.classList.contains('p'))show(idx-1);else if(b&&b.classList.contains('n'))show(idx+1);else close()});
+d.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)})}
+$$('.fx-ts').forEach(function(t){var it=$$('.fx-ts-item',t),dots=t.querySelector('.fx-ts-dots'),i=0,tm;if(!it.length||!dots)return;it.forEach(function(_,k){var b=d.createElement('button');b.type='button';b.setAttribute('aria-label','Opinia '+(k+1));b.addEventListener('click',function(){go(k)});dots.appendChild(b)});var db=$$('button',dots);
+function go(k){i=(k+it.length)%it.length;it.forEach(function(x,j){x.classList.toggle('on',j===i)});db.forEach(function(x,j){x.classList.remove('on');if(j===i){void x.offsetWidth;x.classList.add('on')}});clearTimeout(tm);if(!rm)tm=setTimeout(function(){go(i+1)},6500)}go(0)});
+$$('.fx-chk').forEach(function(c){var ins=$$('input',c),ring=c.querySelector('circle.v'),lab=c.querySelector('.fx-ring b'),msg=c.querySelector('.fx-ring p'),L=2*Math.PI*54,m0=msg?msg.textContent:'';if(ring){ring.style.strokeDasharray=L;ring.style.strokeDashoffset=L}
+function u(){var n=ins.filter(function(x){return x.checked}).length,k=ins.length?n/ins.length:0;if(ring)ring.style.strokeDashoffset=L*(1-k);if(lab)lab.textContent=Math.round(k*100)+'%';c.classList.toggle('done',k===1);if(msg)msg.textContent=k===1?(msg.getAttribute('data-done')||m0):m0}ins.forEach(function(x){x.addEventListener('change',u)});u()});
+$$('.fx-np').forEach(function(n){var st=n.querySelector('.fx-np-stage'),nm=$$('.fx-np-name, .fx-np-label b',n),cd=n.querySelector('.fx-np-code'),lc=n.querySelector('.fx-np-label span'),bs=$$('.fx-np-sw button',n),fs=$$('.fx-np-f button',n);
+bs.forEach(function(b){b.style.background=b.getAttribute('data-c');b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x===b)});st.style.setProperty('--nail',b.getAttribute('data-c'));nm.forEach(function(x){x.textContent=b.getAttribute('data-n')});if(cd)cd.textContent=b.getAttribute('data-d')||'';if(lc)lc.textContent=b.getAttribute('data-k')||''})});
+fs.forEach(function(b){b.addEventListener('click',function(){fs.forEach(function(x){x.classList.toggle('on',x===b)});st.setAttribute('data-f',b.getAttribute('data-f'))})});if(bs[0])bs[0].click()});
+$$('.fx-ig-wrap').forEach(function(w){var bs=$$('.fx-chips button',w),fs=$$('.fx-ig figure',w);bs.forEach(function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-c');bs.forEach(function(x){x.classList.toggle('on',x===b)});fs.forEach(function(f){f.classList.toggle('hide',!(c==='all'||(' '+f.getAttribute('data-c')+' ').indexOf(' '+c+' ')>-1))})})})});
+if(fine&&!rm)(C.tilt||[]).forEach(function(s){$$(s).forEach(function(el){el.classList.add('fx-tilt');el.addEventListener('mousemove',function(e){if(el.hasAttribute('data-fx')&&!el.classList.contains('fx-done'))return;var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(1000px) rotateX('+(-y*5).toFixed(2)+'deg) rotateY('+(x*6).toFixed(2)+'deg) translateY(-5px)'});el.addEventListener('mouseleave',function(){el.style.transform=''})})});
+var bar=d.querySelector('.fx-progress'),hdr=d.querySelector('header'),pars=$$('.fx-par'),flt=d.querySelector('.fx-float'),fh=C.floatHide?$$(C.floatHide):[],tls=$$('.fx-tl'),tk=false;
+function onS(){tk=false;var y=scrollY||de.scrollTop,H=de.scrollHeight-innerHeight;if(bar)bar.style.transform='scaleX('+(H>0?Math.min(1,y/H):0)+')';if(hdr)hdr.classList.toggle('fx-scrolled',y>24);
+if(!rm)pars.forEach(function(p){var r=p.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;var k=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight)),im=p.querySelector(':scope>img');if(im)im.style.transform='translate3d(0,'+(k*-9).toFixed(2)+'%,0)'});
+if(flt){var hide=fh.some(function(t){var tr=t.getBoundingClientRect();return tr.top<innerHeight*.9&&tr.bottom>80});flt.classList.toggle('on',y>innerHeight*.85&&!hide&&(H-y)>260)}
+tls.forEach(function(t){var r=t.getBoundingClientRect(),f=t.querySelector('.fx-tl-fill');if(f)f.style.height=(Math.max(0,Math.min(1,(innerHeight*.62-r.top)/r.height))*100)+'%'})}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});addEventListener('resize',onS);onS();
+var ft=d.querySelector('footer');if(ft&&d.querySelector('.back-pill')){ft.style.paddingBottom=((parseFloat(getComputedStyle(ft).paddingBottom)||0)+70)+'px'}
+function heroGo(){if(started)return;started=true;de.classList.add('fx-h-in');q.forEach(inview);q=[]}
+var pre=d.querySelector('.fx-pre');
+if(pre&&!rm&&!de.classList.contains('fx-nopre')){try{sessionStorage.setItem('fxp:'+location.pathname,'1')}catch(e){}var out=function(){if(pre.__o)return;pre.__o=1;pre.classList.add('out');setTimeout(heroGo,260);setTimeout(function(){if(pre.parentNode)pre.parentNode.removeChild(pre)},1200)};var wait=function(){setTimeout(out,Math.max(300,1750-(performance.now?performance.now():0)))};if(d.readyState==='complete')wait();else addEventListener('load',wait);setTimeout(out,3000)}else{if(pre&&pre.parentNode)pre.parentNode.removeChild(pre);setTimeout(heroGo,40)}
+$$('[data-fx], [data-count]').forEach(function(el){if(io)io.observe(el);else inview(el)});
+})();</script></body></html>
