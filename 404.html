@@ -1,29 +1,106 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nie znaleziono strony (404) | WebReal</title>
-  <meta name="robots" content="noindex, follow" />
-  <meta name="theme-color" content="#071314" />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="stylesheet" href="/styles.css" />
-  <style>
-    .err-wrap { min-height: 100vh; display: grid; place-items: center; padding: 2rem; text-align: center; }
-    .err-card { max-width: 520px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 3rem 2rem; }
-    .err-code { font-family: "Playfair Display", Georgia, serif; font-size: 4.5rem; line-height: 1; color: var(--accent); margin-bottom: 0.75rem; }
-    .err-card h1 { font-size: 1.5rem; margin-bottom: 0.75rem; color: var(--text); }
-    .err-card p { color: var(--muted); margin-bottom: 2rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nie znaleziono strony (404) | WebReal</title>
+<meta name="description" content="Ta strona nie istnieje. Wróć na webreal.pl i zobacz projekty stron internetowych WebReal.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#2546F5">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%232546F5'%2F%3E%3Cpath%20d%3D'M30%2046H18a6%206%200%200%201-6-6V22a6%206%200%200%201%206-6h28a6%206%200%200%201%206%206v8'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-width%3D'4'%20stroke-linecap%3D'round'%2F%3E%3Cpath%20d%3D'M12%2026h40'%20stroke%3D'%23fff'%20stroke-width%3D'3.5'%2F%3E%3Cpath%20d%3D'M35%2033l17%207-8%203-3%208z'%20fill%3D'%23FF6B4A'%2F%3E%3C%2Fsvg%3E">
+<link rel="alternate icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cobalt:#2546F5;--cobalt-d:#1A33C4;--lilac:#ECEEFF;--coral:#FF6B4A;--ink:#12131A;--muted:#5A5D6E;--line:#E3E5EF;--soft:#F6F7FB}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(900px 500px at 85% -10%,#DCE2FF 0%,transparent 60%),var(--lilac);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif}
+a{color:inherit}
+header{width:100%;max-width:1240px;margin:0 auto;padding:22px max(5vw,18px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px "Space Grotesk",sans-serif;text-decoration:none;letter-spacing:-.03em}
+.logo i{width:36px;height:36px;border-radius:9px;border:1.8px solid var(--cobalt);color:var(--cobalt);display:grid;place-items:center;font-style:normal;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+.logo:hover i{transform:rotate(-8deg) scale(1.06);box-shadow:4px 4px 0 var(--coral)}
+.logo strong{color:var(--cobalt)}.logo .dot{color:var(--coral)}
+.top-link{font-weight:600;font-size:15px;color:var(--cobalt);text-decoration:none}
+.top-link:hover{color:var(--coral)}
+main{flex:1;display:grid;place-items:center;padding:8px max(5vw,18px) 48px}
+.win{position:relative;width:100%;max-width:880px;background:#fff;border:3px solid var(--cobalt);border-radius:28px;box-shadow:0 40px 80px -40px rgba(37,70,245,.55);overflow:hidden;animation:rise .9s cubic-bezier(.22,1,.36,1) both}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:3px solid var(--cobalt)}
+.dots{display:flex;gap:8px}.dots span{width:12px;height:12px;border-radius:50%;background:var(--coral)}.dots span:nth-child(2){opacity:.55}.dots span:nth-child(3){background:var(--line)}
+.url{flex:1;max-width:420px;margin:0 auto;display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url b{color:var(--ink);font-weight:600}
+.body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,48px);align-items:center;padding:clamp(28px,5vw,56px)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--cobalt);background:var(--lilac);padding:7px 14px;border-radius:99px;margin-bottom:18px}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral)}
+h1{margin:0;font:700 clamp(34px,5vw,56px)/1.04 "Space Grotesk",sans-serif;letter-spacing:-.035em}
+h1 em{font-style:normal;color:var(--cobalt);white-space:nowrap}
+.lead{margin:18px 0 30px;color:var(--muted);font-size:clamp(16px,1.6vw,18px);max-width:460px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;text-decoration:none;border:2px solid transparent;font:600 16px Inter,sans-serif;transition:transform .2s,background .2s,border-color .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn-p{background:var(--cobalt);color:#fff;box-shadow:0 10px 30px -10px rgba(37,70,245,.6)}
+.btn-p:hover{background:var(--cobalt-d)}
+.btn-o{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-o:hover{border-color:var(--coral);color:var(--coral)}
+.code{position:relative;display:inline-block;justify-self:start;font:700 clamp(96px,16vw,180px)/.85 "Space Grotesk",sans-serif;letter-spacing:-.06em;color:var(--cobalt);user-select:none}
+.code span{color:var(--coral)}
+.cursor{position:absolute;right:-18px;bottom:-26px;width:58px;height:66px;animation:tap 2.6s ease-in-out infinite}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;padding:18px clamp(28px,5vw,56px) 26px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--muted)}
+.links b{color:var(--ink);font-weight:600}
+.links a{color:var(--cobalt);text-decoration:none;font-weight:500}.links a:hover{color:var(--coral)}
+footer{text-align:center;padding:0 18px 28px;font-size:14px;color:var(--muted)}
+footer a{text-decoration:none;color:var(--ink);font-weight:600}footer a:hover{color:var(--coral)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes tap{0%,100%{transform:translate(0,0)}50%{transform:translate(-8px,-8px)}}
+@media(max-width:720px){.body{grid-template-columns:1fr}.code{order:-1}.cursor{right:-14px;bottom:-16px;width:42px;height:48px}.url{display:none}.top-link{display:none}}
+@media(prefers-reduced-motion:reduce){.win,.cursor{animation:none}}
+</style>
 </head>
 <body>
-  <main class="err-wrap">
-    <div class="err-card">
-      <div class="err-code">404</div>
-      <h1>Nie znaleziono tej strony</h1>
-      <p>Wygląda na to, że adres został zmieniony lub zawiera literówkę. Wróć na stronę główną WebReal, aby zobaczyć portfolio i cennik.</p>
-      <a href="/" class="btn btn-amber">Wróć na webreal.pl →</a>
+<header>
+  <a href="https://webreal.pl/" class="logo" aria-label="WebReal, strona główna"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M11 19H5.5A2.5 2.5 0 0 1 3 16.5v-9A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="1.6"/><circle cx="5.6" cy="7" r=".9" fill="#FF6B4A"/><circle cx="8.2" cy="7" r=".9" fill="#FF6B4A" opacity=".6"/><path d="M13.5 12.2L20.5 15.2L17.2 16.5L15.9 19.8L13.5 12.2Z" fill="#FF6B4A"/></svg></i><span>Web<strong>Real</strong><b class="dot">.</b></span></a>
+  <a href="https://webreal.pl/#kontakt" class="top-link">Bezpłatna wycena</a>
+</header>
+
+<main>
+  <div class="win">
+    <div class="bar">
+      <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="url"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="10" rx="2.5" stroke="#2546F5" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="#2546F5" stroke-width="2"/></svg><b>webreal.pl</b><span id="path"></span></div>
     </div>
-  </main>
+    <div class="body">
+      <div>
+        <span class="kicker">Błąd 404</span>
+        <h1>Tej strony tu <em>nie ma</em>.</h1>
+        <p class="lead">Adres mógł się zmienić albo wkradła się literówka. Wszystko, czego szukasz, znajdziesz na stronie głównej WebReal.</p>
+        <div class="cta">
+          <a href="https://webreal.pl/" class="btn btn-p">Przejdź na webreal.pl <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="https://webreal.pl/#realizacje" class="btn btn-o">Zobacz realizacje</a>
+        </div>
+      </div>
+      <div class="code" aria-hidden="true">4<span>0</span>4
+        <svg class="cursor" viewBox="0 0 24 27" fill="none"><path d="M3 2L21 10.5L13 13L9.5 22L3 2Z" fill="#FF6B4A" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <nav class="links" aria-label="Przydatne linki">
+      <b>Może szukasz:</b>
+      <a href="https://webreal.pl/#oferta">Oferta</a>
+      <a href="https://webreal.pl/#realizacje">Portfolio</a>
+      <a href="https://webreal.pl/#cennik">Cennik</a>
+      <a href="https://webreal.pl/#faq">FAQ</a>
+      <a href="https://webreal.pl/#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <a href="https://webreal.pl/">webreal.pl</a> · <a href="tel:+48665668871">+48 665 668 871</a> · <a href="mailto:webreal.kontakt@gmail.com">webreal.kontakt@gmail.com</a>
+</footer>
+<script>
+(function(){var p=location.pathname;if(p&&p!=="/"&&p!=="/404.html"){var el=document.getElementById("path");el.textContent=p.length>32?p.slice(0,31)+"…":p;}})();
+</script>
 </body>
 </html>
