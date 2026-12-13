@@ -1,17 +1,28 @@
 {
-  "name": "WebReal — Strony Internetowe dla Firm | Aleksandra Barańska",
+  "name": "WebReal: strony internetowe dla firm | Aleksandra Barańska",
   "short_name": "WebReal",
-  "description": "Projektowanie i wdrażanie nowoczesnych stron internetowych dla firm. Indywidualny projekt, SEO pod Google, cennik i kalkulator wyceny.",
+  "description": "Projektowanie i wdrażanie stron internetowych dla firm usługowych, salonów i klinik. Projekt od zera, SEO w cenie, stała cena.",
   "lang": "pl",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fbfaf7",
-  "theme_color": "#071314",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2546F5",
   "icons": [
     {
-      "src": "/icon-szmaragd.png",
-      "sizes": "180x180",
+      "src": "/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
