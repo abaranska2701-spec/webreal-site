@@ -1,28 +1,49 @@
-# WebReal — Tworzenie Stron Internetowych dla Firm (Aleksandra Barańska)
+# WebReal: projektowanie stron internetowych dla firm (Aleksandra Barańska)
 
-> WebReal to butikowe studio projektowania i wdrażania stron internetowych prowadzone przez Aleksandrę Barańską. Tworzymy szybkie, indywidualne strony WWW dla firm usługowych, salonów beauty, klinik, kancelarii, hoteli, restauracji i marek lokalnych w Trójmieście (Gdańsk, Gdynia, Sopot, Pruszcz Gdański) oraz w całej Polsce (współpraca 100% online).
+> WebReal to studio projektowania i wdrażania stron internetowych prowadzone przez Aleksandrę Barańską. Projektuję i koduję od zera szybkie, indywidualne strony WWW dla firm usługowych, salonów beauty, klinik, gabinetów stomatologicznych, kancelarii, hoteli, restauracji i marek lokalnych. Działam w Trójmieście (Gdańsk, Gdynia, Sopot, Pruszcz Gdański) i w całej Polsce online.
 
-## Oferta i Cennik
-- **Pakiet Start (1 100 zł)** — strona wizytówkowa One-Page (do 7 sekcji), indywidualny projekt, pełna responsywność, formularz kontaktowy, mapa Google, podstawowe SEO, certyfikat SSL. Czas realizacji: 5–7 dni roboczych.
-- **Pakiet Biznes (1 900 zł)** — rozbudowana strona firmowa (strona główna + do 6 dedykowanych podstron), projekt UX/UI, sekcja realizacji, opinii i FAQ, integracja Google Analytics 4 i Search Console, pomoc w redakcji tekstów, 30 dni wsparcia powdrożeniowego. Czas realizacji: 10–14 dni roboczych.
-- **Pakiet Indywidualny (wycena indywidualna)** — nielimitowana liczba podstron, interaktywne kalkulatory, filtry, wersje wielojęzyczne (PL/EN/DE), zaawansowane integracje (Booksy, Fitssey).
+## Pakiety i cennik
+- **Start: 1 500 zł.** Wizytówka One-Page dla nowych firm: strona główna do 7 sekcji, projekt graficzny w stylu marki, pełna responsywność, formularz kontaktowy, mapa Google z dojazdem, podstawowe SEO, certyfikat SSL, 100% praw do strony i plików. Realizacja: 5–7 dni roboczych.
+- **Biznes: 2 500 zł (najczęściej wybierany).** Wszystko ze Start oraz strona główna i do 6 podstron, projekt UX/UI dopasowany do branży, portfolio lub galeria, sekcja opinii i FAQ, rozbudowane SEO podstron, Google Analytics 4 i Search Console, pomoc przy tekstach, 30 dni wsparcia po publikacji. Realizacja: 10–14 dni roboczych.
+- **Indywidualny: od 4 000 zł.** Wszystko z Biznes oraz nielimitowane podstrony i moduły, kalkulatory, filtry i konfiguratory, wersje językowe PL / EN / DE, zaawansowane animacje, integracje (np. Booksy, Fitssey), priorytetowe wsparcie. Termin ustalany indywidualnie.
+- **Zestaw Biznes+: 2 890 zł.** Pakiet Biznes z interaktywnym cennikiem i kalkulatorem dla klientów.
 
-## Gwarancja WebReal
-- Stała cena ustalona przed rozpoczęciem prac — bez ukrytych abonamentów.
+## Dodatki do dowolnego pakietu
+- Interaktywny grafik lub cennik: +250 zł
+- Kalkulator dla klientów: +300 zł
+- Redakcja tekstów i SEO: +200 zł
+- Wersja językowa PL / EN: +350 zł
+- Dodatkowa podstrona: +150 zł
+
+## Co wyróżnia WebReal
+- Projekt od zera pod branżę klienta, bez gotowych szablonów.
+- Lekki kod z wynikiem 99/100 w Google PageSpeed.
+- SEO w cenie: struktura nagłówków, meta dane, dane strukturalne schema.org, SEO lokalne.
+- Stała cena ustalona przed startem, bez abonamentów i ukrytych kosztów.
+- Płatność w 2 ratach: zaliczka na start, reszta po akceptacji gotowej strony.
 - 100% praw do strony, domeny i plików po stronie klienta.
-- 30 dni bezpłatnego wsparcia po publikacji.
+- 30 dni wsparcia po publikacji.
+- Bezpośredni kontakt z osobą, która robi stronę (telefon lub WhatsApp).
 
-## Wybrane realizacje (interaktywne strony pokazowe)
-- [AURA Skin & Aesthetic — Klinika Beauty](https://webreal.pl/demos/klinika-beauty/)
-- [NORDIC DUNE — Hotel & SPA nad Bałtykiem](https://webreal.pl/demos/hotel/)
-- [adw. Marek Kowalski — Kancelaria Adwokacka](https://webreal.pl/demos/kancelaria/)
-- [SOLVAY — Kuchnia Autorska & Winiarnia](https://webreal.pl/demos/restauracja/)
-- [LUMI DENTAL — Instytut Stomatologii](https://webreal.pl/demos/stomatologia/)
-- [VELVET ATELIER — Paznokcie, Rzęsy & Akademia](https://webreal.pl/demos/paznokcie/)
+## Proces (do 14 dni)
+1. Konsultacja i brief (dni 1–2)
+2. Układ i projekt (dni 3–6)
+3. Kodowanie i wersja mobilna (dni 7–11)
+4. Podgląd na żywo i poprawki (dni 12–13)
+5. Publikacja: domena, SSL, SEO (dzień 14)
+
+## Realizacje (interaktywne strony pokazowe)
+- [AURA Skin & Aesthetic: klinika beauty i medycyna estetyczna](https://webreal.pl/demos/klinika-beauty/)
+- [NORDIC DUNE: hotel i SPA na Półwyspie Helskim](https://webreal.pl/demos/hotel/)
+- [adw. Marek Kowalski: kancelaria adwokacka](https://webreal.pl/demos/kancelaria/)
+- [SOLVAY: restauracja i winiarnia](https://webreal.pl/demos/restauracja/)
+- [LUMI DENTAL: stomatologia i ortodoncja](https://webreal.pl/demos/stomatologia/)
+- [VELVET ATELIER: paznokcie, rzęsy i akademia szkoleń](https://webreal.pl/demos/paznokcie/)
 
 ## Kontakt
-- Strona główna: https://webreal.pl/
-- Telefon / SMS: +48 665 668 871
+- Strona: https://webreal.pl/
+- Telefon / WhatsApp: +48 665 668 871
 - E-mail: webreal.kontakt@gmail.com
-- Obszar działania: Trójmiasto (Gdańsk, Gdynia, Sopot, Pruszcz Gdański) i cała Polska (online)
+- Bezpłatna wycena: https://webreal.pl/#kontakt
+- Obszar działania: Trójmiasto (Gdańsk, Gdynia, Sopot, Pruszcz Gdański) i cała Polska online
 - Polityka prywatności: https://webreal.pl/polityka-prywatnosci.html
