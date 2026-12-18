@@ -247,8 +247,8 @@ footer .logo i{border-color:#7D95FF;color:#7D95FF}footer .logo strong{color:#7D9
 .pk-deal.pre .pk-old{transform:translateY(34px) scale(2.75);color:var(--ink);transition:none}
 .pk-deal.pre .pk-old::after{transform:scaleX(0);transition:none}
 .pk-deal.pre .pk-hop{opacity:0;transform:translateY(-26px) scale(.5);transition:none}
-.pk-deal.go .pk-hop{animation:pkHop 3.2s cubic-bezier(.28,.84,.42,1) 2.6s infinite}
-@keyframes pkHop{0%,62%,100%{transform:translateY(0) scale(1)}68%{transform:translateY(0) scale(1.06,.92)}76%{transform:translateY(-12px) scale(.97,1.05)}84%{transform:translateY(0) scale(1.04,.95)}90%{transform:translateY(-4px) scale(1)}95%{transform:translateY(0) scale(1)}}
+.pk-deal.go .pk-hop{animation:pkHop 2.8s cubic-bezier(.28,.84,.42,1) 1.8s infinite}
+@keyframes pkHop{0%{transform:translateY(0) scale(1)}7%{transform:translateY(0) scale(1.06,.92)}16%{transform:translateY(-12px) scale(.97,1.05)}25%{transform:translateY(0) scale(1.04,.95)}31%{transform:translateY(-4px) scale(1)}37%,100%{transform:translateY(0) scale(1)}}
 @media (prefers-reduced-motion:reduce){.pk-deal .pk-hop,.pk-deal.go .pk-hop{animation:none}}
 .pk-time{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--muted)}
 .pk-lbl{font-weight:600;font-size:14px}
