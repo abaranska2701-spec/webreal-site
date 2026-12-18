@@ -3,7 +3,7 @@
 > WebReal to studio projektowania i wdrażania stron internetowych prowadzone przez Aleksandrę Barańską. Projektuję i koduję od zera szybkie, indywidualne strony WWW dla firm usługowych, salonów beauty, klinik, gabinetów stomatologicznych, kancelarii, hoteli, restauracji i marek lokalnych. Działam w Trójmieście (Gdańsk, Gdynia, Sopot, Pruszcz Gdański) i w całej Polsce online.
 
 ## Pakiety i cennik
-- **Start: 1 500 zł.** Wizytówka One-Page dla nowych firm: strona główna do 7 sekcji, projekt graficzny w stylu marki, pełna responsywność, formularz kontaktowy, mapa Google z dojazdem, podstawowe SEO, certyfikat SSL, 100% praw do strony i plików. Realizacja: 5–7 dni roboczych.
+- **Start: 1 000 zł (promocja dla 10 firm do portfolio, standardowo 1 500 zł).** Wizytówka One-Page dla nowych firm: strona główna do 7 sekcji, projekt graficzny w stylu marki, pełna responsywność, formularz kontaktowy, mapa Google z dojazdem, podstawowe SEO, certyfikat SSL, 100% praw do strony i plików. Realizacja: 5–7 dni roboczych.
 - **Biznes: 2 500 zł (najczęściej wybierany).** Wszystko ze Start oraz strona główna i do 6 podstron, projekt UX/UI dopasowany do branży, portfolio lub galeria, sekcja opinii i FAQ, rozbudowane SEO podstron, Google Analytics 4 i Search Console, pomoc przy tekstach, 30 dni wsparcia po publikacji. Realizacja: 10–14 dni roboczych.
 - **Indywidualny: od 4 000 zł.** Wszystko z Biznes oraz nielimitowane podstrony i moduły, kalkulatory, filtry i konfiguratory, wersje językowe PL / EN / DE, zaawansowane animacje, integracje (np. Booksy, Fitssey), priorytetowe wsparcie. Termin ustalany indywidualnie.
 - **Zestaw Biznes+: 2 890 zł.** Pakiet Biznes z interaktywnym cennikiem i kalkulatorem dla klientów.
