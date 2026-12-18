@@ -240,7 +240,11 @@ footer .logo i{border-color:#7D95FF;color:#7D95FF}footer .logo strong{color:#7D9
 .pk-for{color:var(--muted);font-size:15px;min-height:3.2em}
 .pk-price{font:700 50px "Space Grotesk",sans-serif;line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .pk-price small{font-size:18px;font-weight:500;letter-spacing:0}
-.pk-old{display:block;font-size:18px;font-weight:500;letter-spacing:0;color:var(--muted);margin-bottom:6px}
+.pk-old{display:block;font-size:18px;font-weight:500;letter-spacing:0;color:var(--muted);text-decoration-color:var(--coral);text-decoration-thickness:2px;margin-bottom:6px}
+.pk-deal .pk-hop{display:inline-block;color:var(--coral);transform-origin:50% 100%;animation:pkHop 3.2s cubic-bezier(.28,.84,.42,1) 1.2s infinite}
+.pk-deal .pk-hop small{color:var(--coral)}
+@keyframes pkHop{0%,62%,100%{transform:translateY(0) scale(1)}68%{transform:translateY(0) scale(1.06,.92)}76%{transform:translateY(-12px) scale(.97,1.05)}84%{transform:translateY(0) scale(1.04,.95)}90%{transform:translateY(-4px) scale(1)}95%{transform:translateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.pk-deal .pk-hop{animation:none}}
 .pk-time{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--muted)}
 .pk-lbl{font-weight:600;font-size:14px}
 .pk-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1;align-content:start}
@@ -738,7 +742,7 @@ footer a:hover{color:var(--coral)}
   <div class="wrap">
     <div class="reveal" style="text-align:center;display:grid;justify-items:center"><span class="kicker">Pakiety i cennik</span><h2>Wybierz pakiet. Dokładnie wiesz, co dostajesz.</h2><p class="lead" style="margin-top:16px">Stała cena ustalona przed startem, bez abonamentów i ukrytych kosztów. Do każdego pakietu możesz dobrać dodatki.</p></div>
     <div class="pk-grid">
-      <article class="pk reveal"><span class="pk-badge">Promocja: 10 firm do portfolio</span><div class="pk-top"><span class="pk-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span><h3>Start</h3><p class="pk-for">Wizytówka One-Page dla nowych firm, które chcą szybko i profesjonalnie wystartować.</p><div class="pk-price"><s class="pk-old">1 500 zł</s><span class="cnt" data-to="1000">1 000</span> <small>zł</small></div><p class="pk-time"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5–7 dni roboczych</p></div>
+      <article class="pk reveal"><span class="pk-badge">Promocja: 10 firm do portfolio</span><div class="pk-top"><span class="pk-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span><h3>Start</h3><p class="pk-for">Wizytówka One-Page dla nowych firm, które chcą szybko i profesjonalnie wystartować.</p><div class="pk-price pk-deal"><s class="pk-old">1 500 zł</s><span class="pk-hop"><span class="cnt" data-to="1000">1 000</span> <small>zł</small></span></div><p class="pk-time"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5–7 dni roboczych</p></div>
         <p class="pk-lbl">W pakiecie:</p>
         <ul class="pk-list"><li>Strona główna do 7 sekcji</li><li>Projekt graficzny w stylu Twojej marki</li><li>Pełna responsywność: telefon, tablet, komputer</li><li>Formularz kontaktowy</li><li>Mapa Google z dojazdem</li><li>Podstawowe SEO</li><li>Certyfikat SSL</li><li>100% praw do strony i plików</li><li class="no">Podstrony</li><li class="no">Google Analytics 4 i Search Console</li><li class="no">30 dni wsparcia po publikacji</li></ul>
         <a href="#kontakt" class="btn btn-o" data-plan="Start">Wybieram Start</a></article>
