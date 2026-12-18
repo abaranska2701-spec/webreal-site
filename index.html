@@ -1143,8 +1143,13 @@ footer a:hover{color:var(--coral)}
 <script>
 (function(){var d=document.querySelector('.pk-deal');if(!d||!('IntersectionObserver' in window))return;
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-d.classList.add('pre');
-var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){d.offsetWidth;d.classList.remove('pre');d.classList.add('go')},350)}},{threshold:.7});
+var o=d.querySelector('.pk-old span'),to=1500,f=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0zł'};
+d.classList.add('pre');o.textContent=f(0);
+var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();
+var t0=performance.now(),dur=1400;
+var st=function(t){var k=Math.min((t-t0)/dur,1),e=1-Math.pow(1-k,3);o.textContent=f(Math.round(to*e));
+if(k<1)requestAnimationFrame(st);else setTimeout(function(){d.offsetWidth;d.classList.remove('pre');d.classList.add('go')},250)};
+requestAnimationFrame(st)},{threshold:.6});
 io.observe(d)})();
 </script>
 </body>
