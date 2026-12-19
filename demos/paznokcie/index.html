@@ -697,7 +697,7 @@ header{transition:box-shadow .45s}header.fx-scrolled{box-shadow:0 14px 34px -24p
             <div class="cp-block" data-fx="">
               <h4>1. Manicure i przedłużanie paznokci (3 długości · kliknij ponownie, aby odznaczyć)</h4>
               <div class="opt-grid" id="nailOpts">
-                <button type="button" class="opt-pill active" data-price="120" data-min="60" data-name="Manicure Hybrydowy">
+                <button type="button" class="opt-pill" data-price="120" data-min="60" data-name="Manicure Hybrydowy">
                   <div><strong>Manicure Hybrydowy</strong><small>Skórki + kolor · 60 min</small></div><b>120 zł</b>
                 </button>
                 <button type="button" class="opt-pill" data-price="145" data-min="75" data-name="Żel na naturalnej płytce">
@@ -727,7 +727,7 @@ header{transition:box-shadow .45s}header.fx-scrolled{box-shadow:0 14px 34px -24p
             <div class="cp-block" data-fx="" style="--fx-d: 0.085s;">
               <h4>2. Stylizacja rzęs i brwi (opcjonalnie · kliknij ponownie, aby odznaczyć)</h4>
               <div class="opt-grid" id="lashOpts">
-                <button type="button" class="opt-pill active" data-price="180" data-min="60" data-name="Lifting i laminacja rzęs">
+                <button type="button" class="opt-pill" data-price="180" data-min="60" data-name="Lifting i laminacja rzęs">
                   <div><strong>Lifting &amp; Laminacja rzęs</strong><small>Botoks + farbka · 60 min</small></div><b>180 zł</b>
                 </button>
                 <button type="button" class="opt-pill" data-price="210" data-min="110" data-name="Przedłużanie rzęs 1:1">
@@ -762,13 +762,13 @@ header{transition:box-shadow .45s}header.fx-scrolled{box-shadow:0 14px 34px -24p
 
           <aside class="calc-summary">
             <div class="cs-head">Twoja wizyta w Poznaniu</div>
-            <div class="cs-row"><span>Paznokcie</span><strong id="csNail">Manicure Hybrydowy</strong></div>
-            <div class="cs-row"><span>Rzęsy / Brwi</span><strong id="csLash">Lifting i laminacja rzęs</strong></div>
+            <div class="cs-row"><span>Paznokcie</span><strong id="csNail">Nie wybrano</strong></div>
+            <div class="cs-row"><span>Rzęsy / Brwi</span><strong id="csLash">Nie wybrano</strong></div>
             <div class="cs-row"><span>Zdobienia</span><strong id="csAdds">Brak</strong></div>
-            <div class="cs-row"><span>Szacowany czas</span><strong id="csTime">2h 00 min</strong></div>
+            <div class="cs-row"><span>Szacowany czas</span><strong id="csTime">0 min</strong></div>
             <div class="cs-total-box">
               <span>Razem do zapłaty</span>
-              <strong id="csTotal">310 zł</strong>
+              <strong id="csTotal">0 zł</strong>
             </div>
             <button type="button" class="btn btn-mauve" style="width:100%;" id="csOrderBtn">Zarezerwuj ten pakiet ↓</button>
           </aside>
@@ -1100,8 +1100,8 @@ header{transition:box-shadow .45s}header.fx-scrolled{box-shadow:0 14px 34px -24p
     document.getElementById("goToAcademyHero").addEventListener("click", () => switchView("akademia"));
 
     // Live Nails + Lashes + Addons Price & Duration Calculator
-    let nail = { price: 120, min: 60, name: "Manicure Hybrydowy" };
-    let lash = { price: 180, min: 60, name: "Lifting i laminacja rzęs" };
+    let nail = { price: 0, min: 0, name: "Nie wybrano" };
+    let lash = { price: 0, min: 0, name: "Nie wybrano" };
 
     function fmtTime(m) {
       if (!m) return "0 min";
